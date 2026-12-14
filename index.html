@@ -1,0 +1,418 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><title>HLV Golf Cộng đồng CGI</title>
+<meta name="claude:search" content="Trang giới thiệu đội ngũ huấn luyện viên golf cộng đồng (CGI) tại Việt Nam: các khoá đào tạo đã tổ chức, danh sách HLV đã được chứng nhận, album ảnh từng khoá, hoạt động tại trường học, tin tức và đường dẫn đăng ký khoá mới qua form chính thức. Giao diện cam và dải xanh theo logo Community Golf Instructor, có logo R&A và VGA, có lịch học hai ngày, tuỳ chọn đổi màu, kèm tranh minh hoạ các bạn nhỏ chơi golf trên sân trường.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tươi, năng động như poster khoá CGI
+   IDEA poster khoá CGI: nền cam, chữ trắng in hoa, dải xanh navy, lịch học thẻ vàng/xanh lá
+   PICTURE sân trường: hàng chục bạn nhỏ trắng tung tăng cầm gậy trên nền cam, dải cỏ navy
+   COLOUR mặc định CGI: cam #F26639, dải xanh logo #0B2349→#3C99B8→#4DC3DE, vàng #D9A40A, kem #FFF1C9; tuỳ chọn VN Centre, Golf Passport
+   TYPE Montserrat + Noto Sans
+   LAYOUT tiêu đề trái, thẻ khoá mới phải; tranh toàn chiều ngang; lịch học: poster trái, 2 ngày phải */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1030);--soft:light-dark(#fff4ee,#141b45);--ink:light-dark(#111A48,#eef0ff);--mute:light-dark(#4f5677,#aab0d0);
+--deep:#0B2349;--deep2:#1d5579;--gold:#F26639;--gold2:#8FDDF0;--hero:#F26639;--hl:#0B2349;--field:rgba(255,255,255,.16);--on:#ffffff;--grad:linear-gradient(135deg,#0B2349 0%,#1d5579 55%,#3C99B8 100%);--gradv:linear-gradient(180deg,#0B2349 0%,#2a7898 70%,#4DC3DE 100%);--line:light-dark(#e9e3ea,#262e5e);--ok:#1E8A5A;--teal:#16B3A8;--yel:#D9A40A;--cream:light-dark(#FFF1C9,#2e2a17);--mint:light-dark(#E1F3E8,#14302a);--grey:light-dark(#EEF1F6,#1c2246)}
+:root[data-pal=vnc]{--bg:light-dark(#ffffff,#16100a);--soft:light-dark(#f7f1e8,#22180f);--ink:light-dark(#2b1d10,#f4ead9);--mute:light-dark(#6b625a,#b9ab97);
+--deep:#3A2510;--deep2:#55290E;--gold:#C57B2F;--gold2:#FACC73;--hero:#3A2510;--grad:#3A2510;--gradv:#C57B2F;--hl:#FACC73;--field:#C57B2F;--on:#fff6e6;--line:light-dark(#e6dccd,#3a2b1c)}
+:root[data-pal=gp]{--bg:light-dark(#ffffff,#07061f);--soft:light-dark(#eef0fb,#12113a);--ink:light-dark(#0d0b2e,#e9ebff);--mute:light-dark(#5d6075,#a9acc8);
+--deep:#080634;--deep2:#1a1760;--gold:#3d6bff;--gold2:#ffd166;--hero:#080634;--grad:#080634;--gradv:#3d6bff;--hl:#ffd166;--field:#3d6bff;--on:#f3f5ff;--line:light-dark(#dcdff0,#26245a)}
+.sch{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.poster img{width:100%;border-radius:12px;display:block;box-shadow:0 0 0 1px var(--line)}
+.poster p{font-size:14px;color:var(--mute);margin:8px 0 0}
+.day h3{display:flex;justify-content:space-between;align-items:center;background:var(--deep);background-image:var(--grad);color:#fff;border-radius:12px;padding:14px 16px;font-size:18px;margin-bottom:10px}
+.day h3 span{font:500 14px "Noto Sans",sans-serif;opacity:.85}
+.slot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:10px;margin-bottom:8px;border-left:5px solid var(--yel);background:var(--cream)}
+.slot time{font-size:13px;font-weight:700;color:#fff;background:var(--yel);padding:5px 9px;border-radius:7px;white-space:nowrap}
+.slot b{display:block;font-size:15px;line-height:1.35}.slot small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.slot.out{border-color:var(--ok);background:var(--mint)}.slot.out time{background:var(--ok)}
+.slot.br{border-color:#8a93a8;background:var(--grey)}.slot.br time{background:#8a93a8}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:-8px 0 20px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+@media(max-width:1000px){.sch{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.poster{grid-column:1/-1;max-width:360px}}
+@media(max-width:640px){.sch{grid-template-columns:minmax(0,1fr)}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+h3{font-size:21px}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lead{color:var(--mute);max-width:62ch;margin:0 0 24px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--deep);background-image:var(--grad);color:var(--on);padding:10px max(5vw,16px)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:10}
+.hb{display:flex;gap:16px;align-items:center;flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.logo img{height:34px;width:34px;vertical-align:middle;margin-right:8px}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-bottom:28px}.logos img{height:clamp(52px,6vw,76px);width:auto}.logos img+img{height:clamp(38px,4.2vw,54px)}
+.flogo{height:44px;width:auto;margin-top:12px}
+.logo{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap}
+.logo b{color:var(--gold2)}
+.hcta{min-height:38px;padding:0 16px;font-size:14px}
+.mbtn{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:9px;min-height:38px;padding:0 12px;font:600 14px "Noto Sans",sans-serif;cursor:pointer}
+.mpanel{max-width:1240px;margin:10px auto 4px;border-top:1px solid rgba(255,255,255,.2);padding-top:14px}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:start}
+.mlinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 16px}
+.mlinks a{padding:8px 0;font-size:15px}
+.mpanel small{display:block;opacity:.8;margin-bottom:6px}
+nav.quick{justify-content:flex-end}
+@media(max-width:480px){.logo b{display:none}.hcta{padding:0 12px}}
+@media(max-width:860px){nav.quick{display:none}.hb .logo{flex:1}.mgrid{grid-template-columns:minmax(0,1fr)}.mlinks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px;flex:1}
+nav a{text-decoration:none;opacity:.85;padding:6px 0;flex:none}nav a:hover{opacity:1;color:var(--gold2)}
+.pal{display:flex;border:1px solid color-mix(in srgb,var(--on) 30%,transparent);border-radius:99px;overflow:hidden;font-size:13px}
+.pal button{background:none;border:0;color:var(--on);padding:6px 12px;cursor:pointer;font:inherit}
+.pal button[aria-pressed=true]{background:var(--gold2);color:#2b1d10}
+.hero{background:var(--hero);color:var(--on);padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(36px,5.2vw,60px);font-weight:800}
+.hero h1 span{display:block;color:var(--hl)}
+.hero h1{text-transform:uppercase;letter-spacing:-.01em}
+.hero p{max-width:56ch;font-weight:500;margin:16px 0 0}
+.ticket{background:var(--bg);color:var(--ink);border-radius:14px;padding:22px;position:relative;box-shadow:0 0 0 6px color-mix(in srgb,var(--gold2) 40%,transparent)}
+.ticket .tag{display:inline-block;background:var(--ok);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px}
+.ticket h3{font-size:28px;margin:10px 0 4px}
+.ticket .when{font-size:20px;font-weight:700;color:var(--gold)}
+.ticket ul{margin:12px 0 16px;padding-left:18px;color:var(--mute);font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;background:var(--gold);color:#fff;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 16px "Noto Sans",sans-serif}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.scene{position:relative;height:clamp(200px,26vw,320px);margin-top:8px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:22px 18px;border-left:1px solid var(--line)}.stat:first-child{border-left:0}
+.stat b{display:block;font:800 clamp(34px,4vw,48px)/1 Montserrat,sans-serif;color:var(--gold)}
+.stat span{color:var(--mute);font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative}
+.tl::before{content:"";position:absolute;left:0;right:0;top:19px;height:3px;background:var(--line)}
+.k{position:relative;padding-top:48px}
+.k .dot{position:absolute;top:8px;left:0;width:25px;height:25px;border-radius:50%;background:var(--bg);border:5px solid var(--gold)}
+.k.new .dot{background:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,var(--bg))}
+.k small{font-weight:600;color:var(--gold);white-space:nowrap}
+.k h3{margin:4px 0 6px}
+.k p{margin:0;color:var(--mute);font-size:15px}
+.k .n{font-size:15px;margin-top:8px;font-weight:600}
+.soft{background:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;font:500 14px "Noto Sans",sans-serif;cursor:pointer;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--deep);color:var(--on);border-color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.coach{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:center}
+.av{flex:none;width:54px;height:54px;border-radius:50%;background:var(--deep);color:var(--gold2);display:grid;place-items:center;font:700 18px Montserrat,sans-serif;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.coach b{display:block;line-height:1.3}.coach span{font-size:14px;color:var(--mute)}
+.coach.tutor{border:2px solid var(--gold)}
+.tutors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tp{background:var(--bg);border-top:4px solid var(--gold);border-radius:12px;padding:22px}
+.tp .av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.tp .av{width:104px;height:104px;overflow:hidden;font-size:28px;background:var(--gradv);color:#fff;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line);margin-bottom:12px}
+.tp small{display:block;color:var(--gold);font-weight:600;margin-top:4px}
+.tp ul{margin:12px 0 0;padding-left:18px;font-size:15px}.tp .pend{color:var(--mute);font-size:15px}
+@media(max-width:860px){.tutors{grid-template-columns:minmax(0,1fr)}}
+.coach{align-items:flex-start}.coach ul{margin:8px 0 0;padding-left:18px;font-size:14px}.coach .vnc{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--gold);white-space:nowrap}
+.coach.lk{text-decoration:none;color:inherit}.coach.lk:hover{border-color:var(--gold)}.coach .more{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--gold)}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:22px;color:var(--mute);text-align:center}
+.album{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.ph{flex:0 0 min(78vw,340px);scroll-snap-align:start;margin:0}
+.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block;background:var(--soft)}
+.ph figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.drv{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}.drv a{display:block;text-decoration:none;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:14px 16px;background:var(--bg)}.drv a:hover{border-color:var(--gold)}.drv b{display:block}.drv span{font-size:14px;color:var(--mute)}
+.portal{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--hero);border-radius:12px;padding:20px 22px}.portal p{margin:6px 0;color:var(--mute);font-size:15px}.portal ul{margin:6px 0 0;padding-left:18px;font-size:15px}.pbtn{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.pbtn .lnk{font-size:14px;font-weight:600;color:var(--gold)}@media(max-width:700px){.portal{grid-template-columns:1fr}}
+.fbgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:8px}.fbcard{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}.fbcard .cov{position:relative;aspect-ratio:16/10;background:var(--gradv);overflow:hidden}.fbcard .cov img{width:100%;height:100%;object-fit:cover;display:block}.fbcard .cov.vid{cursor:pointer}.fbcard .cov iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.fbcard .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;border:0;background:rgba(242,102,57,.92);color:#fff;font-size:24px;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}.fbcard .tg{position:absolute;left:10px;top:10px;background:rgba(11,35,73,.85);color:#fff;font:600 12px Montserrat,sans-serif;padding:4px 9px;border-radius:999px}.fbcard .cap p{margin:6px 0 10px;font-size:15px;color:var(--mute)}.fbcard{display:flex;flex-direction:column}.fbcard .cap{flex:1;display:flex;flex-direction:column}.fbcard .cap a{margin-top:auto}.fbcard .cap{padding:12px 14px}.fbcard .cap b{display:block}.fbcard .cap a{font-size:14px;font-weight:600;color:var(--gold)}
+.navb{display:flex;gap:8px;margin-top:12px}
+.navb button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.act{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding:18px 0;border-top:1px solid var(--line)}
+.act .big{font:800 30px/1 Montserrat,sans-serif;color:var(--gold);white-space:nowrap;grid-row:span 2}
+.act h3{font-size:19px}.act p{margin:0;color:var(--mute);font-size:15px}
+.news{display:grid;grid-template-columns:220px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line);align-items:start}.ncov{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--gradv);display:flex;align-items:center;justify-content:center}.ncov img{width:100%;height:100%;object-fit:cover;display:block}.ncov img.nlogo{width:46%;height:auto;object-fit:contain}.nplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:rgba(242,102,57,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}.nmore{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;color:var(--gold)}@media(max-width:600px){.news{grid-template-columns:1fr}}
+.news time{font-size:14px;font-weight:600;color:var(--gold)}
+.news h3{font-size:19px;margin:4px 0}.news p{margin:0;color:var(--mute);font-size:15px}
+.reg{background:var(--deep);background-image:var(--grad);color:var(--on)}
+.reg .lead{color:color-mix(in srgb,var(--on) 80%,transparent)}
+.regbox{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:22px}
+.steps{margin:0 0 20px;padding-left:22px;display:grid;gap:12px}.steps b{display:block}.steps span{opacity:.85;font-size:15px}
+.btn.big{min-height:54px;font-size:17px;width:100%}
+.flink{font-size:14px;opacity:.85;margin:10px 0 0;overflow-wrap:anywhere}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px "Noto Sans",sans-serif;padding:11px 12px;border-radius:9px;border:1px solid color-mix(in srgb,var(--on) 35%,transparent);background:color-mix(in srgb,var(--on) 8%,var(--deep));color:var(--on);width:100%}
+select option{color:#222}
+textarea{min-height:90px}
+.full{grid-column:1/-1}
+.msg{grid-column:1/-1;padding:14px 16px;border-radius:10px;background:var(--bg);color:var(--ink)}
+.msg pre{white-space:pre-wrap;font:14px/1.5 "Noto Sans",sans-serif;background:var(--soft);padding:10px;border-radius:8px;margin:8px 0 0}
+.admin{margin-top:22px;border:1px dashed var(--gold);border-radius:12px;padding:16px;background:var(--bg)}
+.admin summary{cursor:pointer;font-weight:600;color:var(--gold)}
+.admin form{margin-top:12px}
+.admin input,.admin select,.admin textarea{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+footer{background:var(--deep);background-image:linear-gradient(180deg,#0B2349,#07172f);color:#e9dcc6;font-size:14px}
+:root[data-pal=vnc] footer{background:#1d1208;background-image:none}:root[data-pal=gp] footer{background-image:none}:root[data-pal=gp] footer{background:#04031a}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:20px}
+footer b{color:var(--gold2)}
+@media(max-width:860px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);gap:0}.tl::before{left:11px;right:auto;top:0;bottom:0;width:3px;height:auto}.k{padding:0 0 22px 42px}.k .dot{top:2px}}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.stat{border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:no-preference){.flag{animation:wave 2.4s ease-in-out infinite;transform-origin:0 50%}}
+@keyframes wave{50%{transform:skewY(-6deg) scaleX(.92)}}
+</style>
+
+<header><div class="hb">
+<a class="logo" href="#top"><img src="logo-cgi-icon.png" alt="">CGI <b>Việt Nam</b></a>
+<nav class="quick"><a href="#lich-hoc">Lịch học</a><a href="#cac-khoa">Các khoá</a><a href="#hlv">Đội ngũ HLV</a><a href="#tin-tuc">Tin tức</a></nav>
+<a class="btn hcta" href="https://forms.gle/cshTr5oDAtZGtRvQA">Đăng ký</a>
+<button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="mpanel">☰ Menu</button>
+</div>
+<div class="mpanel" id="mpanel" hidden><div class="mgrid">
+<nav class="mlinks"><a href="#khoa-moi">Khoá mới CGI 05</a><a href="#lich-hoc">Lịch học</a><a href="#cac-khoa">Các khoá</a><a href="#hlv">Đội ngũ HLV</a><a href="#album">Album ảnh</a><a href="#hoat-dong">Hoạt động</a><a href="#tin-tuc">Tin tức</a><a href="#dang-ky">Cách đăng ký</a></nav>
+<div><small>Màu giao diện</small><div class="pal" role="group" aria-label="Giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div></div>
+</div></div></header>
+
+<section class="band hero" id="top"><div class="in">
+<div class="logos"><img src="logo-cgi-ra.png" alt="Community Golf Instructor | R&amp;A"><img src="logo-ra-vga.png" alt="R&amp;A và Hiệp hội Golf Việt Nam"></div>
+<div class="hgrid">
+<div>
+<h1>Đội ngũ HLV Golf Cộng đồng <span>Việt Nam – CGI</span></h1>
+<p>Community Golf Instructor là chương trình của The R&amp;A, triển khai tại Việt Nam qua Hiệp hội Golf Việt Nam (VGA). Các thầy cô, HLV sau khoá học dạy golf theo nhóm, theo lớp, đến cả trăm học sinh trong một tiết, ngay trên sân trường.</p>
+</div>
+<div class="ticket" id="khoa-moi">
+<span class="tag">Đang nhận đăng ký</span>
+<h3>Khoá CGI 05</h3>
+<div class="when">Thứ 7–CN, 19–20/12/2026</div>
+<ul><li>9h00–17h00 hai ngày, check-in từ 8h30</li><li>Trường Tiểu học Kim Liên A, số 3 phố Hoàng Tích Trí, phường Kim Liên, Hà Nội</li><li>Khoá đào tạo và cấp chứng nhận HLV Golf Cộng đồng R&amp;A</li></ul>
+<a class="btn" href="https://forms.gle/cshTr5oDAtZGtRvQA">Đăng ký ngay</a> <a class="btn ghost" href="#lich-hoc">Xem lịch học</a>
+</div>
+</div>
+<div class="scene" aria-hidden="true"><svg id="scene" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice"></svg></div>
+</div></section>
+
+<section class="band" style="padding-block:0"><div class="in stats">
+<div class="stat"><b>4</b><span>khoá đã tổ chức trong năm 2026</span></div>
+<div class="stat"><b>96</b><span>HLV, giáo viên được chứng nhận</span></div>
+<div class="stat"><b>2</b><span>thành phố: Hà Nội, TP.HCM</span></div>
+<div class="stat"><b>3.600</b><span>học sinh được phổ cập và đào tạo golf sau khoá CGI 03</span></div>
+</div></section>
+
+<section class="band soft" id="lich-hoc"><div class="in">
+<h2>Chương trình khoá CGI 05</h2>
+<p class="lead">Hai ngày học lý thuyết và thực hành, kết thúc bằng thi thực hành tổ chức buổi học và trao chứng nhận.</p>
+<div class="legend"><span><i style="background:var(--ok)"></i>Học ngoài sân hoặc nhà đa năng</span><span><i style="background:var(--yel)"></i>Học trong phòng học</span><span><i style="background:#8a93a8"></i>Nghỉ</span></div>
+<div class="sch">
+<figure class="poster" style="margin:0"><img src="img/a968f09211600c0c1a02bb50d33c187a.jpg" alt="Poster khoá đào tạo và cấp chứng nhận HLV Golf Cộng đồng R&amp;A khoá 5"><p><a href="img/e9fb3eaacab58c7d65f344d13c42f904.jpg">Xem lịch học dạng ảnh</a></p></figure>
+<div class="day" id="d1"></div><div class="day" id="d2"></div>
+</div></div></section>
+
+<section class="band" id="cac-khoa"><div class="in">
+<h2>Các khoá CGI đã và sắp diễn ra</h2>
+<p class="lead">Từ tháng 3/2026, mỗi khoá đào tạo một lứa HLV cộng đồng cho trường học và câu lạc bộ.</p>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<section class="band soft" id="hlv"><div class="in">
+<h2>Đội ngũ vận hành: 3 CGI National Tutor</h2>
+<p class="lead">Ba giảng viên quốc gia được The R&amp;A uỷ quyền qua VGA, trực tiếp đào tạo và đồng hành cùng các HLV golf cộng đồng sau mỗi khoá.</p>
+<div class="tutors">
+<article class="tp"><div class="av"><img src="img/3ad0e2f38f6df90395992a7ee0c1f8e8.jpg" alt="Bạch Cường Khang"></div><h3>Bạch Cường Khang</h3><small>R&amp;A CGI National Tutor</small>
+<ul><li>Phó Tổng Thư ký Hiệp hội Golf Việt Nam (VGA)</li><li>Chủ tịch Hội đồng Trọng tài Golf Quốc gia</li><li>Trọng tài R&amp;A Level 3; tham gia điều hành The Open Championship 2026, lần đầu VGA có đại diện trong đội ngũ trọng tài của giải</li><li>Trưởng đoàn kiêm HLV trưởng đội tuyển Việt Nam tại nhiều giải đấu quốc tế</li><li>Quan chức kỹ thuật quốc tế môn golf tại ASIAD 19, phụ trách điều phối tổ chức giải</li></ul></article>
+<article class="tp"><div class="av"><img src="img/2baeca4e8c70658622fd3f75fa9dff2d.jpg" alt="Vũ Anh Long"></div><h3>Vũ Anh Long</h3><small>R&amp;A CGI National Tutor</small>
+<ul><li>Giám đốc Dự án Phát triển Golf trẻ R&amp;A – VGA từ 2024</li><li>Ủy viên Ban Chấp hành Hội Golf thành phố Hà Nội khoá IV</li><li>Sáng lập Trung tâm Quảng bá và Phát triển Golf Việt Nam – VN Centre</li><li>CGI Tutor trong đội CGI quốc gia của VGA từ 03/2026, trực tiếp đào tạo các khoá CGI 02, 03, 04</li><li>HLV Golf Cộng đồng quốc gia</li><li>Triết lý: golf là giáo dục, "thành nhân trước khi thành tài"</li></ul></article>
+<article class="tp"><div class="av"><img src="img/a18c6fc695b543679f6ee2e9d5f7d8d5.jpg" alt="Nguyễn Đức Ngọc"></div><h3>Nguyễn Đức Ngọc</h3><small>R&amp;A CGI National Tutor</small>
+<ul><li>Trợ lý đội tuyển golf quốc gia</li><li>Đại sứ thương hiệu Mizuno</li><li>Quản lý điều hành sân tập golf Long Biên</li><li>Trọng tài môn golf SEA Games 31</li><li>Trọng tài golf quốc gia; Phó ban điều hành Hội đồng Trọng tài VGA, phụ trách quản lý và điều hành giải đấu</li></ul></article>
+</div>
+<h2 style="margin-top:48px">Vinh danh HLV Golf Cộng đồng</h2>
+<p class="lead">Mỗi thầy cô, HLV hoàn thành khoá CGI có tên ở đây, kèm thành tích và hoạt động đã làm. Hồ sơ gắn mã VNC, dùng chung với trang Vietnam Golf Coach. HLV CGI dạy theo nhóm, lớp, đám đông, không dạy một kèm một.</p>
+<div class="chips" id="fk"></div>
+<div class="grid" id="coaches"></div>
+<div class="portal">
+<div><b>Dành cho HLV CGI đã có chứng nhận</b>
+<p>Mỗi HLV sau khi hoàn thành khoá có tài khoản riêng, đăng nhập bằng Golf Passport (mã VNC). Trong tài khoản, HLV tự cập nhật thông tin, bằng cấp và chứng chỉ khác, kinh nghiệm, hoạt động và câu chuyện giảng dạy. Hồ sơ sau khi VN Centre xác nhận sẽ hiện trên trang này và trên coach.vncentre.net.</p>
+<ul><li>Thông tin cá nhân, ảnh, đơn vị công tác</li><li>Bằng CGI và các chứng chỉ khác</li><li>Kinh nghiệm, lớp đã dạy, thành tích</li></ul></div>
+<div class="pbtn"><a class="btn" href="https://coach.vncentre.net/" target="_blank" rel="noopener">Đăng nhập bằng Golf Passport</a><a class="lnk" href="https://app.vncentre.net/" target="_blank" rel="noopener">Chưa có mã VNC? Đăng ký Golf Passport →</a></div>
+</div>
+
+<details class="admin" id="adm-hlv" hidden><summary>Thêm HLV (chỉ người quản trị thấy)</summary>
+<form id="f-hlv"><label>Họ tên<input id="h-ten" required></label><label>Khoá<select id="h-khoa"></select></label>
+<label>Tỉnh/thành<input id="h-tinh"></label><label>Đơn vị, vai trò<input id="h-dv" placeholder="Giáo viên thể chất TH…"></label>
+<label>Mã VNC<input id="h-vnc" placeholder="VNC-000000"></label>
+<label class="full">Thành tích, hoạt động (mỗi dòng một mục)<textarea id="h-tt" placeholder="Dạy golf thể chất tăng cường tại TH…"></textarea></label>
+<label class="full">Ảnh chân dung (tuỳ chọn)<input type="file" id="h-anh" accept="image/*"></label>
+<div class="full"><button class="btn">Lưu HLV</button></div></form></details>
+</div></section>
+
+<section class="band" id="album"><div class="in">
+<h2>Album ảnh các khoá</h2>
+<p class="lead">Khoảnh khắc trên lớp của từng khoá CGI. Bấm vào ảnh để xem cỡ lớn; ảnh gốc độ phân giải cao có trong album Google Drive của từng khoá.</p>
+<div class="chips" id="fa"></div>
+<div class="album" id="photos" tabindex="0"></div>
+<div class="navb"><button id="prev" aria-label="Ảnh trước">‹</button><button id="next" aria-label="Ảnh sau">›</button></div>
+<h3 style="margin:28px 0 12px">Xem và tải toàn bộ ảnh gốc</h3>
+<div class="drv">
+<a href="https://drive.google.com/drive/folders/14BfJEs-lscPlLnIh1SHmaQS8OuZAyYGp"><b>CGI 02 · TP. Hồ Chí Minh</b><span>Album gốc trên Google Drive</span></a>
+<a href="https://drive.google.com/drive/folders/1hi514pDoufb35YF3izJTh7DpGM7M6mXM"><b>CGI 03 · Hà Nội · TH Phương Mai</b><span>Album gốc trên Google Drive</span></a>
+<a href="https://drive.google.com/drive/folders/15WW52UGoZL5Irgz7gSWVzezQEwpyuJPy"><b>CGI 04 · TP. Hồ Chí Minh</b><span>Album gốc trên Google Drive</span></a>
+</div>
+<h3 style="margin:28px 0 12px">Bài đăng và video các khoá</h3>
+<p class="lead" id="fb-note" style="margin-bottom:14px"></p>
+<div class="fbgrid" id="fbmedia"></div>
+<details class="admin" id="adm-anh" hidden><summary>Tải ảnh lên album (chỉ người quản trị thấy)</summary>
+<form id="f-anh"><label>Khoá<select id="a-khoa"></select></label><label>Chú thích<input id="a-ct"></label>
+<label class="full">Ảnh (chọn được nhiều ảnh)<input type="file" id="a-file" accept="image/*" multiple required></label>
+<div class="full"><button class="btn">Tải lên</button> <span id="a-st"></span></div></form></details>
+</div></section>
+
+<section class="band soft"><div class="in two">
+<div id="hoat-dong">
+<h2>Hoạt động của HLV CGI</h2>
+<div id="acts"></div>
+</div>
+<div id="tin-tuc">
+<h2>Tin tức</h2>
+<div id="news"></div>
+</div>
+</div>
+<div class="in"><details class="admin" id="adm-tin" hidden><summary>Thêm hoạt động hoặc tin tức (chỉ người quản trị thấy)</summary>
+<form id="f-tin"><label>Loại<select id="t-loai"><option value="hoatdong">Hoạt động</option><option value="tin">Tin tức</option></select></label>
+<label>Ngày<input type="date" id="t-ngay"></label><label>Con số nổi bật (hoạt động)<input id="t-so" placeholder="vd: 1.200"></label>
+<label>Tiêu đề<input id="t-td" required></label><label class="full">Nội dung<textarea id="t-nd"></textarea></label>
+<label class="full">Link bài gốc (tuỳ chọn)<input id="t-link" placeholder="https://"></label>
+<div class="full"><button class="btn">Lưu</button></div></form></details></div>
+</section>
+
+<section class="band reg" id="dang-ky"><div class="in two">
+<div>
+<h2>Đăng ký khoá CGI</h2>
+<p class="lead">Khoá gần nhất: CGI 05, 9h00–17h00 thứ 7 và chủ nhật 19–20/12/2026 tại Trường Tiểu học Kim Liên A, số 3 phố Hoàng Tích Trí, phường Kim Liên, Hà Nội.</p>
+<p>Cần hỏi nhanh: gọi hoặc Zalo <b style="color:var(--gold2);white-space:nowrap">0835 701 111</b></p>
+</div>
+<div class="regbox">
+<ol class="steps"><li><b>Điền form đăng ký chính thức của VGA</b><span>Mở form, điền thông tin cá nhân và đơn vị công tác.</span></li><li><b>Tham dự khoá học, nhận chứng nhận</b><span>Check-in từ 8h30 ngày 19/12, nhận chứng nhận cuối ngày 20/12.</span></li></ol>
+<a class="btn big" href="https://forms.gle/cshTr5oDAtZGtRvQA">Mở form đăng ký của VGA</a>
+<p class="flink">Link form: <span>forms.gle/cshTr5oDAtZGtRvQA</span></p>
+</div>
+</div></section>
+
+<footer class="band"><div class="in fg">
+<div><b style="font:800 20px Montserrat,sans-serif">CGI Việt Nam</b><p>Đội ngũ HLV Golf Cộng đồng – Dự án Phát triển Golf trẻ R&amp;A – VGA.</p><img class="flogo" src="logo-ra-vga.png" alt="R&amp;A và Hiệp hội Golf Việt Nam"></div>
+<div><b>Liên hệ</b><p>Hotline / Zalo: 0835 701 111</p></div>
+<div><b>Xem nhanh</b><p><a href="#cac-khoa">Các khoá</a> · <a href="#hlv">Đội ngũ HLV</a> · <a href="#dang-ky">Đăng ký</a></p></div>
+</div></footer>
+
+<script>window.__DB={"hlv": [{"dv": "", "khoa": "cgi04", "link": "https://coach.vncentre.net/#duong-quynh-huong", "ten": "Dương Quỳnh Hương", "tinh": "", "id": "duong-quynh-huong"}, {"dv": "HLV Level 1 (VGA) · HLV Golf Cộng đồng CGI", "khoa": "", "link": "https://coach.vncentre.net/#le-huu-giang", "ten": "Lê Hữu Giang", "tinh": "", "id": "le-huu-giang"}, {"anh": "3c144b9b38bf1b36727da75eadd0e722", "dv": "HLV VGA Level 1 · HLV Golf Cộng đồng CGI", "khoa": "", "link": "https://coach.vncentre.net/#le-xuan-hai", "ten": "Lê Xuân Hải", "tinh": "Nghệ An", "id": "le-xuan-hai"}, {"anh": "9ab6d129ca782ee247d3ff1a2320120c", "dv": "HLV SNAG Golf · PX Golfzon Ecopark", "khoa": "cgi02", "link": "https://coach.vncentre.net/#luong-thu-trang", "ten": "Lương Thu Trang", "tinh": "", "id": "luong-thu-trang"}, {"dv": "", "khoa": "cgi03", "link": "https://coach.vncentre.net/#nghiem-thuy-anh", "ten": "Nghiêm Thùy Anh", "tinh": "", "id": "nghiem-thuy-anh"}, {"anh": "a0324be7b0f9362e4c39b3d62ac99ede", "dv": "5 năm huấn luyện SNAG Golf", "khoa": "cgi03", "link": "https://coach.vncentre.net/#nguyen-duy-hai", "ten": "Nguyễn Duy Hải", "tinh": "Tây Hồ, Hà Nội", "id": "nguyen-duy-hai"}, {"dv": "", "khoa": "cgi03", "link": "https://coach.vncentre.net/#nguyen-hong-quan", "ten": "Nguyễn Hồng Quân", "tinh": "", "id": "nguyen-hong-quan"}, {"anh": "979e682c3ff9331ba6e6772bffc0dae7", "dv": "HLV KPGCA · Times City Golf Academy", "khoa": "cgi03", "link": "https://coach.vncentre.net/#nguyen-nhat-le", "ten": "Nguyễn Nhật Lệ", "tinh": "Hà Nội", "id": "nguyen-nhat-le"}, {"anh": "7624e4b6785d1a59b7c018a5be87ee95", "dv": "Trưởng ban trọng tài SNAG Golf Tour · quản lý PX Golfzon Ecopark", "khoa": "cgi02", "link": "https://coach.vncentre.net/#pham-manh-dung", "ten": "Phạm Mạnh Dũng", "tinh": "", "id": "pham-manh-dung"}, {"anh": "09db69bec737d7c84b1fd3e0ca1e98d7", "dv": "HLV cộng đồng CGI · Golf học đường", "khoa": "", "link": "https://coach.vncentre.net/#phung-cong-thang", "ten": "Phùng Công Thăng", "tinh": "Hà Nội", "id": "phung-cong-thang"}, {"anh": "a5b1e259a8bfce64490135cb2f9c21e5", "dv": "HLV KATPGA · CGI · SNAG", "khoa": "cgi03", "link": "https://coach.vncentre.net/#phuong-cong-dat", "ten": "Phương Công Đạt", "tinh": "Hà Nội", "id": "phuong-cong-dat"}, {"dv": "", "khoa": "cgi03", "link": "https://coach.vncentre.net/#vu-thi-dien", "ten": "Vũ Thị Diên", "tinh": "", "id": "vu-thi-dien"}], "anh": [{"asset": "2d774ef6297dd1eb2c1a37050f22fc03", "ct": "Trao chứng nhận", "khoa": "cgi02", "luc": "2026-05-01", "id": "c02a"}, {"asset": "0027d786e487c6aecae36b5a2fa8cd52", "ct": "Thực hành trên sân", "khoa": "cgi02", "luc": "2026-05-02", "id": "c02b"}, {"asset": "9d5fbf2e59db2c4acca74676bd6cb273", "ct": "Thực hành theo nhóm", "khoa": "cgi02", "luc": "2026-05-03", "id": "c02c"}, {"asset": "3a938901aa3c0045b35fd0ce43930987", "ct": "Thực hành trên sân tập", "khoa": "cgi02", "luc": "2026-05-04", "id": "c02d"}, {"asset": "9bc85bf882a099581082106758f48304", "ct": "Trò chơi vận động trên cỏ", "khoa": "cgi02", "luc": "2026-05-05", "id": "c02e"}, {"asset": "756b11eae527abf28fdefbcccd430cd7", "ct": "Chụp ảnh lưu niệm cuối khoá", "khoa": "cgi02", "luc": "2026-05-06", "id": "c02f"}, {"asset": "8bcf3c0ab6ed6094edee3e3620290ad6", "ct": "Thực hành tại TH Phương Mai", "khoa": "cgi03", "luc": "2026-07-28", "id": "c03a"}, {"asset": "93ec8eb4d138b4173231d75bf25d626f", "ct": "Thầy cô thực hành với giáo cụ", "khoa": "cgi03", "luc": "2026-07-29", "id": "c03b"}, {"asset": "c9e3eeab81bd6a22ccdc4aa11413f10f", "ct": "Bài tập putting", "khoa": "cgi03", "luc": "2026-07-30", "id": "c03c"}, {"asset": "b3238c62cdbbed7f9ef5769f4878cda9", "ct": "Cả lớp cùng thực hành", "khoa": "cgi03", "luc": "2026-07-27", "id": "c03d"}, {"asset": "d6160e725dc1eef9d5dd30874194e08b", "ct": "Bài tập đẩy bóng vào đích", "khoa": "cgi03", "luc": "2026-07-28T10", "id": "c03e"}, {"asset": "a6d24c640107f35244f606fdab943cf8", "ct": "HLV hướng dẫn từng nhóm", "khoa": "cgi03", "luc": "2026-07-28T11", "id": "c03f"}, {"asset": "646c580044ac9fdc8df3bf71ae4e28d7", "ct": "Tiếng cười trong giờ thực hành", "khoa": "cgi03", "luc": "2026-07-26", "id": "c03g"}, {"asset": "df3d47bebac40a5a0fe00bd42cd4d92e", "ct": "Trạm tập với giáo cụ", "khoa": "cgi03", "luc": "2026-07-29T10", "id": "c03h"}, {"asset": "e12428c10b5d388abd2c94d7e78162bb", "ct": "Trò chơi khởi động", "khoa": "cgi03", "luc": "2026-07-29T11", "id": "c03i"}, {"asset": "54e7f4871d7e442a956be2a0e2d556ac", "ct": "Trò chơi vận động", "khoa": "cgi04", "luc": "2026-08-03", "id": "c04a"}, {"asset": "1eab71bd582696d045960bdb2dfdff5a", "ct": "Thực hành bài khởi động", "khoa": "cgi04", "luc": "2026-08-04", "id": "c04b"}, {"asset": "8c6c74cb6b19e5740e53676180163796", "ct": "Cổ vũ đồng đội", "khoa": "cgi04", "luc": "2026-08-05", "id": "c04c"}, {"asset": "8a2b063264375b71877ec82faabfec0b", "ct": "Vui với bài tập điều khiển bóng", "khoa": "cgi04", "luc": "2026-08-02", "id": "c04d"}, {"asset": "d907f58823742a74d0518268ad76d408", "ct": "Thử thách giữ bóng", "khoa": "cgi04", "luc": "2026-08-03T10", "id": "c04e"}, {"asset": "ed4830e73c28ed62e93e58a008ea7b82", "ct": "Bài tập vượt chướng ngại", "khoa": "cgi04", "luc": "2026-08-03T11", "id": "c04f"}, {"asset": "077e244012e44cde8785b2275e5df001", "ct": "Luyện phối hợp vận động", "khoa": "cgi04", "luc": "2026-08-03T12", "id": "c04g"}, {"asset": "d85e468839c0bc8bd7bf2a00937dcffe", "ct": "Buổi lý thuyết CGI", "khoa": "cgi04", "luc": "2026-08-01", "id": "c04h"}, {"asset": "55f28f704720fe0c1155ba5349a03a79", "ct": "Vui mừng sau một thử thách", "khoa": "cgi04", "luc": "2026-07-31", "id": "c04i"}, {"asset": "7f4fdf4d25af7b53e9fa780f256511c3", "ct": "Trạm putting, cả lớp cùng tập", "khoa": "cgi04", "luc": "2026-08-02T10", "id": "c04j"}, {"asset": "3b5f5bd1e66bccbc64427f66e69ef05e", "ct": "Trò chơi theo nhóm", "khoa": "cgi04", "luc": "2026-08-02T11", "id": "c04k"}, {"asset": "fe5e8e25f2884b84746b51d1bb74ef75", "ct": "Ảnh: VGA", "khoa": "cgi01", "luc": "2026-03-25T00:00:00Z", "id": "fb01-01"}, {"asset": "f4416a209f9229d00071c2e3ce9c746c", "ct": "Ảnh: VGA", "khoa": "cgi01", "luc": "2026-03-25T01:00:00Z", "id": "fb01-02"}, {"asset": "665cd3988091aadd259f68b70b3164eb", "ct": "Ảnh: VGA", "khoa": "cgi01", "luc": "2026-03-25T02:00:00Z", "id": "fb01-03"}, {"asset": "1ed214b04b367b59ecf071d03453ac4d", "ct": "Ảnh: VGA", "khoa": "cgi01", "luc": "2026-03-25T03:00:00Z", "id": "fb01-04"}, {"asset": "14166f6359b89f1a396e8da317dbfe5d", "ct": "Ảnh: VGA", "khoa": "cgi01", "luc": "2026-03-25T04:00:00Z", "id": "fb01-05"}, {"asset": "784f4f2dced96ca4624aca9ab9b71e26", "ct": "Ảnh: VGA", "khoa": "cgi01", "luc": "2026-03-25T05:00:00Z", "id": "fb01-06"}, {"asset": "db57cef3191375d231eb4c7e0ba9d1fd", "ct": "Ảnh: VGA", "khoa": "cgi01", "luc": "2026-03-25T06:00:00Z", "id": "fb01-07"}, {"asset": "089fa0a0b8d4e4e418561efe2b8457d3", "ct": "Ảnh: VGA", "khoa": "cgi01", "luc": "2026-03-25T07:00:00Z", "id": "fb01-08"}, {"asset": "ec39bf356fdb3b3024fb8527f41cf342", "ct": "Ảnh: VGA", "khoa": "cgi01", "luc": "2026-03-25T08:00:00Z", "id": "fb01-09"}, {"asset": "2dadc42fa3e96db9eb143e2de0f740c4", "ct": "Ảnh: VGA", "khoa": "cgi01", "luc": "2026-03-25T09:00:00Z", "id": "fb01-10"}, {"asset": "75a7df3d185d3bc3b522108afd156f97", "ct": "Ảnh: Facebook Long Vũ Anh", "khoa": "cgi02", "luc": "2026-05-20T00:00:00Z", "id": "fb02-01"}, {"asset": "06d378e8506daa6bff6e4f0aa5ff5325", "ct": "Ảnh: Facebook Long Vũ Anh", "khoa": "cgi02", "luc": "2026-05-20T01:00:00Z", "id": "fb02-02"}, {"asset": "5be09bed656464e56b4bf04df33a7b9a", "ct": "Ảnh: Facebook Long Vũ Anh", "khoa": "cgi02", "luc": "2026-05-20T02:00:00Z", "id": "fb02-03"}, {"asset": "1914eb2f7d58df413a0683e46d7f8979", "ct": "Ảnh: Facebook Long Vũ Anh", "khoa": "cgi02", "luc": "2026-05-20T03:00:00Z", "id": "fb02-04"}, {"asset": "5318d29c6bf4567c356acfdde7a2c826", "ct": "Ảnh: VN Centre", "khoa": "cgi03", "luc": "2026-07-29T00:00:00Z", "id": "fb03-01"}, {"asset": "3b7e8ace985642b1f676612d70bbe9c2", "ct": "Ảnh: VN Centre", "khoa": "cgi03", "luc": "2026-07-29T01:00:00Z", "id": "fb03-02"}, {"asset": "584c97de6db85af05a0b303e797d64b7", "ct": "Ảnh: VN Centre", "khoa": "cgi03", "luc": "2026-07-29T02:00:00Z", "id": "fb03-03"}, {"asset": "facd361244aadd2b30393435e1812c3f", "ct": "Ảnh: VN Centre", "khoa": "cgi03", "luc": "2026-07-29T03:00:00Z", "id": "fb03-04"}, {"asset": "5e2c5f921ef0d2a5fe5cf2f368ac1369", "ct": "Ảnh: VN Centre", "khoa": "cgi03", "luc": "2026-07-29T04:00:00Z", "id": "fb03-05"}, {"asset": "f352167b505bed8fc83505445319013e", "ct": "Ảnh: VN Centre", "khoa": "cgi03", "luc": "2026-07-29T05:00:00Z", "id": "fb03-06"}, {"asset": "e58f4d0e4a4a8c4f4d5d5e21caad713c", "ct": "Ảnh: VN Centre", "khoa": "cgi03", "luc": "2026-07-29T06:00:00Z", "id": "fb03-07"}, {"asset": "d4d2d0e85b419f65c9dfafdad0298b41", "ct": "Ảnh: VN Centre", "khoa": "cgi03", "luc": "2026-07-29T07:00:00Z", "id": "fb03-08"}, {"asset": "001d637ee647161d8553777d5b8a3f9a", "ct": "Ảnh: VN Centre", "khoa": "cgi03", "luc": "2026-07-29T08:00:00Z", "id": "fb03-09"}], "tin": [], "hoatdong": []};window.claude={use:async n=>n==='db'?{collection:c=>({onSnapshot:(f)=>{f({docs:(window.__DB[c]||[]).map(d=>({id:d.id,data:()=>d}))})}})}:n==='user'?{canEdit:async()=>false}:null};</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KHOA=[
+{id:'cgi01',t:'CGI 01',d:'24–25/3/2026',p:'Hà Nội · Dao Sen Golf Club',n:'16 học viên'},
+{id:'cgi02',t:'CGI 02',d:'17–18/5/2026',p:'TP.HCM · The Global City',n:'20 học viên'},
+{id:'cgi03',t:'CGI 03',d:'28–29/7/2026',p:'Hà Nội · TH Phương Mai',n:'Hơn 30 thầy cô, HLV'},
+{id:'cgi04',t:'CGI 04',d:'2–3/8/2026',p:'TP.HCM · Sân golf Tân Sơn Nhất',n:'Gần 30 học viên đa ngành'},
+{id:'cgi05',t:'CGI 05',d:'19–20/12/2026',p:'Hà Nội · TH Kim Liên A',n:'Đang nhận đăng ký',isNew:1}];
+const DAYS=[['Ngày 1','19/12/2026',[['08:30 - 09:00','Đón tiếp học viên, check-in','','y'],['09:00 - 09:15','Khai mạc khoá đào tạo','','y'],['09:15 - 10:00','Giới thiệu chương trình CGI','HLV CGI là gì, vai trò; xây dựng môi trường học tập và phương pháp tiếp cận','y'],['10:00 - 10:15','Nghỉ giải lao','','b'],['10:15 - 11:00','Thực hành các nội dung đã học','','g'],['11:00 - 11:45','Các nguyên tắc cốt lõi của CGI','4 nguyên tắc; giá trị cốt lõi; Games-based Approach và mô hình S.T.E.P; an toàn khi dạy trong nhà; cấu trúc một buổi học CGI','y'],['11:45 - 12:00','Xây dựng kế hoạch buổi học golf cá nhân','','y'],['12:00 - 13:30','Nghỉ trưa','','b'],['13:30 - 16:00','Thực hành theo nhóm','Triển khai kế hoạch buổi học đã xây dựng','g'],['16:00 - 16:45','Phản hồi, góp ý, điều chỉnh kế hoạch','','y'],['16:45 - 17:00','Tổng kết ngày học','','y']]],
+['Ngày 2','20/12/2026',[['08:30 - 09:00','Check-in','','y'],['09:00 - 09:15','Ôn tập kiến thức ngày 1','','y'],['09:15 - 10:00','Nguyên tắc GASP','Grip – Aim – Stance – Posture','y'],['10:00 - 10:15','Nghỉ giải lao','','b'],['10:15 - 11:00','Thực hành hướng dẫn theo nguyên tắc GASP','','g'],['11:00 - 11:45','Thi thực hành – Phiên 1','Triển khai kế hoạch tổ chức buổi học của từng học viên','g'],['11:45 - 12:00','Tổng kết phiên buổi sáng','','y'],['12:00 - 13:30','Nghỉ trưa','','b'],['13:30 - 16:00','Thi thực hành – Phiên 2','Triển khai kế hoạch tổ chức buổi học của từng học viên','g'],['16:00 - 16:45','Nhận xét và đánh giá kết quả thực hành','','y'],['16:45 - 17:00','Trao chứng nhận và bế giảng khoá học','','y']]]];
+DAYS.forEach(([t,d,sl],i)=>{$('#d'+(i+1)).innerHTML=`<h3>${t}<span>${d}</span></h3>`+sl.map(([tm,ti,sub,k])=>`<div class="slot ${k==='g'?'out':k==='b'?'br':''}"><time>${tm}</time><div><b>${ti}</b>${sub?`<small>${sub}</small>`:''}</div></div>`).join('')});
+const kName=id=>(KHOA.find(k=>k.id===id)||{}).t||'';
+$('#tl').innerHTML=KHOA.map(k=>`<div class="k${k.isNew?' new':''}"><span class="dot"></span><small>${k.d}</small><h3>${k.t}</h3><p>${k.p}</p><div class="n">${k.n}</div></div>`).join('');
+const opts=KHOA.map(k=>`<option value="${k.id}">${k.t} · ${k.p}</option>`).join('');
+$('#h-khoa').innerHTML=opts;$('#a-khoa').innerHTML=opts;
+
+const ACTS=[
+{so:'13',td:'Trại hè golf Vinschool 2026',nd:'13 cơ sở từ Hà Nội đến Phú Quốc trong gần 3 tháng, giảng dạy theo phương pháp CGI kết hợp SNAG.'},
+{so:'1.600',td:'TH Phương Mai dạy ngay sau khoá CGI 03',nd:'Giáo viên vừa nhận chứng nhận đã dạy 1.600 học sinh. Năm học 2026–2027 golf là môn thể chất tăng cường chính khoá của trường.'},
+{so:'2.000+',td:'Vinschool sau khoá CGI 03',nd:'Hơn 2.000 học sinh Vinschool được học golf do các HLV cộng đồng đã qua khoá CGI 03 giảng dạy.'},
+{so:'100+',td:'Một tiết, cả trăm học sinh',nd:'Ghép 3–4 lớp, 35 phút, 5 phần: mục tiêu và an toàn, bài học, khởi động, thực hành thi đấu, tổng kết với một bài học cuộc sống.'},
+{so:'5',td:'Trường tiếp tục phổ cập golf năm học 2026–2027',nd:'UNIS Hà Nội, Vinschool, Alpha School, TH Tô Vĩnh Diện, TH Phương Mai.'}];
+const FBU='https://www.facebook.com';
+const NEWS=[
+{ng:'2026-10-09',src:'Vietnam Golf Magazine',td:'Đưa golf đến gần hơn với cộng đồng tại Ngày hội toàn dân tập luyện thể thao',nd:'Ngày 10/10/2026 bên hồ Hoàn Kiếm, người dân được trải nghiệm golf miễn phí dưới sự hướng dẫn của đội ngũ HLV Golf Cộng đồng (CGI) theo chương trình của The R&A.',img:'e58f4d0e4a4a8c4f4d5d5e21caad713c',link:'https://vietnamgolfmagazine.net/vi/dua-golf-den-gan-hon-voi-cong-dong-tai-ngay-hoi-toan-dan-tap-luyen-the-thao'},
+{ng:'2026-07-30',src:'Golf Edit',td:'Golf học đường đang thực sự được triển khai',nd:'Khoá CGI lần 3 khép lại với gần 30 thầy cô và HLV từ 4 trường tiểu học công lập Hà Nội, học ngay trong khuôn viên TH Phương Mai dù phần lớn chưa từng cầm gậy.',img:'facd361244aadd2b30393435e1812c3f',link:FBU+'/golfedit/posts/pfbid0CTzcYteZfDMMwRLbv6vPVFSnc56nF9Hcw3MSbsSyPDbGCApsqNnR2XprQwW8dJsal'},
+{ng:'2026-04-10',src:'SNAG Golf Việt Nam',td:'R&A đào tạo HLV cộng đồng CGI đầu tiên tại Việt Nam',nd:'Khoá CGI đầu tiên ngày 24–25/3 do The R&A tài trợ, VGA tổ chức, dạy HLV cách đưa golf đến người mới, trẻ em và trường học bằng hoạt động dạng trò chơi.',img:'665cd3988091aadd259f68b70b3164eb',link:'https://snaggolf.vn/bai-viet/ra-dao-tao-hlv-cong-dong-cgi/'},
+{ng:'2026-11-04',src:'VN Centre',td:'Vì sao golf học đường không mở rộng nhanh hơn?',nd:'Điểm nghẽn không phải giáo cụ hay giáo án mà là người dạy: mỗi trường cần ít nhất hai giáo viên qua khoá CGI, và vài tháng thực dạy có người dự giờ.',img:'facd361244aadd2b30393435e1812c3f',link:FBU+'/vncentre.net/posts/pfbid02bvXr4WEhrZoMwNnoojujZFwNvL27efTSsQ3AzNJUoDA2ZB1JMz5V6oRDc2p5yKh1l'},
+{ng:'2026-10-08',src:'VGA',td:'Đội ngũ CGI hướng dẫn golf miễn phí tại Ngày hội bên Hồ Gươm',nd:'Golf là môn trải nghiệm chính thức trong Lễ phát động "Mỗi người dân chọn ít nhất một môn thể thao" ngày 10/10/2026. Mọi lứa tuổi được HLV Golf Cộng đồng hướng dẫn.',img:'3b7e8ace985642b1f676612d70bbe9c2',link:FBU+'/hiephoigolfvietnam.vga/posts/pfbid02QZZPeqohusr2JSv17og6oj4FEQmpp8yf5xUab4tF5bKV1gFsXBRQGawC1hyQjBXml'},
+{ng:'2026-09-26',src:'VN Centre',td:'The R&A và VGA là ai, và vì sao đứng sau golf học đường?',nd:'Dự án Phát triển Golf trẻ R&A – VGA đứng trên bốn chân, trong đó đào tạo HLV qua chương trình CGI và SNAG Golf Coach là chân đầu tiên.',img:'5318d29c6bf4567c356acfdde7a2c826',link:FBU+'/vncentre.net/posts/pfbid0eXgRLDgx9azJchqYgfzTkm54LJePcLxW2TSgyfFBgjoKfEn9egJwJeLwFA7cZYjPl'},
+{ng:'2026-09-21',src:'VN Centre',td:'Khoá CGI không dạy đánh golf giỏi hơn, mà dạy tổ chức lớp',nd:'Trăm người tập trong một sân trường không va gậy, chia nhóm khi có chưa đến chục cây gậy, mười phút đầu để người mới đánh trúng bóng: đó là nội dung chính của khoá.',img:'d4d2d0e85b419f65c9dfafdad0298b41',link:FBU+'/vncentre.net/posts/pfbid0SSzHFuJwjPpexiVSgmHqPtnTDw6VzYu6QstDD9QkUe2q9chtDB6xcpnBQZ4Vpz6gl'},
+{ng:'2026-09-17',src:'Long Vũ Anh',td:'Một tiết 35 phút, hơn 130 học sinh, chưa đến chục cây gậy',nd:'Tiết golf ở TH Phương Mai do giáo viên đã qua khoá CGI 03 đứng lớp: một thầy dạy chính, một thầy trợ giảng, cả nhà thể chất cùng chơi.',img:'584c97de6db85af05a0b303e797d64b7',link:FBU+'/Ficfoc/posts/pfbid0pzzq7Fmep3bVG9F3wrF9GzMdXAoRJ2eykDQ82NzsPq3o4DyRKTqK56uWN23sT5wTl'},
+{ng:'2026-04-03',src:'VN Centre',td:'Bản tin video: khoá HLV Golf Cộng đồng đầu tiên',nd:'Video tổng hợp khoá CGI 01 tại sân tập Đào Sen, Hà Nội ngày 24–25/3/2026.',img:'f4416a209f9229d00071c2e3ce9c746c',link:FBU+'/reel/1477091930715112/',v:1},
+{ng:'2023-01-26',src:'The R&A',td:'Nguồn gốc chương trình Community Golf Instructor',nd:'The R&A cùng các hiệp hội Anh, Scotland, xứ Wales, Ireland, Golf Foundation và PGA xây dựng chương trình đào tạo người dẫn các buổi golf nhập môn vui, theo nhóm, ở cộng đồng và trường học.',link:'https://www.randa.org/articles/the-r-a-to-collaborate-on-pioneering-community-golf-instructor-programme'}];
+const fmtD=s=>{if(!s)return'';const [y,m,d]=String(s).split('-');return d?`${+d}/${+m}/${y}`:s};
+let dbActs=[],dbNews=[],coaches=[],photos=[],fk='all',fa='all',canEdit=false;
+const safeLink=u=>/^https:\/\//.test(u||'')?`<a href="${esc(u)}">Đọc thêm</a>`:'';
+function renderActs(){$('#acts').innerHTML=[...dbActs,...ACTS].map(a=>`<div class="act"><div class="big">${esc(a.so||'•')}</div><h3>${esc(a.td)}</h3><p>${esc(a.nd)} ${safeLink(a.link)}</p></div>`).join('')}
+function renderNews(){$('#news').innerHTML=[...dbNews,...NEWS].sort((a,b)=>String(b.ng).localeCompare(String(a.ng))).map(n=>{const lk=/^https:\/\//.test(n.link||'')?n.link:'';return `<article class="news"><div class="ncov${n.v?' vid':''}">${n.img?`<img loading="lazy" src="img/${esc(n.img)}.jpg" alt="">`:`<img class="nlogo" src="logo-cgi-icon.png" alt="">`}${n.v?'<span class="nplay">▶</span>':''}</div><div class="nb"><time>${esc(fmtD(n.ng))}${n.src?' · '+esc(n.src):''}</time><h3>${esc(n.td)}</h3><p>${esc(n.nd)}</p>${lk?`<a class="nmore" href="${esc(lk)}" target="_blank" rel="noopener">Xem thêm →</a>`:''}</div></article>`}).join('')}
+function chips(el,cur,set){el.innerHTML=[['all','Tất cả'],...KHOA.filter(k=>!k.isNew).map(k=>[k.id,k.t])].map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)set(b.dataset.v)}}
+const ini=n=>String(n||'?').trim().split(/\s+/).slice(-1)[0].slice(0,1).toUpperCase();
+function renderCoaches(){chips($('#fk'),fk,v=>{fk=v;renderCoaches()});
+const list=coaches.filter(c=>fk==='all'||c.khoa===fk).sort((a,b)=>String(a.ten).localeCompare(String(b.ten),'vi'));
+const cards=list.map(c=>{const tt=String(c.tt||'').split('\n').map(x=>x.trim()).filter(Boolean);const lk=/^https:\/\/coach\.vncentre\.net\//.test(c.link||'')?c.link:'';const tag=lk?'a':'div';return `<${tag} class="coach${lk?' lk':''}"${lk?` href="${esc(lk)}"`:''}><div class="av">${c.anh?`<img src="img/${esc(c.anh)}.jpg" alt="">`:esc(ini(c.ten))}</div><div><b>${esc(c.ten)}</b><span>${esc(kName(c.khoa))}${c.tinh?' · '+esc(c.tinh):''}${c.dv?'<br>'+esc(c.dv):''}</span>${c.vnc?`<br><span class="vnc">Mã ${esc(c.vnc)}</span>`:''}${tt.length?`<ul>${tt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${lk?'<span class="more">Xem hồ sơ chi tiết →</span>':''}</div></${tag}>`}).join('');
+$('#coaches').innerHTML=(cards||`<div class="empty" style="grid-column:1/-1">Danh sách HLV ${fk==='all'?'':esc(kName(fk))+' '}đang được cập nhật. Tổng cộng 96 thầy cô, HLV đã hoàn thành 4 khoá CGI năm 2026.</div>`)}
+function renderPhotos(){chips($('#fa'),fa,v=>{fa=v;renderPhotos()});
+const list=photos.filter(p=>fa==='all'||p.khoa===fa);
+$('#photos').innerHTML=list.length?list.map(p=>`<figure class="ph"><a href="img/${esc(p.asset)}.jpg"><img loading="lazy" src="img/${esc(p.asset)}.jpg" alt="${esc(p.ct||kName(p.khoa))}"></a><figcaption>${esc(kName(p.khoa))}${p.ct?' · '+esc(p.ct):''}</figcaption></figure>`).join(''):`<div class="empty" style="flex:1">Ảnh ${fa==='all'?'các khoá':esc(kName(fa))} đang được cập nhật.</div>`}
+const FB=[
+{k:'cgi01',t:'Thử nghiệm giáo trình R&A CGI tại trường công lập',s:'Reel thử nghiệm giáo trình CGI mới của The R&A ngay tại một trường tiểu học công lập Việt Nam, trước khoá đầu tiên.',u:'https://www.facebook.com/reel/1397483005035195/',v:1,img:'5e2c5f921ef0d2a5fe5cf2f368ac1369'},
+{k:'cgi01',t:'Cảm ơn sân tập Đào Sen sau khoá CGI 01',s:'Reel ngày 3/4/2026 nhìn lại khoá CGI đầu tiên tại sân tập Đào Sen.',u:'https://www.facebook.com/reel/1848985999298989/',v:1,img:'ec39bf356fdb3b3024fb8527f41cf342'},
+{k:'cgi02',t:'Hẹn gặp ở lớp CGI đầu tiên tại TP.HCM',s:'Reel báo trước khoá CGI đầu tiên tại TP.HCM.',u:'https://www.facebook.com/reel/928855966724543/',v:1,img:'06d378e8506daa6bff6e4f0aa5ff5325'},
+{k:'cgi02',t:'Mỗi học viên CGI là một "kiến trúc sư"',s:'Học viên tự thiết kế trò chơi vận động và giáo án của riêng mình tại The Global City.',u:'https://www.facebook.com/reel/2013153849286562/',v:1,img:'5be09bed656464e56b4bf04df33a7b9a'},
+{k:'cgi03',t:'Lớp golf CLB trường công lập theo nguyên tắc CGI',s:'Một buổi golf câu lạc bộ ở trường công lập áp dụng các nguyên tắc của CGI.',u:'https://www.facebook.com/reel/1988020448730210/',v:1,img:'f352167b505bed8fc83505445319013e'},
+{k:'cgi04',t:'Khoá CGI lần 4 tại TP.HCM',s:'Reel khoá đào tạo và cấp chứng nhận HLV Golf Cộng đồng lần thứ 4 với gần 30 học viên.',u:'https://www.facebook.com/reel/4619186298403328/',v:1},
+{k:'cgi01',t:'Khoá đào tạo HLV golf cộng đồng đầu tiên tại Việt Nam',s:'Ngày 24–25/3/2026 tại sân tập Đào Sen, Hà Nội: 16 học viên đầu tiên học phương pháp CGI trực tiếp từ các giảng viên của The R&A.',u:'https://www.facebook.com/reel/1457881112784602',v:1,img:'fe5e8e25f2884b84746b51d1bb74ef75'},
+{k:'cgi01',t:'Video recap khoá CGI 01 (VGA Media dựng)',s:'Bản dựng hoàn chỉnh của VGA Media về hai ngày học 24–25/3/2026 tại sân tập Đào Sen, Hà Nội.',u:'https://drive.google.com/file/d/180xTxsKdWZ-JyulWwCT40w5Um9PjFpwn/view',d:'180xTxsKdWZ-JyulWwCT40w5Um9PjFpwn',v:1,img:'db57cef3191375d231eb4c7e0ba9d1fd'},
+{k:'cgi01',t:'Lớp CGI đầu tiên tại Việt Nam: cánh cửa đưa golf vào trường học',s:'Long kể lại hai ngày học ở sân tập Đào Sen cùng giảng viên The R&A, và vì sao CGI giúp golf vào trường học, cộng đồng dễ dàng hơn.',u:'https://www.facebook.com/Ficfoc/posts/pfbid02CdiJ9hvLrKNV3x7Aqko9iKH3mJKnYjsTuZbfYCqrTQjPyteNQyNqEwdEYVB49Cc4l',img:'089fa0a0b8d4e4e418561efe2b8457d3'},
+{k:'cgi02',t:'Khoá CGI đầu tiên tại TP.HCM khép lại thành công',s:'20 tân HLV nhận chứng nhận R&A và VGA tại The Global City. Lần đầu đội CGI National Tutor tự đứng lớp từ đầu đến cuối dưới sự giám sát của R&A.',u:'https://www.facebook.com/Ficfoc/posts/pfbid0372A3yZo7njp4Jk7pXNP4xiS6tnA1PTvRtyxipRkTWaFtsUAvb7r9Qj7jSy82qxjfl',img:'75a7df3d185d3bc3b522108afd156f97'},
+{k:'cgi03',t:'Khoá CGI lần 3 trở lại Hà Nội tại TH Phương Mai',s:'Gần 30 thầy cô giáo và HLV Hà Nội cùng học để đưa golf vào giờ thể chất của nhà trường, bằng những trò chơi vận động cho cả trăm bạn nhỏ.',u:'https://www.facebook.com/Ficfoc/posts/pfbid0sf6NFDhek5NdzDNCUubN9ipUvBxW6iMzDioG28fYjku6mogdjqcVnpkbN1XmMjjel',img:'3b7e8ace985642b1f676612d70bbe9c2'},
+{k:'cgi03',t:'Thêm gần 30 "người truyền lửa" cho golf học đường',s:'Thầy cô từ 4 trường tiểu học công lập Hà Nội: Phương Mai, Tô Vĩnh Diện, Cát Linh và Nguyễn Viết Xuân. Bài đăng của VN Centre kèm 71 ảnh.',u:'https://www.facebook.com/vncentre.net/posts/pfbid0AH6KAdHYjNU1PveTEZDTp3anzMHNKYCAQy2akdNwQX29SKiirN4s9nBQ7tXfeWPBl',img:'5318d29c6bf4567c356acfdde7a2c826'},
+{k:'cgi04',t:'Khoá CGI lần 4: đam mê gắn kết, xoá nhoà khoảng cách',s:'Ngày 2–3/8/2026 tại TP.HCM, gần 30 học viên từ miền Trung đến miền Nam, đủ mọi ngành nghề: quản lý sân golf, doanh nhân, nhân viên văn phòng, sinh viên.',u:'https://www.facebook.com/Ficfoc/posts/pfbid0U85Na5Gb3yMfRKqFgUX6mQcvmozwJZnxZPfPrc6UnykPg9ycD6mvJXJ1afAuJYKCl'}];
+const live=/vncentre\.net$/.test(location.hostname);
+$('#fb-note').textContent=live?'Bấm vào khung video để xem ngay trên trang. Muốn đọc trọn bài thì bấm "Xem thêm".':'Đọc tóm tắt ngay tại đây, bấm "Xem thêm" để mở bài gốc trên Facebook. Trên cgi.vncentre.net video phát ngay trong khung.';
+function renderFB(){$('#fbmedia').innerHTML=FB.map((f,i)=>{const cov=f.img||(photos.find(p=>p.khoa===f.k)||{}).asset;return `<article class="fbcard"><div class="cov${f.v?' vid':''}" data-i="${i}">${cov?`<img loading="lazy" src="img/${esc(cov)}.jpg" alt="">`:''}${f.v?'<button class="play" aria-label="Phát video">▶</button>':''}<span class="tg">${esc(kName(f.k))}${f.v?' · Video':''}</span></div><div class="cap"><b>${esc(f.t)}</b><p>${esc(f.s)}</p><a href="${esc(f.u)}" target="_blank" rel="noopener">Xem thêm →</a></div></article>`}).join('')}
+$('#fbmedia').onclick=e=>{const c=e.target.closest('.cov.vid');if(!c)return;const f=FB[+c.dataset.i];if(live){c.innerHTML=f.d?`<iframe src="https://drive.google.com/file/d/${encodeURIComponent(f.d)}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`:`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(f.u)}&show_text=false&autoplay=true&width=500" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`}else window.open(f.u,'_blank','noopener')};
+renderFB();
+const step=d=>{const a=$('#photos'),f=a.querySelector('.ph');a.scrollBy({left:d*((f?f.offsetWidth:300)+12),behavior:'smooth'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#photos').onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
+renderActs();renderNews();renderCoaches();renderPhotos();
+
+/* palette */
+{const b=$('#mbtn'),pn=$('#mpanel');b.onclick=()=>{pn.hidden=!pn.hidden;b.setAttribute('aria-expanded',!pn.hidden)};pn.onclick=e=>{if(e.target.closest('a')){pn.hidden=true;b.setAttribute('aria-expanded','false')}};document.addEventListener('keydown',e=>{if(e.key==='Escape'){pn.hidden=true;b.setAttribute('aria-expanded','false')}})}
+let pal='def';const setPal=p=>{pal=['vnc','gp'].includes(p)?p:'def';document.documentElement.dataset.pal=pal==='def'?'':pal;['def','vnc','gp'].forEach(k=>$('#p-'+k).setAttribute('aria-pressed',k===pal));try{localStorage.setItem('cgi-pal2',pal)}catch(e){};drawScene()};
+['def','vnc','gp'].forEach(k=>$('#p-'+k).onclick=()=>setPal(k));
+
+/* scene */
+function drawScene(){const s=$('#scene');const cs=getComputedStyle(document.documentElement);const v=n=>cs.getPropertyValue(n).trim();
+const deep=v('--deep'),gold=v('--gold'),gold2=v('--gold2'),on=v('--on'),field=v('--field');let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const shirts=pal==='def'?['#ffffff','#fff3ec','#ffe1d3']:[gold,gold2,'#e85d3f','#3fa66b','#4a7bd8',on];let kids='';
+for(let row=0;row<3;row++){const y=150+row*55,sc=.7+row*.2;for(let i=0;i<14;i++){const x=40+i*85+(row%2)*40+r()*14;if(x>500&&x<700&&row<2)continue;
+const c=shirts[Math.floor(r()*shirts.length)],sw=r()>.5?1:-1;
+kids+=`<g transform="translate(${x.toFixed(0)} ${y}) scale(${sc.toFixed(2)})"><ellipse cx="0" cy="44" rx="16" ry="4" fill="#000" opacity=".18"/><rect x="-9" y="8" width="18" height="24" rx="7" fill="${c}"/><rect x="-7" y="30" width="5" height="14" rx="2" fill="#2b1d10"/><rect x="2" y="30" width="5" height="14" rx="2" fill="#2b1d10"/><circle cy="-2" r="9" fill="#f1c9a0"/><path d="M-9 -4a9 9 0 0 1 18 0z" fill="#2b1d10"/><line x1="${4*sw}" y1="16" x2="${16*sw}" y2="42" stroke="#ddd" stroke-width="2.4" stroke-linecap="round"/><rect x="${16*sw-(sw<0?7:0)}" y="40" width="7" height="4" rx="1.5" fill="#999"/></g>`}}
+let rings='';[[300,300],[900,296],[600,306]].forEach(([x,y])=>{rings+=`<ellipse cx="${x}" cy="${y}" rx="60" ry="10" fill="none" stroke="${gold2}" stroke-width="3" opacity=".8"/><ellipse cx="${x}" cy="${y}" rx="34" ry="6" fill="none" stroke="${on}" stroke-width="3" opacity=".7"/><ellipse cx="${x}" cy="${y}" rx="10" ry="2.5" fill="${gold}"/>`});
+s.innerHTML=`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${field}" stop-opacity=".55"/><stop offset="1" stop-color="${field}" stop-opacity=".9"/></linearGradient></defs>
+<path d="M0 140 Q600 110 1200 140 V320 H0z" fill="url(#g1)"/><rect x="0" y="296" width="1200" height="24" fill="${deep}"/><path d="M0 140 Q600 110 1200 140" stroke="${gold2}" stroke-width="3" fill="none" opacity=".6"/>
+${rings}${kids}
+<g transform="translate(600 150)"><ellipse cx="0" cy="96" rx="26" ry="6" fill="#000" opacity=".2"/><rect x="-14" y="20" width="28" height="44" rx="10" fill="${on}"/><rect x="-11" y="62" width="9" height="34" rx="3" fill="${deep}"/><rect x="2" y="62" width="9" height="34" rx="3" fill="${deep}"/><circle cy="4" r="14" fill="#e3b48a"/><path d="M-15 0a15 13 0 0 1 30 0h6v4h-36z" fill="${deep}"/><line x1="16" y1="30" x2="22" y2="-60" stroke="${on}" stroke-width="3"/><path class="flag" d="M22 -60h46l-10 14 10 14h-46z" fill="${gold2}"/><text x="38" y="-41" font-size="12" font-weight="700" fill="#2b1d10" font-family="Montserrat">CGI</text></g>`}
+try{setPal(localStorage.getItem('cgi-pal2')||'def')}catch(e){setPal('def')}
+
+let db=null,assets=null;
+
+/* live data */
+const sub=(q,fn)=>q.onSnapshot(s=>fn(s.docs.map(x=>({id:x.id,...x.data()}))),()=>{});
+(async()=>{db=await window.claude?.use?.('db').catch(()=>null)??null;if(!db)return;
+sub(db.collection('hlv'),l=>{coaches=l;renderCoaches()});
+sub(db.collection('anh'),l=>{photos=l.sort((a,b)=>String(a.luc).localeCompare(String(b.luc)));renderPhotos();renderFB()});
+sub(db.collection('hoatdong'),l=>{dbActs=l.sort((a,b)=>String(b.ng).localeCompare(String(a.ng)));renderActs()});
+sub(db.collection('tin'),l=>{dbNews=l;renderNews()});
+const user=await window.claude.use('user').catch(()=>null);canEdit=!!(await user?.canEdit?.().catch(()=>false));
+if(!canEdit)return;assets=await window.claude.use('assets').catch(()=>null);
+['#adm-hlv','#adm-tin'].forEach(s=>$(s).hidden=false);if(assets)$('#adm-anh').hidden=false;
+$('#f-hlv').onsubmit=async e=>{e.preventDefault();const f=$('#h-anh').files[0];let anh='';try{if(f&&assets)anh=(await assets.upload(f)).id;
+await db.collection('hlv').add({ten:$('#h-ten').value.trim(),khoa:$('#h-khoa').value,tinh:$('#h-tinh').value.trim(),dv:$('#h-dv').value.trim(),vnc:$('#h-vnc').value.trim().toUpperCase(),tt:$('#h-tt').value.trim(),anh});e.target.reset()}catch(err){}};
+$('#f-anh').onsubmit=async e=>{e.preventDefault();const fs=[...$('#a-file').files],st=$('#a-st');let ok=0;
+for(const f of fs){try{st.textContent=`Đang tải ${ok+1}/${fs.length}…`;const a=await assets.upload(f);await db.collection('anh').add({khoa:$('#a-khoa').value,ct:$('#a-ct').value.trim(),asset:a.id,luc:new Date().toISOString()});ok++}catch(err){st.textContent='Lỗi: '+(err?.message||'không tải được')}}
+st.textContent=`Đã tải ${ok}/${fs.length} ảnh.`;e.target.reset()};
+$('#f-tin').onsubmit=async e=>{e.preventDefault();const t=$('#t-loai').value;
+await db.collection(t).add({ng:$('#t-ngay').value,so:$('#t-so').value.trim(),td:$('#t-td').value.trim(),nd:$('#t-nd').value.trim(),link:$('#t-link').value.trim()}).catch(()=>{});e.target.reset()};
+})();
+}
+</script>
+</body></html>
