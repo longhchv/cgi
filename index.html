@@ -157,6 +157,7 @@ footer b{color:var(--gold2)}
 @media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}.stat{border-left:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:no-preference){.flag{animation:wave 2.4s ease-in-out infinite;transform-origin:0 50%}}
 @keyframes wave{50%{transform:skewY(-6deg) scaleX(.92)}}
+.cmorew{text-align:center;margin:18px 0 4px}
 </style>
 
 <header><div class="hb">
@@ -225,6 +226,7 @@ footer b{color:var(--gold2)}
 <p class="lead">Mỗi thầy cô, HLV hoàn thành khoá CGI có tên ở đây, kèm thành tích và hoạt động đã làm. Hồ sơ gắn mã VNC, dùng chung với trang Vietnam Golf Coach. HLV CGI dạy theo nhóm, lớp, đám đông, không dạy một kèm một.</p>
 <div class="chips" id="fk"></div>
 <div class="grid" id="coaches"></div>
+<div class="cmorew"><button type="button" class="btn ghost" id="cmore" hidden>Xem thêm</button></div>
 <div class="portal">
 <div><b>Dành cho HLV CGI đã có chứng nhận</b>
 <p>Mỗi HLV sau khi hoàn thành khoá có tài khoản riêng, đăng nhập bằng Golf Passport (mã VNC). Trong tài khoản, HLV tự cập nhật thông tin, bằng cấp và chứng chỉ khác, kinh nghiệm, hoạt động và câu chuyện giảng dạy. Hồ sơ sau khi VN Centre xác nhận sẽ hiện trên trang này và trên coach.vncentre.net.</p>
@@ -345,8 +347,11 @@ function renderActs(){$('#acts').innerHTML=[...dbActs,...ACTS].map(a=>`<div clas
 function renderNews(){$('#news').innerHTML=[...dbNews,...NEWS].sort((a,b)=>String(b.ng).localeCompare(String(a.ng))).map(n=>{const lk=/^https:\/\//.test(n.link||'')?n.link:'';return `<article class="news"><div class="ncov${n.v?' vid':''}">${n.img?`<img loading="lazy" src="img/${esc(n.img)}.jpg" alt="">`:`<img class="nlogo" src="logo-cgi-icon.png" alt="">`}${n.v?'<span class="nplay">▶</span>':''}</div><div class="nb"><time>${esc(fmtD(n.ng))}${n.src?' · '+esc(n.src):''}</time><h3>${esc(n.td)}</h3><p>${esc(n.nd)}</p>${lk?`<a class="nmore" href="${esc(lk)}" target="_blank" rel="noopener">Xem thêm →</a>`:''}</div></article>`}).join('')}
 function chips(el,cur,set){el.innerHTML=[['all','Tất cả'],...KHOA.filter(k=>!k.isNew).map(k=>[k.id,k.t])].map(([v,l])=>`<button data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(b)set(b.dataset.v)}}
 const ini=n=>String(n||'?').trim().split(/\s+/).slice(-1)[0].slice(0,1).toUpperCase();
-function renderCoaches(){chips($('#fk'),fk,v=>{fk=v;renderCoaches()});
-const list=mergeRemote(coaches).filter(c=>fk==='all'||c.khoa===fk).sort((a,b)=>String(a.ten).localeCompare(String(b.ten),'vi'));
+let cAll=false;
+function renderCoaches(){chips($('#fk'),fk,v=>{fk=v;cAll=false;renderCoaches()});
+const hasPh=c=>/^https:\/\//.test(c.photo||'')||!!c.anh;
+const full=mergeRemote(coaches).filter(c=>fk==='all'||c.khoa===fk).sort((a,b)=>(hasPh(b)-hasPh(a))||String(a.ten).localeCompare(String(b.ten),'vi'));
+const CMAX=10,list=cAll?full:full.slice(0,CMAX);const mb=$('#cmore');if(mb){mb.hidden=full.length<=CMAX;const en=document.documentElement.lang==='en';mb.textContent=cAll?(en?'Show fewer':'Thu gọn'):(en?`Show ${full.length-CMAX} more instructors`:`Xem thêm ${full.length-CMAX} HLV`);mb.onclick=()=>{cAll=!cAll;renderCoaches();if(!cAll)$('#coaches').scrollIntoView({block:'start'})}}
 const cards=list.map(c=>{const tt=String(c.tt||'').split('\n').map(x=>x.trim()).filter(Boolean);const lk=/^https:\/\/coach\.vncentre\.net\//.test(c.link||'')?c.link:'';const tag=lk?'a':'div';return `<${tag} class="coach${lk?' lk':''}"${lk?` href="${esc(lk)}"`:''}><div class="av">${/^https:\/\//.test(c.photo||'')?`<img src="${esc(c.photo)}" alt="">`:c.anh?`<img src="img/${esc(c.anh)}.jpg" alt="">`:esc(ini(c.ten))}</div><div><b>${esc(c.ten)}</b><span>${esc(kName(c.khoa))}${c.tinh?' · '+esc(c.tinh):''}${c.dv?'<br>'+esc(c.dv):''}</span>${c.gt?`<br><span class="gt">${esc(c.gt)}</span>`:''}${c.vnc?`<br><span class="vnc">Mã ${esc(c.vnc)}</span>`:''}${tt.length?`<ul>${tt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${c.cn?(lk?`<span class="more cnl" data-cn="${esc(c.cn)}">Xem chứng nhận CGI</span>`:`<a class="more cnl" href="img/${esc(c.cn)}.jpg" target="_blank" rel="noopener">Xem chứng nhận CGI →</a>`):''}${lk?'<span class="more">Xem hồ sơ chi tiết →</span>':''}</div></${tag}>`}).join('');
 $('#coaches').onclick=e=>{const x=e.target.closest('[data-cn]');if(x){e.preventDefault();e.stopPropagation();window.open('img/'+x.dataset.cn+'.jpg','_blank','noopener')}};$('#coaches').innerHTML=(cards||`<div class="empty" style="grid-column:1/-1">Danh sách HLV ${fk==='all'?'':esc(kName(fk))+' '}đang được cập nhật. Tổng cộng 96 thầy cô, HLV đã hoàn thành 4 khoá CGI năm 2026.</div>`)}
 function renderPhotos(){chips($('#fa'),fa,v=>{fa=v;renderPhotos()});
