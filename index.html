@@ -372,7 +372,7 @@ $('#fbmedia').onclick=e=>{const c=e.target.closest('.cov.vid');if(!c)return;cons
 renderFB();
 
 // Đồng bộ hồ sơ HLV tự cập nhật (đăng nhập VN Centre / Golf Passport, đã duyệt) từ coach.vncentre.net qua coach_site_public().
-const SB={url:'https://zrfipnqkjrhzrscaaeth.supabase.co',key:''};
+const SB={url:'https://zrfipnqkjrhzrscaaeth.supabase.co',key:'sb_publishable_Av1bNAWdHq5SZQSl-JtkQA_PgK6fI-m'};
 let remote=null;
 function mergeRemote(list){if(!remote)return list;const P=remote.profiles||{},certs=remote.certs||[];
 const out=list.map(c=>{const d=(P[c.id]||{}).data;const cs=certs.filter(x=>x.coach_slug===c.id).map(x=>x.name+(x.issuer?' ('+x.issuer+(x.year?' '+x.year:'')+')':''));if(!d&&!cs.length)return c;const n={...c};
