@@ -132,6 +132,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <label>Trường / đơn vị công tác<input id="school" required maxlength="200" placeholder="vd: Trường Tiểu học Kim Liên A"></label>
 <label>Tổ công tác / chuyên ngành<input id="department" required maxlength="200" placeholder="vd: Tổ Giáo dục thể chất"></label>
 <label>Giáo viên chủ nhiệm lớp <small>không bắt buộc</small><input id="homeroom" maxlength="100" placeholder="vd: 3A"></label>
+<label>Mã suất miễn phí của trường <small>nếu trường được cấp, vd: KLA10, PM3</small><input id="foc" maxlength="20" autocapitalize="characters" placeholder="Để trống nếu không có"></label>
 <label>Số CCCD / Hộ chiếu <small>không bắt buộc, dùng khi in chứng nhận</small><input id="id_number" maxlength="30" inputmode="numeric"></label>
 <label class="full">Đồng ý cho Ban tổ chức sử dụng hình ảnh, video ghi lại trong khoá học cho mục đích truyền thông, quảng bá
 <div class="rad"><label><input type="radio" name="consent" value="1" required> Đồng ý</label><label><input type="radio" name="consent" value="0"> Không đồng ý</label></div></label>
@@ -164,6 +165,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <p class="muted" id="fother">Các tài liệu khác: bấm "Mở xem" để xem trên Google Drive.</p><div id="files"></div>
 <p style="margin-top:28px"><button class="lnk" id="edit">Sửa thông tin đăng ký</button> · <a class="lnk" href="/">Về trang CGI Việt Nam</a> · <button class="lnk" id="out">Đăng xuất</button></p>
 <div id="adm" hidden><h2>Quản trị: danh sách đăng ký</h2><p class="muted">Chỉ tài khoản quản trị VN Centre thấy phần này. Dán link ảnh/PDF chứng nhận rồi bấm "Cấp" để chứng nhận hiện trong tài khoản thầy cô.</p>
+<h3>Suất miễn phí theo trường</h3><div class="scroll" id="afoc"></div>
 <p><button class="btn alt" id="csv">Tải danh sách (CSV)</button> <button class="btn" id="cards">In thẻ học viên có mã QR</button></p>
 <details class="card" style="margin-bottom:14px"><summary>Thêm thẻ Tutor / ban tổ chức vào bản in</summary><p class="muted">Mỗi dòng: Họ tên | Mã VNC | Vai trò. Mã QR mở đúng tài khoản của mã VNC đó.</p><textarea id="cextra" rows="4" style="width:100%;font:16px inherit">Vũ Anh Long | VNC-001492 | National CGI Tutor</textarea></details>
 <p class="muted" id="cmsg"></p><div class="scroll"><table id="atab"></table></div></div>
@@ -227,7 +229,7 @@ async function load(force){
 function fill(r){
   r=r||{};const v=(id,x)=>{$(id).value=x||''};
   v('full_name',r.full_name||me.full_name);v('birth_year',r.birth_year);v('phone',r.phone);v('email',r.email||me.email);
-  v('address',r.address);v('school',r.school);v('department',r.department);v('homeroom',r.homeroom);v('id_number',r.id_number);
+  v('address',r.address);v('foc',r.foc_code);v('school',r.school);v('department',r.department);v('homeroom',r.homeroom);v('id_number',r.id_number);
   document.querySelectorAll('input[name=gender]').forEach(i=>i.checked=i.value===r.gender);
   document.querySelectorAll('input[name=consent]').forEach(i=>i.checked=r.photo_consent==null?false:(i.value==='1')===r.photo_consent);
 }
@@ -247,7 +249,10 @@ $('f').onsubmit=async e=>{
   const {data,error}=await sb.rpc('cgi_teacher_register',{p_code:K,p});
   $('sub').disabled=false;
   if(error){m.className='err';m.textContent='Chưa gửi được ('+(error.message||'lỗi')+'). Thầy cô thử lại hoặc liên hệ Hotline VN Centre.';return}
-  me=data;renderAcc();show('v-acc');window.scrollTo(0,0);
+  const fc=$('foc').value.trim();const prev=((me&&me.regs||[]).find(x=>x.course===course)||{}).foc_code||'';
+  if(fc||prev){const fr=await sb.rpc('cgi_teacher_use_foc',{p_course:course,p_code:fc});
+    if(fr.error){m.className='err';m.textContent=/foc_invalid/.test(fr.error.message||'')?'Đã lưu đăng ký, nhưng mã suất miễn phí "'+fc+'" không đúng. Thầy cô kiểm tra lại mã với nhà trường rồi bấm Gửi lại.':'Đã lưu đăng ký, chưa ghi được mã suất miễn phí. Thầy cô thử lại.';await load();show('v-form');return}}
+  await load();window.scrollTo(0,0);
 };
 
 function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
@@ -332,6 +337,8 @@ function renderAcc(){
   $('hello').textContent='Xin chào '+(reg.full_name||me.full_name||'thầy cô')+'. '+(label?('Thầy cô đã đăng ký: '+label+'.'):'');
   $('vnc').textContent=me.student_code||'Đang cấp mã…';
   const box=$('regs');box.textContent='';
+  if(reg.foc_code){const fs={granted:['ok','Suất miễn phí: đã xác nhận'],waitlist:['muted','Suất miễn phí: đang trong danh sách chờ, VN Centre sẽ báo lại'],denied:['muted','Suất miễn phí: chưa được duyệt']}[reg.foc_status]||['muted','Suất miễn phí: đang xử lý'];
+    box.appendChild(el('p',fs[0],fs[1]+' · mã '+reg.foc_code+(reg.foc_school?' ('+reg.foc_school+')':'')))}
   if(reg.school){const p=el('p','muted');p.textContent=[reg.school,reg.department,reg.homeroom?('Chủ nhiệm lớp '+reg.homeroom):''].filter(Boolean).join(' · ');box.appendChild(p)}
   renderPrep();renderPhoto();
   const cert=$('cert');cert.textContent='';
@@ -357,15 +364,21 @@ function renderAcc(){
 let rows=[];
 async function admin(){
   const {data,error}=await sb.rpc('cgi_teacher_admin_list',{p_course:course});if(error)return;rows=data||[];$('adm').hidden=false;
-  const t=$('atab');t.textContent='';const h=el('tr');['Họ tên','Mã VNC','Trường','Tổ','Chủ nhiệm','Điện thoại','Email','CCCD','Ảnh','Chứng nhận'].forEach(x=>h.appendChild(el('th',null,x)));t.appendChild(h);
+  const fl=await sb.rpc('cgi_foc_admin_list',{p_course:course});const fb2=$('afoc');fb2.textContent='';
+  if(!fl.error&&(fl.data||[]).length){const ft=el('table');const fh=el('tr');['Mã','Trường','Suất','Đã dùng','Còn lại','Chờ','Đầu mối'].forEach(x=>fh.appendChild(el('th',null,x)));ft.appendChild(fh);
+    fl.data.forEach(f=>{const tr=el('tr');[f.code,f.school,f.seats,f.granted,Math.max(0,f.seats-f.granted),f.waitlist,f.contact].forEach(x=>tr.appendChild(el('td',null,String(x??''))));ft.appendChild(tr)});fb2.appendChild(ft)}
+  const t=$('atab');t.textContent='';const h=el('tr');['Họ tên','Mã VNC','Trường','Tổ','Chủ nhiệm','Điện thoại','Email','CCCD','Ảnh','Suất miễn phí','Chứng nhận'].forEach(x=>h.appendChild(el('th',null,x)));t.appendChild(h);
   rows.forEach(r=>{const tr=el('tr');[r.full_name,r.student_code,r.school,r.department,r.homeroom,r.phone,r.email,r.id_number,r.photo_consent?'Đồng ý':'Không'].forEach(x=>tr.appendChild(el('td',null,x||'')));
+    const tf=el('td');if(r.foc_code){tf.appendChild(el('div',null,r.foc_code+' · '+({granted:'Đã xác nhận',waitlist:'Chờ',denied:'Không duyệt'}[r.foc_status]||'')));
+      [['granted','Duyệt'],['denied','Không duyệt']].forEach(([k,lb])=>{if(r.foc_status===k)return;const bb=el('button','btn alt',lb);bb.style.margin='4px 4px 0 0';bb.onclick=async()=>{const {error}=await sb.rpc('cgi_foc_admin_set',{p_reg:r.id,p_status:k});if(error)alertBox(tf,'Lỗi: '+error.message);else admin()};tf.appendChild(bb)})}
+    tr.appendChild(tf);
     const td=el('td');const i=el('input');i.placeholder='https://… link chứng nhận';i.value=r.cert_url||'';i.style.minWidth='200px';const b=el('button','btn alt',r.status==='certified'?'Cập nhật':'Cấp');b.style.marginTop='6px';
     b.onclick=async()=>{const url=i.value.trim();if(!/^https:\/\//.test(url)){alertBox(td,'Link phải bắt đầu bằng https://');return}
       const {error}=await sb.rpc('cgi_teacher_admin_set',{p_id:r.id,p_status:'certified',p_cert_url:url});alertBox(td,error?('Lỗi: '+error.message):'Đã cấp')};
     td.append(i,b);tr.appendChild(td);t.appendChild(tr)});
 }
 function alertBox(td,msg){let s=td.querySelector('.st');if(!s){s=el('div','st muted');td.appendChild(s)}s.textContent=msg}
-$('csv').onclick=()=>{const cols=['full_name','student_code','gender','birth_year','phone','email','address','school','department','homeroom','id_number','photo_consent','status','cert_url','created_at'];
+$('csv').onclick=()=>{const cols=['full_name','student_code','gender','birth_year','phone','email','address','school','department','homeroom','id_number','photo_consent','foc_code','foc_status','status','cert_url','created_at'];
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const csv='﻿'+cols.join(',')+'\n'+rows.map(r=>cols.map(c=>q(r[c])).join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='dang-ky-giao-vien-'+course+'.csv';a.click()};
 $('cards').onclick=async()=>{const m=$('cmsg');m.textContent='Đang tạo thẻ…';
