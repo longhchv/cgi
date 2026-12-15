@@ -52,6 +52,12 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .scroll{overflow-x:auto}
 .muted{color:var(--mute);font-size:14px}
 [hidden]{display:none!important}
+.prep{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.prep li label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;min-height:44px}
+.prep input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok);flex:none}
+.prep li.done label{background:var(--soft)}.prep li.done span{text-decoration:line-through;color:var(--mute)}
+.prep small{display:block;color:var(--mute);font-size:13px}.prep li.done small{text-decoration:none}
+.pcount{font-weight:600}
 </style>
 </head>
 <body>
@@ -98,6 +104,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <div class="idc"><div><small>Mã VNC của thầy cô</small><div class="code" id="vnc"></div><small>Dùng mã này hoặc email để đăng nhập các ứng dụng VN Centre</small></div>
 </div>
 <div id="regs"></div>
+<h2>Chuẩn bị trước khi đến lớp</h2><p class="muted">Thầy cô tích vào từng mục khi đã chuẩn bị xong. <span class="pcount" id="pcount"></span></p><ul class="prep" id="prep"></ul>
 <h2>Chứng nhận CGI</h2><div id="cert" class="card"></div>
 <h2>Tài liệu hỗ trợ</h2><p class="muted">Bấm "Mở xem" để xem trên Google Drive, "Tải về" để lưu hoặc in.</p><div id="files"></div>
 <p style="margin-top:28px"><button class="lnk" id="edit">Sửa thông tin đăng ký</button> · <a class="lnk" href="/">Về trang CGI Việt Nam</a> · <button class="lnk" id="out">Đăng xuất</button></p>
@@ -170,12 +177,20 @@ $('f').onsubmit=async e=>{
 };
 
 function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+
+const PREP=[['Giày thể thao đế bằng','Học thực hành cả 2 ngày, di chuyển nhiều'],['Trang phục thể thao dễ vận động','Tham gia trò chơi và đứng lớp thử'],['Bình nước cá nhân','Uống thêm ngoài nước ban tổ chức chuẩn bị'],['Bút và sổ ghi chép','Ghi ý tưởng trò chơi, giáo án'],['Điện thoại sạc đầy','Mở tài liệu trong tài khoản này'],['Có mặt trước giờ học 15 phút','Nhận thẻ, tài liệu, gửi xe'],['Mũ và kem chống nắng','Khi học ngoài trời'],['Áo khoác mỏng hoặc áo mưa','Tháng 12 Hà Nội lạnh, có thể mưa'],['Đọc trước CGI Support Pack','Bản điện tử ở mục Tài liệu hỗ trợ bên dưới']];
+function renderPrep(){const key='cgi-prep-'+(course||'x');let st={};try{st=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
+  const ul=$('prep');ul.textContent='';const cnt=()=>{const n=PREP.filter((_,i)=>st[i]).length;$('pcount').textContent='Đã xong '+n+'/'+PREP.length+(n===PREP.length?' – sẵn sàng vào lớp!':'.')};
+  PREP.forEach(([t,w],i)=>{const li=el('li',st[i]?'done':null);const lb=el('label');const cb=el('input');cb.type='checkbox';cb.id='prep-'+i;cb.checked=!!st[i];
+    const tx=el('div');tx.appendChild(el('span',null,t));tx.appendChild(el('small',null,w));lb.append(cb,tx);li.appendChild(lb);ul.appendChild(li);
+    cb.onchange=()=>{st[i]=cb.checked;li.className=cb.checked?'done':'';try{localStorage.setItem(key,JSON.stringify(st))}catch(e){}cnt()}});cnt()}
 function renderAcc(){
   const reg=(me.regs||[]).find(r=>r.course===course)||(me.regs||[])[0]||{};
   $('hello').textContent='Xin chào '+(reg.full_name||me.full_name||'thầy cô')+'. '+(label?('Thầy cô đã đăng ký: '+label+'.'):'');
   $('vnc').textContent=me.student_code||'Đang cấp mã…';
   const box=$('regs');box.textContent='';
   if(reg.school){const p=el('p','muted');p.textContent=[reg.school,reg.department,reg.homeroom?('Chủ nhiệm lớp '+reg.homeroom):''].filter(Boolean).join(' · ');box.appendChild(p)}
+  renderPrep();
   const cert=$('cert');cert.textContent='';
   const cr=(me.regs||[]).find(r=>r.status==='certified'&&r.cert_url);
   if(cr&&/^https:\/\//.test(cr.cert_url)){
