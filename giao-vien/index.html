@@ -58,6 +58,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .prep li.done label{background:var(--soft)}.prep li.done span{text-decoration:line-through;color:var(--mute)}
 .prep small{display:block;color:var(--mute);font-size:13px}.prep li.done small{text-decoration:none}
 .pcount{font-weight:600}
+.qwarn{background:light-dark(#fff3cd,#3a2f0b);border:1px solid #D9A40A;border-radius:12px;padding:12px 14px;font-size:15px}
 </style>
 </head>
 <body>
@@ -67,6 +68,19 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <div id="v-load"><p class="muted">Đang tải…</p></div>
 
 <div id="v-bad" hidden><h1>Link đăng ký chưa đúng</h1><p class="lead">Link này không còn dùng được hoặc bị thiếu ký tự. Thầy cô vui lòng mở lại đúng link VN Centre đã gửi, hoặc liên hệ Hotline VN Centre.</p></div>
+
+<div id="v-qlogin" hidden>
+<h1>Tài khoản CGI Việt Nam</h1>
+<p class="lead" id="qhint">Đăng nhập bằng Golf Passport (mã VNC hoặc email) để mở tài khoản của thầy cô.</p>
+<div class="card soft"><p><a class="btn" id="go-qlogin" href="#">Đăng nhập Golf Passport</a></p>
+<p class="muted">Chỉ cần đăng nhập một lần trên điện thoại này. Lần sau quét mã trên thẻ là vào thẳng tài khoản.</p></div></div>
+
+<div id="v-none" hidden>
+<h1>Tài khoản CGI Việt Nam</h1>
+<p class="lead" id="nhello"></p>
+<div class="card soft" id="ntutor" hidden><p><b>Khu National Tutor:</b> tài liệu giảng dạy và checklist chuẩn bị khoá nằm ở trang chính CGI Việt Nam, ngay dưới mục tài liệu.</p><p><a class="btn" href="/">Mở trang chính CGI Việt Nam</a></p></div>
+<p class="muted" id="nnone" hidden>Tài khoản này chưa đăng ký khoá CGI nào. Thầy cô mở link đăng ký VN Centre đã gửi để đăng ký khoá học.</p>
+<p style="margin-top:28px"><button class="lnk" id="nout">Đăng xuất</button></p></div>
 
 <div id="v-login" hidden>
 <h1>Đăng ký khoá HLV Golf Cộng đồng CGI</h1>
@@ -99,7 +113,9 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 </div>
 
 <div id="v-acc" hidden>
+<p class="qwarn" id="qwarn" hidden></p>
 <h1>Tài khoản của tôi</h1>
+<div class="card soft" id="atutor" hidden><p><b>Thầy cô là National Tutor.</b> Tài liệu giảng dạy và checklist chuẩn bị khoá ở trang chính.</p><p><a class="btn" href="/">Mở trang chính CGI Việt Nam</a></p></div>
 <p class="lead" id="hello"></p>
 <div class="idc"><div><small>Mã VNC của thầy cô</small><div class="code" id="vnc"></div><small>Dùng mã này hoặc email để đăng nhập các ứng dụng VN Centre</small></div>
 </div>
@@ -109,7 +125,9 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <h2>Tài liệu hỗ trợ</h2><p class="muted">Bấm "Mở xem" để xem trên Google Drive, "Tải về" để lưu hoặc in.</p><div id="files"></div>
 <p style="margin-top:28px"><button class="lnk" id="edit">Sửa thông tin đăng ký</button> · <a class="lnk" href="/">Về trang CGI Việt Nam</a> · <button class="lnk" id="out">Đăng xuất</button></p>
 <div id="adm" hidden><h2>Quản trị: danh sách đăng ký</h2><p class="muted">Chỉ tài khoản quản trị VN Centre thấy phần này. Dán link ảnh/PDF chứng nhận rồi bấm "Cấp" để chứng nhận hiện trong tài khoản thầy cô.</p>
-<p><button class="btn alt" id="csv">Tải danh sách (CSV)</button></p><div class="scroll"><table id="atab"></table></div></div>
+<p><button class="btn alt" id="csv">Tải danh sách (CSV)</button> <button class="btn" id="cards">In thẻ học viên có mã QR</button></p>
+<details class="card" style="margin-bottom:14px"><summary>Thêm thẻ Tutor / ban tổ chức vào bản in</summary><p class="muted">Mỗi dòng: Họ tên | Mã VNC | Vai trò. Mã QR mở đúng tài khoản của mã VNC đó.</p><textarea id="cextra" rows="4" style="width:100%;font:16px inherit">Vũ Anh Long | VNC-001492 | National CGI Tutor</textarea></details>
+<p class="muted" id="cmsg"></p><div class="scroll"><table id="atab"></table></div></div>
 </div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -120,10 +138,15 @@ const setPal=p=>{p=['vnc','gp'].includes(p)?p:'def';document.documentElement.dat
 ['def','vnc','gp'].forEach(k=>$('p-'+k).onclick=()=>setPal(k));try{setPal(localStorage.getItem('cgi-pal2')||'def')}catch(e){setPal('def')}
 
 const SBU='https://zrfipnqkjrhzrscaaeth.supabase.co',SBK='sb_publishable_Av1bNAWdHq5SZQSl-JtkQA_PgK6fI-m';
-const show=v=>['v-load','v-bad','v-login','v-form','v-acc'].forEach(x=>$(x).hidden=x!==v);
+const show=v=>['v-load','v-bad','v-qlogin','v-none','v-login','v-form','v-acc'].forEach(x=>$(x).hidden=x!==v);
 const u=new URL(location.href);const K=(u.searchParams.get('k')||'').trim();
 let sb,me=null,course=null,label='';
-const ret=()=>location.origin+'/giao-vien/?k='+encodeURIComponent(K);
+const QV=(u.searchParams.get('vnc')||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);
+const ret=()=>location.origin+'/giao-vien/'+(K?'?k='+encodeURIComponent(K):(QV?'?vnc='+encodeURIComponent(QV):''));
+const ACC=!K;
+const clabel=c=>{const m=/^cgi(\d+)$/i.exec(c||'');return m?'khoá CGI '+m[1]:(c||'').toUpperCase()};
+async function tutorBox(id){try{const {data}=await sb.rpc('cgi_is_tutor');if(data===true)$(id).hidden=false}catch(e){}}
+function qcheck(){const w=$('qwarn');if(QV&&me&&me.student_code&&String(me.student_code).toUpperCase()!==QV){w.textContent='Thẻ vừa quét là của mã '+QV+', nhưng điện thoại này đang đăng nhập mã '+me.student_code+'. Nếu đây không phải tài khoản của thầy cô, hãy bấm Đăng xuất ở cuối trang rồi đăng nhập lại.';w.hidden=false}}
 
 async function init(){
   if(!window.supabase){show('v-bad');return}
@@ -132,7 +155,11 @@ async function init(){
   if(code){u.searchParams.delete('code');u.searchParams.delete('gp');history.replaceState(null,'',u.pathname+(u.search||''));
     try{const r=await fetch(SBU+'/functions/v1/login-link',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({action:'sso_session',app:'cgi',code})});
       const j=await r.json().catch(()=>({}));if(j.token_hash)await sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})}catch(e){}}
-  if(!K){show('v-bad');return}
+  if(ACC){
+    $('go-qlogin').href='https://app.vncentre.net/sso?app=cgi&return='+encodeURIComponent(ret());
+    if(QV)$('qhint').textContent='Thẻ của mã '+QV+'. Đăng nhập Golf Passport bằng mã này hoặc email của thầy cô để mở tài khoản.';
+    const {data:{session}}=await sb.auth.getSession();if(!session){show('v-qlogin');return}
+    await load();return}
   const {data:chk,error:ce}=await sb.rpc('cgi_teacher_check',{p_code:K});
   if(ce||!chk||!chk.ok){show('v-bad');return}
   course=chk.course;label=chk.label||'';$('lbl').textContent=label;$('lbl2').textContent=label;
@@ -145,9 +172,15 @@ async function init(){
 async function load(force){
   const {data,error}=await sb.rpc('cgi_teacher_me');
   if(error){show('v-login');return}
-  me=data;const reg=(me.regs||[]).find(r=>r.course===course);
+  me=data;
+  if(ACC){const r0=(me.regs||[])[0];
+    if(!r0){$('nhello').textContent='Xin chào '+(me.full_name||'')+(me.student_code?' · '+me.student_code:'')+'.';$('nnone').hidden=false;tutorBox('ntutor');show('v-none');return}
+    course=r0.course;label=clabel(course);
+    if(force){fill(r0);show('v-form');return}
+    renderAcc();qcheck();tutorBox('atutor');show('v-acc');return}
+  const reg=(me.regs||[]).find(r=>r.course===course);
   if(!reg||force){fill(reg);show('v-form');return}
-  renderAcc();show('v-acc');
+  renderAcc();qcheck();tutorBox('atutor');show('v-acc');
 }
 
 function fill(r){
@@ -223,8 +256,19 @@ function alertBox(td,msg){let s=td.querySelector('.st');if(!s){s=el('div','st mu
 $('csv').onclick=()=>{const cols=['full_name','student_code','gender','birth_year','phone','email','address','school','department','homeroom','id_number','photo_consent','status','cert_url','created_at'];
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const csv='﻿'+cols.join(',')+'\n'+rows.map(r=>cols.map(c=>q(r[c])).join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='dang-ky-giao-vien-'+course+'.csv';a.click()};
+$('cards').onclick=async()=>{const m=$('cmsg');m.textContent='Đang tạo thẻ…';
+  try{if(!window.QRCode)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}catch(e){m.textContent='Không tải được thư viện mã QR, thử lại sau.';return}
+  const ppl=rows.filter(r=>r.status!=='cancelled').map(r=>({n:r.full_name,c:r.student_code,s:r.school,role:'Học viên'}));
+  $('cextra').value.split('\n').map(x=>x.split('|').map(y=>y.trim())).filter(x=>x[0]).forEach(x=>ppl.push({n:x[0],c:(x[1]||'').toUpperCase(),s:'',role:x[2]||'Tutor'}));
+  const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const qr=t=>{const d=document.createElement('div');new QRCode(d,{text:t,width:300,height:300,correctLevel:QRCode.CorrectLevel.M});const cv=d.querySelector('canvas');return cv?cv.toDataURL('image/png'):''};
+  const lab=label||clabel(course);
+  const cards=ppl.map(x=>{const url=location.origin+'/giao-vien/'+(x.c?'?vnc='+encodeURIComponent(x.c):'');const tu=x.role!=='Học viên';
+    return '<div class="cd'+(tu?' tu':'')+'"><div class="top"><img src="'+location.origin+'/logo-cgi-icon.png" alt=""><span>CGI Việt Nam</span></div><div class="rl">'+esc(x.role)+'</div><div class="nm">'+esc(x.n)+'</div><div class="sc">'+esc(x.s)+'</div>'+(x.c?'<img class="qr" src="'+qr(url)+'" alt=""><div class="cv">'+esc(x.c)+'</div><div class="hint">Quét mã để mở tài khoản</div>':'<div class="hint">Chưa có mã VNC</div>')+'<div class="cs">'+esc(lab)+'</div></div>'}).join('');
+  const w=window.open('','_blank');if(!w){m.textContent='Trình duyệt chặn cửa sổ mới, hãy cho phép cửa sổ bật lên rồi bấm lại.';return}
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Thẻ học viên '+esc(lab)+'</title><style>@page{size:A4;margin:8mm}body{margin:0;font-family:"Noto Sans",Arial,sans-serif;color:#111A48}.g{display:grid;grid-template-columns:repeat(3,54mm);gap:4mm;justify-content:center}.cd{width:54mm;height:86mm;border:0.3mm solid #c9cbd6;border-radius:3mm;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;break-inside:avoid;box-sizing:border-box;padding-bottom:3mm}.top{width:100%;background:#0B2349;color:#fff;display:flex;align-items:center;justify-content:center;gap:2mm;padding:2.5mm 0;font-weight:700;font-size:10pt}.top img{width:6mm;height:6mm}.tu .top{background:#F26639}.rl{margin-top:2mm;font-size:7.5pt;font-weight:700;letter-spacing:.02em;color:#F26639}.tu .rl{color:#0B2349}.nm{font-size:12pt;font-weight:700;line-height:1.15;margin:1mm 3mm 0}.sc{font-size:7.5pt;color:#4f5677;margin:0.5mm 3mm 0;min-height:3mm}.qr{width:30mm;height:30mm;margin-top:2mm}.cv{font-size:10pt;font-weight:700;letter-spacing:.05em}.hint{font-size:6.5pt;color:#4f5677}.cs{margin-top:auto;font-size:6.5pt;color:#4f5677;padding:0 3mm}@media screen{body{padding:10mm;background:#eee}.cd{background:#fff}}</style></head><body><div class="g">'+cards+'</div><script>window.onload=()=>setTimeout(()=>print(),300)<\/script></body></html>');w.document.close();m.textContent='Đã mở '+ppl.length+' thẻ ở cửa sổ mới để in (khổ A4, 9 thẻ/trang, thẻ 54 × 86 mm).'};
 $('edit').onclick=()=>load(true);
-$('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+$('out').onclick=$('nout').onclick=async()=>{await sb.auth.signOut();location.reload()};
 init().catch(()=>show('v-bad'));
 })();
 </script>
