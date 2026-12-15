@@ -340,7 +340,8 @@ function renderAcc(){
     const p=el('p','ok','Thầy cô đã được cấp chứng nhận HLV Golf Cộng đồng CGI'+(cr.cert_issued_at?(' ngày '+cr.cert_issued_at.split('-').reverse().join('/')):'')+'.');cert.appendChild(p);
     if(/\.(jpe?g|png|webp)(\?|$)/i.test(cr.cert_url)){const d=el('div','cert');const i=el('img');i.src=cr.cert_url;i.alt='Chứng nhận CGI';d.appendChild(i);cert.appendChild(d)}
     const a=el('a','btn alt','Mở / tải chứng nhận');a.href=cr.cert_url;a.target='_blank';a.rel='noopener';cert.appendChild(a);
-  }else cert.appendChild(el('p','muted','Chứng nhận sẽ hiện ở đây sau khi thầy cô hoàn thành khoá học và được The R&A, VGA cấp.'));
+    cert.appendChild(el('p','muted','Hồ sơ huấn luyện viên của thầy cô đã được gửi tới VN Centre. Sau khi VN Centre duyệt, thầy cô đăng nhập coach.vncentre.net hoặc cgi.vncentre.net để vào phần dành cho HLV và cập nhật hồ sơ.'));
+  }else cert.appendChild(el('p','muted','Chứng nhận sẽ hiện ở đây sau khi thầy cô hoàn thành khoá học và được The R&A, VGA cấp. Có chứng nhận và được VN Centre duyệt, tài khoản sẽ mở thêm phần dành cho huấn luyện viên.'));
   renderViewer(me.files);
   const fb=$('files');fb.textContent='';const groups={};
   (me.files||[]).filter(f=>!(/drive\.google\.com\/file\/d\//.test(f.url||'')&&(f.kind||'PDF')==='PDF')).forEach(f=>{(groups[f.group||'Tài liệu']=groups[f.group||'Tài liệu']||[]).push(f)});
