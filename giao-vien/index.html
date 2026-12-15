@@ -66,6 +66,13 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .vbar button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
 .vframe{height:min(78vh,900px);background:#525659}.vframe iframe{width:100%;height:100%;border:0;display:block}
 .vnote{padding:8px 12px;margin:0}
+.vframe{position:relative;overflow:hidden}.vmask{position:absolute;top:0;right:0;width:64px;height:56px;background:transparent}
+.viewer.full{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;display:flex;flex-direction:column;height:100dvh}
+.viewer.full .vframe{flex:1;height:auto}.viewer.full .vnote{display:none}
+.vbar .vfull{background:var(--gold);color:#fff;border-color:var(--gold)}
+.viewer{-webkit-user-select:none;user-select:none}
+.vwm{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;gap:60px 40px;padding:20px;transform:rotate(-24deg) scale(1.4);opacity:.16}
+.vwm span{font:700 15px sans-serif;color:#000;white-space:nowrap;text-shadow:0 0 2px #fff}
 </style>
 </head>
 <body>
@@ -131,9 +138,9 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <h2>Chứng nhận CGI</h2><div id="cert" class="card"></div>
 <h2>Tài liệu hỗ trợ</h2>
 <div class="viewer" id="viewer" hidden><div class="vbar"><div class="vtabs" id="vtabs"></div><div class="vlang" id="vlang"></div></div>
-<div class="vframe"><iframe id="vif" title="Xem tài liệu" allow="autoplay; fullscreen" loading="lazy"></iframe></div>
-<p class="muted vnote">Tài liệu mở ngay trên trang. Nếu không hiện, bấm "Mở toàn màn hình" hoặc "Tải về".</p></div>
-<p class="muted">Các tài liệu khác: bấm "Mở xem" để xem trên Google Drive, "Tải về" để lưu hoặc in.</p><div id="files"></div>
+<div class="vframe"><iframe id="vif" title="Xem tài liệu" loading="lazy"></iframe><div class="vmask" aria-hidden="true"></div><div class="vwm" id="vwm" aria-hidden="true"></div></div>
+<p class="muted vnote">Bấm "Phóng to" để đọc toàn màn hình trên điện thoại. Tài liệu chỉ xem trực tuyến, không tải về.</p></div>
+<p class="muted" id="fother">Các tài liệu khác: bấm "Mở xem" để xem trên Google Drive.</p><div id="files"></div>
 <p style="margin-top:28px"><button class="lnk" id="edit">Sửa thông tin đăng ký</button> · <a class="lnk" href="/">Về trang CGI Việt Nam</a> · <button class="lnk" id="out">Đăng xuất</button></p>
 <div id="adm" hidden><h2>Quản trị: danh sách đăng ký</h2><p class="muted">Chỉ tài khoản quản trị VN Centre thấy phần này. Dán link ảnh/PDF chứng nhận rồi bấm "Cấp" để chứng nhận hiện trong tài khoản thầy cô.</p>
 <p><button class="btn alt" id="csv">Tải danh sách (CSV)</button> <button class="btn" id="cards">In thẻ học viên có mã QR</button></p>
@@ -232,12 +239,15 @@ function renderPrep(){const key='cgi-prep-'+(course||'x');let st={};try{st=JSON.
 function renderViewer(files){const docs=(files||[]).filter(f=>/drive\.google\.com\/file\/d\//.test(f.url||'')&&(f.kind||'PDF')==='PDF');
   const box=$('viewer');if(!docs.length){box.hidden=true;return}box.hidden=false;let cur=0,lang='vi';
   const fid=u=>(/\/file\/d\/([\w-]+)/.exec(u||'')||[])[1];
-  const draw=()=>{const d=docs[cur];if(lang==='en'&&!d.en_url)lang='vi';const u=lang==='en'?d.en_url:d.url,dl=lang==='en'?d.en_dl:d.dl;
+  const draw=()=>{const d=docs[cur];if(lang==='en'&&!d.en_url)lang='vi';const u=lang==='en'?d.en_url:d.url;
     const tb=$('vtabs');tb.textContent='';docs.forEach((x,i)=>{const b=el('button',null,(x.title||'').replace(/\s*–.*$/,''));b.type='button';b.setAttribute('aria-pressed',i===cur);b.onclick=()=>{cur=i;draw()};tb.appendChild(b)});
     const lg=$('vlang');lg.textContent='';if(d.en_url)[['vi','Tiếng Việt'],['en','English']].forEach(([k,t])=>{const b=el('button',null,t);b.type='button';b.setAttribute('aria-pressed',lang===k);b.onclick=()=>{lang=k;draw()};lg.appendChild(b)});
-    const o=el('a',null,'Mở toàn màn hình');o.href=u;o.target='_blank';o.rel='noopener';lg.appendChild(o);
-    if(dl&&/^https:\/\//.test(dl)){const a=el('a',null,'Tải về');a.href=dl;a.target='_blank';a.rel='noopener';lg.appendChild(a)}
+    const full=box.classList.contains('full');const fz=el('button','vfull',full?'Thu nhỏ ✕':'Phóng to');fz.type='button';fz.onclick=()=>toggleFull();lg.appendChild(fz);
     const id=fid(u);$('vif').src=id?'https://drive.google.com/file/d/'+id+'/preview':''};
+  const wm=((me&&me.full_name)||'')+' · '+((me&&me.student_code)||'')+' · CGI Việt Nam';const w=$('vwm');w.textContent='';for(let i=0;i<40;i++)w.appendChild(el('span',null,wm));
+  const toggleFull=()=>{const on=!box.classList.contains('full');box.classList.toggle('full',on);document.body.style.overflow=on?'hidden':'';
+    try{if(on&&box.requestFullscreen)box.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}draw()};
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&box.classList.contains('full')){box.classList.remove('full');document.body.style.overflow='';draw()}});
   draw()}
 function renderAcc(){
   const reg=(me.regs||[]).find(r=>r.course===course)||(me.regs||[])[0]||{};
@@ -255,14 +265,13 @@ function renderAcc(){
   }else cert.appendChild(el('p','muted','Chứng nhận sẽ hiện ở đây sau khi thầy cô hoàn thành khoá học và được The R&A, VGA cấp.'));
   renderViewer(me.files);
   const fb=$('files');fb.textContent='';const groups={};
-  (me.files||[]).forEach(f=>{(groups[f.group||'Tài liệu']=groups[f.group||'Tài liệu']||[]).push(f)});
+  (me.files||[]).filter(f=>!(/drive\.google\.com\/file\/d\//.test(f.url||'')&&(f.kind||'PDF')==='PDF')).forEach(f=>{(groups[f.group||'Tài liệu']=groups[f.group||'Tài liệu']||[]).push(f)});
   Object.entries(groups).forEach(([g,L])=>{fb.appendChild(el('h3',null,g));const gr=el('div','grid');
     L.forEach(f=>{if(!/^https:\/\//.test(f.url||''))return;const c=el('div','fi');c.appendChild(el('small',null,f.kind||''));c.appendChild(el('b',null,f.title||''));
       const ac=el('div','act');const o=el('a',null,f.kind==='Thư mục'?'Mở thư mục':'Mở xem');o.href=f.url;o.target='_blank';o.rel='noopener';ac.appendChild(o);
-      if(f.dl&&/^https:\/\//.test(f.dl)){const d=el('a',null,'Tải về');d.href=f.dl;d.target='_blank';d.rel='noopener';ac.appendChild(d)}
-      if(f.en_url&&/^https:\/\//.test(f.en_url)){const e=el('a',null,'Bản English');e.href=f.en_url;e.target='_blank';e.rel='noopener';ac.appendChild(e)}
+
       c.appendChild(ac);gr.appendChild(c)});fb.appendChild(gr)});
-  if(!Object.keys(groups).length)fb.appendChild(el('p','muted','Tài liệu đang được cập nhật.'));
+  $('fother').hidden=!Object.keys(groups).length;
   if(me.is_admin)admin();
 }
 
