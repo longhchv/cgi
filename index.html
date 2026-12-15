@@ -501,7 +501,7 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>ymd(new Date());
 const due=i=>{if(!st.course||!st.course.start_date||i.days_before==null)return null;const d=new Date(st.course.start_date+'T00:00:00');d.setDate(d.getDate()-i.days_before);return ymd(d)};
 const vn=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
-const need=i=>{const q=(st.course&&st.course.students<=16)?i.q16:i.q32;return q==null?'':String(+q)};
+const need=i=>{const n=(st.course&&st.course.students)||32;let q=n<=16?i.q16:i.q32;if(q==null)return '';q=+q;if(n>32&&i.q32!=null&&+i.q32>=32&&+i.q32<100)q+=n-32;return String(q)};
 const late=i=>{const d=due(i);return !!d&&d<today()&&i.status!=='done'&&i.status!=='skip'};
 async function call(fn,args){const{data,error}=await sb.rpc(fn,args);if(error){msg='Chưa lưu được: '+(error.message||'lỗi');draw();throw error}msg='';return data}
 async function load(c,label){try{st=await call('cgi_tutor_prep',{p_course:c,p_label:label||null});cur=c;try{localStorage.setItem('cgi-prep-course',c)}catch(e){}draw()}catch(e){if(c!=='cgi05'){cur='cgi05';load('cgi05')}}}
@@ -512,7 +512,7 @@ root.replaceChildren();const c=st.course;
 root.append(el('h2',{text:'Checklist chuẩn bị khoá'}),el('p',{class:'lead',text:'Dùng chung cho 3 National Tutor. Mọi thay đổi lưu ngay; tên người sửa gần nhất hiện ở mỗi dòng.'}));
 if(!c){root.append(el('p',{class:msg?'perr':'',text:msg||'Đang tải…'}));return}
 const sel=el('select',{id:'prep-course',on:{change:e=>{const v=e.target.value;if(v==='__new'){addCourse();return}load(v)}}},st.courses.map(k=>el('option',{value:k.course,selected:k.course===cur,text:k.label||k.course})),el('option',{value:'__new',text:'+ Khoá mới…'}));
-const stu=el('select',{id:'prep-stu',on:{change:e=>setCourse({students:+e.target.value})}},[16,32].map(n=>el('option',{value:n,selected:c.students<=16?n===16:n===32,text:'Lớp '+n+' học viên'})));
+const stu=el('input',{id:'prep-stu',type:'number',min:1,max:200,inputmode:'numeric',value:c.students||32,title:'Sĩ số học viên (≤16: định mức lớp 16; trên 16: định mức lớp 32, đồ dùng theo đầu người tự cộng thêm khi trên 32)',on:{change:e=>{const v=Math.max(1,Math.min(200,parseInt(e.target.value,10)||32));setCourse({students:v})}}});
 const dt=el('input',{type:'date',id:'prep-date',value:c.start_date||'',on:{change:e=>setCourse({start_date:e.target.value})}});
 const lb=el('input',{id:'prep-label',value:c.label||'',on:{change:e=>{const o=st.courses.find(k=>k.course===cur);if(o)o.label=e.target.value;setCourse({label:e.target.value})}}});
 root.append(el('div',{class:'pbar'},el('label',{},'Khoá',sel),el('label',{},'Tên khoá',lb),el('label',{},'Ngày khai giảng',dt),el('label',{},'Sĩ số',stu)));
