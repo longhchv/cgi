@@ -73,6 +73,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .viewer{-webkit-user-select:none;user-select:none}
 .vwm{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;gap:60px 40px;padding:20px;transform:rotate(-24deg) scale(1.4);opacity:.16}
 .vwm span{font:700 15px sans-serif;color:#000;white-space:nowrap;text-shadow:0 0 2px #fff}
+.viewer.full.rot{inset:auto;top:0;left:0;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
 </style>
 </head>
 <body>
@@ -242,12 +243,21 @@ function renderViewer(files){const docs=(files||[]).filter(f=>/drive\.google\.co
   const draw=()=>{const d=docs[cur];if(lang==='en'&&!d.en_url)lang='vi';const u=lang==='en'?d.en_url:d.url;
     const tb=$('vtabs');tb.textContent='';docs.forEach((x,i)=>{const b=el('button',null,(x.title||'').replace(/\s*–.*$/,''));b.type='button';b.setAttribute('aria-pressed',i===cur);b.onclick=()=>{cur=i;draw()};tb.appendChild(b)});
     const lg=$('vlang');lg.textContent='';if(d.en_url)[['vi','Tiếng Việt'],['en','English']].forEach(([k,t])=>{const b=el('button',null,t);b.type='button';b.setAttribute('aria-pressed',lang===k);b.onclick=()=>{lang=k;draw()};lg.appendChild(b)});
-    const full=box.classList.contains('full');const fz=el('button','vfull',full?'Thu nhỏ ✕':'Phóng to');fz.type='button';fz.onclick=()=>toggleFull();lg.appendChild(fz);
+    const full=box.classList.contains('full');const fz=el('button','vfull',full?'Thu nhỏ ✕':'Toàn màn hình');fz.type='button';fz.onclick=()=>toggleFull();lg.appendChild(fz);
+    if(full){const rt=el('button',null,box.classList.contains('rot')?'Xoay dọc':'Xoay ngang');rt.type='button';rt.onclick=()=>rotate();lg.appendChild(rt)}
     const id=fid(u);$('vif').src=id?'https://drive.google.com/file/d/'+id+'/preview':''};
   const wm=((me&&me.full_name)||'')+' · '+((me&&me.student_code)||'')+' · CGI Việt Nam';const w=$('vwm');w.textContent='';for(let i=0;i<40;i++)w.appendChild(el('span',null,wm));
-  const toggleFull=()=>{const on=!box.classList.contains('full');box.classList.toggle('full',on);document.body.style.overflow=on?'hidden':'';
-    try{if(on&&box.requestFullscreen)box.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen()}catch(e){}draw()};
-  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&box.classList.contains('full')){box.classList.remove('full');document.body.style.overflow='';draw()}});
+  const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  const fsReq=async()=>{try{const f=box.requestFullscreen||box.webkitRequestFullscreen;if(f){await f.call(box);return true}}catch(e){}return false};
+  const fsExit=()=>{try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}};
+  const off=()=>{box.classList.remove('full','rot');document.body.style.overflow='';try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}};
+  const toggleFull=async()=>{if(box.classList.contains('full')){fsExit();off();draw();return}
+    box.classList.add('full');document.body.style.overflow='hidden';draw();await fsReq()};
+  // Xoay ngang: máy hỗ trợ khoá hướng (Android, khi đang toàn màn hình) thì xoay thật; còn lại (iPhone) xoay khung bằng CSS
+  const rotate=async()=>{if(box.classList.contains('rot')){box.classList.remove('rot');try{screen.orientation.unlock()}catch(e){}draw();return}
+    let ok=false;try{if(fsEl()&&screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');ok=true}}catch(e){}
+    if(!ok&&innerHeight>innerWidth)box.classList.add('rot');draw()};
+  ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fsEl()&&box.classList.contains('full')&&!box.dataset.keep){off();draw()}}));
   draw()}
 function renderAcc(){
   const reg=(me.regs||[]).find(r=>r.course===course)||(me.regs||[])[0]||{};
