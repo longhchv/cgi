@@ -73,6 +73,11 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .viewer{-webkit-user-select:none;user-select:none}
 .vwm{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;gap:60px 40px;padding:20px;transform:rotate(-24deg) scale(1.4);opacity:.16}
 .vwm span{font:700 15px sans-serif;color:#000;white-space:nowrap;text-shadow:0 0 2px #fff}
+.viewer.full .vbar{display:none}
+.vfloat{display:none;position:absolute;top:8px;left:8px;z-index:3;gap:8px}
+.viewer.full .vfloat{display:flex}
+.vfloat button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(10,30,60,.72);color:#fff;font:700 20px/1 sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.viewer.full .vframe{background:#000}
 .viewer.full.rot{inset:auto;top:0;left:0;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
 .avrow{display:flex;gap:16px;align-items:center;margin:6px 0 18px}
 .av{width:96px;height:96px;border-radius:50%;overflow:hidden;flex:none;background:var(--soft);border:2px solid var(--line);display:grid;place-items:center;font:700 36px inherit;color:var(--mute)}
@@ -176,7 +181,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <h2>Quyển tài liệu khoá học</h2>
 <p class="muted">Bản điện tử của quyển tài liệu in phát cho học viên. Bấm từng phần để xem, chuyển Tiếng Việt / English.</p>
 <div class="viewer" id="viewer" hidden><div class="vbar"><div class="vtabs" id="vtabs"></div><div class="vlang" id="vlang"></div></div>
-<div class="vframe"><iframe id="vif" title="Xem tài liệu" loading="lazy"></iframe><div class="vmask" aria-hidden="true"></div><div class="vwm" id="vwm" aria-hidden="true"></div></div>
+<div class="vframe"><iframe id="vif" title="Xem tài liệu" loading="lazy"></iframe><div class="vmask" aria-hidden="true"></div><div class="vfloat" id="vfloat"></div><div class="vwm" id="vwm" aria-hidden="true"></div></div>
 <p class="muted vnote">Bấm "Phóng to" để đọc toàn màn hình trên điện thoại. Tài liệu chỉ xem trực tuyến, không tải về.</p></div>
 <p class="muted" id="fother">Các tài liệu khác: bấm "Mở xem" để xem trên Google Drive.</p><div id="files"></div>
 <p style="margin-top:28px"><button class="lnk" id="edit">Sửa thông tin đăng ký</button> · <a class="lnk" href="/">Về trang CGI Việt Nam</a> · <button class="lnk" id="out">Đăng xuất</button></p>
@@ -288,6 +293,9 @@ function renderViewer(files){const docs=(files||[]).filter(f=>/drive\.google\.co
     const lg=$('vlang');lg.textContent='';if(d.en_url)[['vi','Tiếng Việt'],['en','English']].forEach(([k,t])=>{const b=el('button',null,t);b.type='button';b.setAttribute('aria-pressed',lang===k);b.onclick=()=>{lang=k;draw()};lg.appendChild(b)});
     const full=box.classList.contains('full');const fz=el('button','vfull',full?'Thu nhỏ ✕':'Toàn màn hình');fz.type='button';fz.onclick=()=>toggleFull();lg.appendChild(fz);
     if(full){const rt=el('button',null,box.classList.contains('rot')?'Xoay dọc':'Xoay ngang');rt.type='button';rt.onclick=()=>rotate();lg.appendChild(rt)}
+    const fl=$('vfloat');fl.textContent='';if(full){const x=el('button',null,'✕');x.type='button';x.title='Thu nhỏ';x.setAttribute('aria-label','Thu nhỏ');x.onclick=()=>toggleFull();fl.appendChild(x);
+      const r=el('button',null,'⟳');r.type='button';const rl=box.classList.contains('rot')?'Xoay dọc':'Xoay ngang';r.title=rl;r.setAttribute('aria-label',rl);r.onclick=()=>rotate();fl.appendChild(r)}
+    const nu=id0=>id0?'https://drive.google.com/file/d/'+id0+'/preview':'';if($('vif').getAttribute('src')===nu(fid(u))&&$('vif').src)return;
     const id=fid(u);$('vif').src=id?'https://drive.google.com/file/d/'+id+'/preview':''};
   const wm=((me&&me.full_name)||'')+' · '+((me&&me.student_code)||'')+' · CGI Việt Nam';const w=$('vwm');w.textContent='';for(let i=0;i<40;i++)w.appendChild(el('span',null,wm));
   const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
@@ -300,6 +308,7 @@ function renderViewer(files){const docs=(files||[]).filter(f=>/drive\.google\.co
   const rotate=async()=>{if(box.classList.contains('rot')){box.classList.remove('rot');try{screen.orientation.unlock()}catch(e){}draw();return}
     let ok=false;try{if(fsEl()&&screen.orientation&&screen.orientation.lock){await screen.orientation.lock('landscape');ok=true}}catch(e){}
     if(!ok&&innerHeight>innerWidth)box.classList.add('rot');draw()};
+  addEventListener('resize',()=>{if(box.classList.contains('rot')&&innerWidth>innerHeight){box.classList.remove('rot');draw()}});
   ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!fsEl()&&box.classList.contains('full')&&!box.dataset.keep){off();draw()}}));
   draw()}
 
