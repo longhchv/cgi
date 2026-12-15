@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Đăng ký giáo viên – CGI Việt Nam</title>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="theme-color" content="#0b2447">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1030);--soft:light-dark(#fff4ee,#141b45);--ink:light-dark(#111A48,#eef0ff);--mute:light-dark(#4f5677,#aab0d0);
+--deep:#0B2349;--deep2:#1d5579;--gold:#F26639;--gold2:#8FDDF0;--on:#ffffff;--line:light-dark(#e9e3ea,#262e5e);--ok:#1E8A5A;--err:light-dark(#b3261e,#ff8a80);
+--grad:linear-gradient(135deg,#0B2349 0%,#1d5579 55%,#3C99B8 100%)}
+:root[data-pal=vnc]{--bg:light-dark(#ffffff,#16100a);--soft:light-dark(#f7f1e8,#22180f);--ink:light-dark(#2b1d10,#f4ead9);--mute:light-dark(#6b625a,#b9ab97);
+--deep:#3A2510;--deep2:#55290E;--gold:#C57B2F;--gold2:#FACC73;--on:#fff6e6;--line:light-dark(#e6dccd,#3a2b1c);--grad:#3A2510}
+:root[data-pal=gp]{--bg:light-dark(#ffffff,#07061f);--soft:light-dark(#eef0fb,#12113a);--ink:light-dark(#0d0b2e,#e9ebff);--mute:light-dark(#5d6075,#a9acc8);
+--deep:#080634;--deep2:#1a1760;--gold:#3d6bff;--gold2:#ffd166;--on:#f3f5ff;--line:light-dark(#dcdff0,#26245a);--grad:#080634}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,Inter,system-ui,sans-serif}
+a{color:inherit}
+header{background:var(--grad);color:var(--on);padding:14px 16px}
+.hd{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hd img{width:40px;height:40px}.hd b{font-size:19px;flex:1}
+.pal{display:flex;border:1px solid color-mix(in srgb,var(--on) 35%,transparent);border-radius:99px;overflow:hidden;font-size:12px}
+.pal button{background:none;border:0;color:var(--on);padding:6px 10px;cursor:pointer;font:inherit}
+.pal button[aria-pressed=true]{background:var(--gold2);color:#1a1206}
+main{max-width:960px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 8px}
+h2{font-size:22px;margin:30px 0 10px}h3{font-size:16px;margin:20px 0 8px}
+.lead{color:var(--mute);margin:0 0 18px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg)}
+.soft{background:var(--soft);border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;min-height:46px;font:700 15px Montserrat,system-ui,sans-serif;cursor:pointer;background:var(--gold);color:#fff;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.lnk{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 18px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--mute)}
+.full{grid-column:1/-1}
+input,select{font:16px Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+input:focus,select:focus,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:1px}
+.rad{display:flex;gap:18px;flex-wrap:wrap;font-weight:400}.rad label{display:flex;gap:8px;align-items:center;font-weight:400}.rad input{width:18px;height:18px;min-height:0}
+.err{color:var(--err);font-weight:600}.ok{color:var(--ok);font-weight:700}
+.idc{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--grad);color:var(--on);border-radius:18px;padding:20px}
+.idc .code{font-size:26px;font-weight:800;letter-spacing:.02em}.idc small{opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fi{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fi small{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+.fi b{font-size:15px;line-height:1.35}.fi .act{display:flex;gap:14px;flex-wrap:wrap}.fi .act a{font-size:13px;font-weight:700}
+.cert img{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.muted{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="hd"><img src="/logo-cgi-icon.png" alt=""><b>CGI Việt Nam · Giáo viên</b>
+<div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div></div></header>
+<main>
+<div id="v-load"><p class="muted">Đang tải…</p></div>
+
+<div id="v-bad" hidden><h1>Link đăng ký chưa đúng</h1><p class="lead">Link này không còn dùng được hoặc bị thiếu ký tự. Thầy cô vui lòng mở lại đúng link VN Centre đã gửi, hoặc liên hệ Hotline VN Centre.</p></div>
+
+<div id="v-login" hidden>
+<h1>Đăng ký khoá HLV Golf Cộng đồng CGI</h1>
+<p class="lead" id="lbl"></p>
+<div class="card soft">
+<p><b>Bước 1.</b> Tạo tài khoản Golf Passport (hoặc đăng nhập nếu đã có). Thầy cô được cấp <b>mã VNC</b> ngay để đăng nhập các ứng dụng của VN Centre.</p>
+<p><b>Bước 2.</b> Quay lại trang này và điền thông tin đăng ký khoá học.</p>
+<p><a class="btn" id="go-login" href="#">Đăng ký / Đăng nhập Golf Passport</a></p>
+<p class="muted">Đăng ký mới: nhập email, nhận mã xác nhận qua email, đặt mật khẩu. Xong sẽ tự quay về trang này.</p>
+</div></div>
+
+<div id="v-form" hidden>
+<h1>Thông tin đăng ký</h1>
+<p class="lead" id="lbl2"></p>
+<form id="f" novalidate>
+<label>Họ và tên<input id="full_name" required maxlength="100" autocomplete="name"></label>
+<label>Giới tính<div class="rad"><label><input type="radio" name="gender" value="nam" required> Nam</label><label><input type="radio" name="gender" value="nu"> Nữ</label></div></label>
+<label>Năm sinh <small>dùng để cấp mã VNC</small><input id="birth_year" inputmode="numeric" maxlength="4" required placeholder="vd: 1988"></label>
+<label>Điện thoại liên hệ<input id="phone" required maxlength="30" inputmode="tel" autocomplete="tel"></label>
+<label>Email liên hệ<input id="email" type="email" required maxlength="200" autocomplete="email"></label>
+<label>Địa chỉ liên hệ<input id="address" required maxlength="300" autocomplete="street-address"></label>
+<label>Trường / đơn vị công tác<input id="school" required maxlength="200" placeholder="vd: Trường Tiểu học Kim Liên A"></label>
+<label>Tổ công tác / chuyên ngành<input id="department" required maxlength="200" placeholder="vd: Tổ Giáo dục thể chất"></label>
+<label>Giáo viên chủ nhiệm lớp <small>không bắt buộc</small><input id="homeroom" maxlength="100" placeholder="vd: 3A"></label>
+<label>Số CCCD / Hộ chiếu <small>không bắt buộc, dùng khi in chứng nhận</small><input id="id_number" maxlength="30" inputmode="numeric"></label>
+<label class="full">Đồng ý cho Ban tổ chức sử dụng hình ảnh, video ghi lại trong khoá học cho mục đích truyền thông, quảng bá
+<div class="rad"><label><input type="radio" name="consent" value="1" required> Đồng ý</label><label><input type="radio" name="consent" value="0"> Không đồng ý</label></div></label>
+<div class="full"><button class="btn" type="submit" id="sub">Gửi đăng ký</button> <span id="fmsg" role="status"></span></div>
+</form>
+</div>
+
+<div id="v-acc" hidden>
+<h1>Tài khoản của tôi</h1>
+<p class="lead" id="hello"></p>
+<div class="idc"><div><small>Mã VNC của thầy cô</small><div class="code" id="vnc"></div><small>Dùng mã này hoặc email để đăng nhập các ứng dụng VN Centre</small></div>
+<a class="btn" href="https://pe.vncentre.net/" target="_blank" rel="noopener">Mở app soạn giáo án</a></div>
+<div id="regs"></div>
+<h2>Chứng nhận CGI</h2><div id="cert" class="card"></div>
+<h2>Tài liệu hỗ trợ</h2><p class="muted">Bấm "Mở xem" để xem trên Google Drive, "Tải về" để lưu hoặc in.</p><div id="files"></div>
+<p style="margin-top:28px"><button class="lnk" id="edit">Sửa thông tin đăng ký</button> · <a class="lnk" href="/">Về trang CGI Việt Nam</a> · <button class="lnk" id="out">Đăng xuất</button></p>
+<div id="adm" hidden><h2>Quản trị: danh sách đăng ký</h2><p class="muted">Chỉ tài khoản quản trị VN Centre thấy phần này. Dán link ảnh/PDF chứng nhận rồi bấm "Cấp" để chứng nhận hiện trong tài khoản thầy cô.</p>
+<p><button class="btn alt" id="csv">Tải danh sách (CSV)</button></p><div class="scroll"><table id="atab"></table></div></div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const setPal=p=>{p=['vnc','gp'].includes(p)?p:'def';document.documentElement.dataset.pal=p==='def'?'':p;['def','vnc','gp'].forEach(k=>$('p-'+k).setAttribute('aria-pressed',k===p));try{localStorage.setItem('cgi-pal2',p)}catch(e){}};
+['def','vnc','gp'].forEach(k=>$('p-'+k).onclick=()=>setPal(k));try{setPal(localStorage.getItem('cgi-pal2')||'def')}catch(e){setPal('def')}
+
+const SBU='https://zrfipnqkjrhzrscaaeth.supabase.co',SBK='sb_publishable_Av1bNAWdHq5SZQSl-JtkQA_PgK6fI-m';
+const show=v=>['v-load','v-bad','v-login','v-form','v-acc'].forEach(x=>$(x).hidden=x!==v);
+const u=new URL(location.href);const K=(u.searchParams.get('k')||'').trim();
+let sb,me=null,course=null,label='';
+const ret=()=>location.origin+'/giao-vien/?k='+encodeURIComponent(K);
+
+async function init(){
+  if(!window.supabase){show('v-bad');return}
+  sb=supabase.createClient(SBU,SBK,{auth:{storageKey:'cgi-gp-auth',persistSession:true}});
+  const code=u.searchParams.get('code');
+  if(code){u.searchParams.delete('code');u.searchParams.delete('gp');history.replaceState(null,'',u.pathname+(u.search||''));
+    try{const r=await fetch(SBU+'/functions/v1/login-link',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({action:'sso_session',app:'cgi',code})});
+      const j=await r.json().catch(()=>({}));if(j.token_hash)await sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})}catch(e){}}
+  if(!K){show('v-bad');return}
+  const {data:chk,error:ce}=await sb.rpc('cgi_teacher_check',{p_code:K});
+  if(ce||!chk||!chk.ok){show('v-bad');return}
+  course=chk.course;label=chk.label||'';$('lbl').textContent=label;$('lbl2').textContent=label;
+  $('go-login').href='https://app.vncentre.net/sso?app=cgi&return='+encodeURIComponent(ret());
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){show('v-login');return}
+  await load();
+}
+
+async function load(force){
+  const {data,error}=await sb.rpc('cgi_teacher_me');
+  if(error){show('v-login');return}
+  me=data;const reg=(me.regs||[]).find(r=>r.course===course);
+  if(!reg||force){fill(reg);show('v-form');return}
+  renderAcc();show('v-acc');
+}
+
+function fill(r){
+  r=r||{};const v=(id,x)=>{$(id).value=x||''};
+  v('full_name',r.full_name||me.full_name);v('birth_year',r.birth_year);v('phone',r.phone);v('email',r.email||me.email);
+  v('address',r.address);v('school',r.school);v('department',r.department);v('homeroom',r.homeroom);v('id_number',r.id_number);
+  document.querySelectorAll('input[name=gender]').forEach(i=>i.checked=i.value===r.gender);
+  document.querySelectorAll('input[name=consent]').forEach(i=>i.checked=r.photo_consent==null?false:(i.value==='1')===r.photo_consent);
+}
+
+$('f').onsubmit=async e=>{
+  e.preventDefault();const m=$('fmsg');m.className='';m.textContent='';
+  const g=document.querySelector('input[name=gender]:checked'),c=document.querySelector('input[name=consent]:checked');
+  const p={full_name:$('full_name').value.trim(),gender:g?g.value:'',birth_year:$('birth_year').value.trim(),phone:$('phone').value.trim(),
+    email:$('email').value.trim(),address:$('address').value.trim(),school:$('school').value.trim(),department:$('department').value.trim(),
+    homeroom:$('homeroom').value.trim(),id_number:$('id_number').value.trim(),photo_consent:c?c.value==='1':null};
+  const y=+p.birth_year,now=new Date().getFullYear();
+  const miss=[];if(p.full_name.length<2)miss.push('họ tên');if(!p.gender)miss.push('giới tính');if(!(y>=now-100&&y<=now-15))miss.push('năm sinh');
+  if(p.phone.length<6)miss.push('điện thoại');if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(p.email))miss.push('email');if(p.address.length<2)miss.push('địa chỉ');
+  if(p.school.length<2)miss.push('trường / đơn vị');if(!p.department)miss.push('tổ công tác');if(p.photo_consent===null)miss.push('đồng ý sử dụng hình ảnh');
+  if(miss.length){m.className='err';m.textContent='Thầy cô vui lòng kiểm tra: '+miss.join(', ')+'.';return}
+  $('sub').disabled=true;m.textContent='Đang gửi…';
+  const {data,error}=await sb.rpc('cgi_teacher_register',{p_code:K,p});
+  $('sub').disabled=false;
+  if(error){m.className='err';m.textContent='Chưa gửi được ('+(error.message||'lỗi')+'). Thầy cô thử lại hoặc liên hệ Hotline VN Centre.';return}
+  me=data;renderAcc();show('v-acc');window.scrollTo(0,0);
+};
+
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function renderAcc(){
+  const reg=(me.regs||[]).find(r=>r.course===course)||(me.regs||[])[0]||{};
+  $('hello').textContent='Xin chào '+(reg.full_name||me.full_name||'thầy cô')+'. '+(label?('Thầy cô đã đăng ký: '+label+'.'):'');
+  $('vnc').textContent=me.student_code||'Đang cấp mã…';
+  const box=$('regs');box.textContent='';
+  if(reg.school){const p=el('p','muted');p.textContent=[reg.school,reg.department,reg.homeroom?('Chủ nhiệm lớp '+reg.homeroom):''].filter(Boolean).join(' · ');box.appendChild(p)}
+  const cert=$('cert');cert.textContent='';
+  const cr=(me.regs||[]).find(r=>r.status==='certified'&&r.cert_url);
+  if(cr&&/^https:\/\//.test(cr.cert_url)){
+    const p=el('p','ok','Thầy cô đã được cấp chứng nhận HLV Golf Cộng đồng CGI'+(cr.cert_issued_at?(' ngày '+cr.cert_issued_at.split('-').reverse().join('/')):'')+'.');cert.appendChild(p);
+    if(/\.(jpe?g|png|webp)(\?|$)/i.test(cr.cert_url)){const d=el('div','cert');const i=el('img');i.src=cr.cert_url;i.alt='Chứng nhận CGI';d.appendChild(i);cert.appendChild(d)}
+    const a=el('a','btn alt','Mở / tải chứng nhận');a.href=cr.cert_url;a.target='_blank';a.rel='noopener';cert.appendChild(a);
+  }else cert.appendChild(el('p','muted','Chứng nhận sẽ hiện ở đây sau khi thầy cô hoàn thành khoá học và được The R&A, VGA cấp.'));
+  const fb=$('files');fb.textContent='';const groups={};
+  (me.files||[]).forEach(f=>{(groups[f.group||'Tài liệu']=groups[f.group||'Tài liệu']||[]).push(f)});
+  Object.entries(groups).forEach(([g,L])=>{fb.appendChild(el('h3',null,g));const gr=el('div','grid');
+    L.forEach(f=>{if(!/^https:\/\//.test(f.url||''))return;const c=el('div','fi');c.appendChild(el('small',null,f.kind||''));c.appendChild(el('b',null,f.title||''));
+      const ac=el('div','act');const o=el('a',null,f.kind==='Thư mục'?'Mở thư mục':'Mở xem');o.href=f.url;o.target='_blank';o.rel='noopener';ac.appendChild(o);
+      if(f.dl&&/^https:\/\//.test(f.dl)){const d=el('a',null,'Tải về');d.href=f.dl;d.target='_blank';d.rel='noopener';ac.appendChild(d)}
+      c.appendChild(ac);gr.appendChild(c)});fb.appendChild(gr)});
+  if(!Object.keys(groups).length)fb.appendChild(el('p','muted','Tài liệu đang được cập nhật.'));
+  if(me.is_admin)admin();
+}
+
+let rows=[];
+async function admin(){
+  const {data,error}=await sb.rpc('cgi_teacher_admin_list',{p_course:course});if(error)return;rows=data||[];$('adm').hidden=false;
+  const t=$('atab');t.textContent='';const h=el('tr');['Họ tên','Mã VNC','Trường','Tổ','Chủ nhiệm','Điện thoại','Email','CCCD','Ảnh','Chứng nhận'].forEach(x=>h.appendChild(el('th',null,x)));t.appendChild(h);
+  rows.forEach(r=>{const tr=el('tr');[r.full_name,r.student_code,r.school,r.department,r.homeroom,r.phone,r.email,r.id_number,r.photo_consent?'Đồng ý':'Không'].forEach(x=>tr.appendChild(el('td',null,x||'')));
+    const td=el('td');const i=el('input');i.placeholder='https://… link chứng nhận';i.value=r.cert_url||'';i.style.minWidth='200px';const b=el('button','btn alt',r.status==='certified'?'Cập nhật':'Cấp');b.style.marginTop='6px';
+    b.onclick=async()=>{const url=i.value.trim();if(!/^https:\/\//.test(url)){alertBox(td,'Link phải bắt đầu bằng https://');return}
+      const {error}=await sb.rpc('cgi_teacher_admin_set',{p_id:r.id,p_status:'certified',p_cert_url:url});alertBox(td,error?('Lỗi: '+error.message):'Đã cấp')};
+    td.append(i,b);tr.appendChild(td);t.appendChild(tr)});
+}
+function alertBox(td,msg){let s=td.querySelector('.st');if(!s){s=el('div','st muted');td.appendChild(s)}s.textContent=msg}
+$('csv').onclick=()=>{const cols=['full_name','student_code','gender','birth_year','phone','email','address','school','department','homeroom','id_number','photo_consent','status','cert_url','created_at'];
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const csv='﻿'+cols.join(',')+'\n'+rows.map(r=>cols.map(c=>q(r[c])).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='dang-ky-giao-vien-'+course+'.csv';a.click()};
+$('edit').onclick=()=>load(true);
+$('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+init().catch(()=>show('v-bad'));
+})();
+</script>
+</body>
+</html>
