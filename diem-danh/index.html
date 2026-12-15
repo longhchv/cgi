@@ -114,6 +114,11 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .flt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}.sum div{background:var(--soft);border-radius:12px;padding:10px 12px}.sum b{display:block;font-size:24px}
 @media(max-width:640px){.roster .hs{display:none}}
+.mode{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 8px}
+.mode button{border:0;background:var(--bg);color:var(--ink);min-height:48px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.mode button[aria-pressed=true][data-m=in]{background:var(--ok);color:#fff}.mode button[aria-pressed=true][data-m=out]{background:#D9822B;color:#fff}
+.res.out{background:color-mix(in srgb,#D9822B 18%,var(--bg));border:2px solid #D9822B}
+.lv{display:block;font-size:11px;color:#B5651D;font-weight:700;margin-top:2px}.ck.lvb{background:#D9822B;border-color:#D9822B;color:#fff}
 </style>
 </head>
 <body>
@@ -129,6 +134,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <div class="ses" id="ses" role="group" aria-label="Ca học"></div>
 <div class="tabs"><button type="button" id="t-scan" aria-pressed="true">Quét điểm danh</button><button type="button" id="t-list" aria-pressed="false">Danh sách · chấm điểm</button></div>
 <section id="p-scan">
+<div class="mode" id="mode" role="group" aria-label="Chế độ quét"><button type="button" data-m="in" aria-pressed="true">Vào lớp</button><button type="button" data-m="out" aria-pressed="false">Ra về sớm</button></div>
 <div class="cnt"><span id="cnt"></span><button class="btn alt" type="button" id="camb">Bật camera</button></div>
 <div class="res" id="res" hidden></div>
 <div class="cam"><video id="vid" playsinline muted></video><div class="frame" aria-hidden="true"></div><div class="ph" id="camph">Bấm "Bật camera" rồi đưa mã QR của học viên vào khung</div></div>
@@ -153,18 +159,23 @@ const SBU='https://zrfipnqkjrhzrscaaeth.supabase.co',SBK='sb_publishable_Av1bNAW
 const VIEWS=['v-load','v-login','v-deny','v-app'];const show=v=>VIEWS.forEach(x=>$(x).hidden=x!==v);
 const u=new URL(location.href);let course=(u.searchParams.get('k')||'cgi05').toLowerCase().replace(/[^a-z0-9-]/g,'')||'cgi05';
 const SES=[['d1am','Ngày 1','Sáng'],['d1pm','Ngày 1','Chiều'],['d2am','Ngày 2','Sáng'],['d2pm','Ngày 2','Chiều']];
-let sb,roster=[],start=null,ses='d1am',flt='all',busy=false,last={code:'',t:0},stream=null,det=null,raf=0;
+let mode='in',sb,roster=[],start=null,ses='d1am',flt='all',busy=false,last={code:'',t:0},stream=null,det=null,raf=0;
 const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
 const sw=()=>{try{return localStorage.getItem('cgi-switch')?'&prompt=login':''}catch(e){return ''}};
 const pad=n=>String(n).padStart(2,'0');const hm=d=>{const x=new Date(d);return pad(x.getHours())+':'+pad(x.getMinutes())};
 function autoSes(){if(!start)return 'd1am';const t=new Date(),d0=new Date(start+'T00:00:00');const day=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-d0)/864e5);return (day>=1?'d2':'d1')+(t.getHours()<12?'am':'pm')}
 function sesDate(k){if(!start)return '';const d=new Date(start+'T00:00:00');if(k.startsWith('d2'))d.setDate(d.getDate()+1);return pad(d.getDate())+'/'+pad(d.getMonth()+1)}
 function drawSes(){const b=$('ses');b.textContent='';SES.forEach(([k,d,p])=>{const x=el('button');x.type='button';x.setAttribute('aria-pressed',k===ses);x.append(d+' · '+p,el('small',null,(sesDate(k)||'')+' · '+roster.filter(r=>r.att&&r.att[k]).length+'/'+roster.length));x.onclick=()=>{ses=k;drawSes();drawCnt();if(!$('p-list').hidden)drawList()};b.appendChild(x)})}
-function drawCnt(){const n=roster.filter(r=>r.att&&r.att[ses]).length;const s=SES.find(x=>x[0]===ses);$('cnt').textContent=s[1]+' · '+s[2]+': đã điểm danh '+n+'/'+roster.length}
+function drawCnt(){const n=roster.filter(r=>r.att&&r.att[ses]).length,l=roster.filter(r=>r.left&&r.left[ses]).length;const s=SES.find(x=>x[0]===ses);$('cnt').textContent=s[1]+' · '+s[2]+': đã điểm danh '+n+'/'+roster.length+(l?' · về sớm '+l:'')}
 async function loadRoster(){const {data,error}=await sb.rpc('cgi_staff_roster',{p_course:course});if(error)throw error;roster=data.rows||[];start=data.start_date||null}
 function beep(ok){try{const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.frequency.value=ok?880:220;o.connect(g);g.connect(a.destination);g.gain.value=.15;o.start();o.stop(a.currentTime+(ok?.12:.35))}catch(e){}try{navigator.vibrate&&navigator.vibrate(ok?60:[80,60,80])}catch(e){}}
-function result(kind,title,sub){const r=$('res');r.hidden=false;r.className='res '+kind;r.textContent='';r.append(el('span','ic',kind==='ok'?'✓':kind==='dup'?'↺':'✕'));const d=el('div');d.append(el('b',null,title),el('span',null,sub));r.appendChild(d)}
+function result(kind,title,sub){const r=$('res');r.hidden=false;r.className='res '+kind;r.textContent='';r.append(el('span','ic',kind==='ok'?'✓':kind==='dup'?'↺':kind==='out'?'⇥':'✕'));const d=el('div');d.append(el('b',null,title),el('span',null,sub));r.appendChild(d)}
 async function checkin(code){if(busy)return;const now=Date.now();if(code===last.code&&now-last.t<4000)return;last={code,t:now};busy=true;
+  if(mode==='out'){try{const {data,error}=await sb.rpc('cgi_staff_checkout',{p_course:course,p_session:ses,p_code:code});
+      if(error){beep(false);result('bad',/not_in_course/.test(error.message)?'Không có trong danh sách lớp':'Chưa ghi được giờ về','Thử quét lại hoặc gõ mã VNC.');return}
+      const r=roster.find(x=>x.reg_id===data.reg_id);if(r){r.left=r.left||{};r.left[ses]=data.left_at}
+      beep(true);result('out',data.full_name+' · về sớm',(data.school||'')+' · về lúc '+hm(data.left_at)+(data.scanned_at?' · vào '+hm(data.scanned_at):' · chưa quét lúc vào'));
+      const li=el('li');li.append(el('span',null,data.full_name),el('span','muted','về '+hm(data.left_at)));$('recent').prepend(li);drawSes();drawCnt()}catch(e){beep(false);result('bad','Lỗi mạng','Kiểm tra kết nối rồi quét lại.')}finally{busy=false}return}
   try{const {data,error}=await sb.rpc('cgi_staff_checkin',{p_course:course,p_session:ses,p_code:code});
     if(error){beep(false);result('bad',/not_in_course/.test(error.message)?'Không có trong danh sách lớp':/code_invalid/.test(error.message)?'Mã QR không đúng':'Chưa điểm danh được',/not_in_course/.test(error.message)?'Mã này chưa đăng ký khoá '+course.toUpperCase()+'.':'Thử quét lại hoặc gõ mã VNC.');return}
     const r=roster.find(x=>x.reg_id===data.reg_id);if(r){r.att=r.att||{};r.att[ses]=data.scanned_at}
@@ -181,24 +192,25 @@ async function startCam(){if(stream){stopCam();return}
     try{let txt='';if(det){const c=await det.detect(v);if(c&&c[0])txt=c[0].rawValue}else if(window.jsQR){const w=Math.min(640,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);const q=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(q)txt=q.data}
       if(txt)checkin(txt)}catch(e){}};raf=requestAnimationFrame(loop)}
 function stopCam(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('camph').hidden=false;$('camb').textContent='Bật camera'}
-function drawList(){const rt=$('rt');rt.textContent='';const full=roster.filter(r=>SES.every(([k])=>r.att&&r.att[k])).length,scored=roster.filter(r=>r.result).length;
+function drawList(){const rt=$('rt');rt.textContent='';const isFull=r=>SES.every(([k])=>r.att&&r.att[k]&&!(r.left&&r.left[k]));const full=roster.filter(isFull).length,scored=roster.filter(r=>r.result).length;
   const sm=$('sum');sm.textContent='';[['Học viên',roster.length],['Đủ 4 ca',full],['Thiếu ca',roster.length-full],['Đã chấm',scored]].forEach(([a,b])=>{const d=el('div');d.append(el('b',null,String(b)),el('span','muted',a));sm.appendChild(d)});
   const f=$('flt');f.textContent='';[['all','Tất cả'],['miss','Thiếu ca'],['noscore','Chưa chấm']].forEach(([k,t])=>{const b=el('button',null,t);b.type='button';b.setAttribute('aria-pressed',flt===k);b.onclick=()=>{flt=k;drawList()};f.appendChild(b)});
   const h=el('tr');['Họ tên',...SES.map(s=>(s[1]==='Ngày 1'?'N1':'N2')+' '+s[2]),'Đủ','Điểm','Kết quả','Nhận xét'].forEach((x,i)=>h.appendChild(el('th',i===0?'':null,x)));rt.appendChild(h);
-  roster.filter(r=>flt==='all'||(flt==='miss'&&!SES.every(([k])=>r.att&&r.att[k]))||(flt==='noscore'&&!r.result)).forEach(r=>{const tr=el('tr');const n=el('td');n.append(el('b',null,r.full_name),el('div','muted',(r.school||'')+' · '+(r.vnc||'')));tr.appendChild(n);
+  roster.filter(r=>flt==='all'||(flt==='miss'&&!isFull(r))||(flt==='noscore'&&!r.result)).forEach(r=>{const tr=el('tr');const n=el('td');n.append(el('b',null,r.full_name),el('div','muted',(r.school||'')+' · '+(r.vnc||'')));tr.appendChild(n);
     SES.forEach(([k])=>{const td=el('td');const on=!!(r.att&&r.att[k]);const b=el('button','ck'+(on?' on':''),on?'✓':'');b.type='button';b.title=on?('Quét lúc '+hm(r.att[k])+' · bấm để bỏ'):'Bấm để điểm danh tay';
       b.onclick=async()=>{b.disabled=true;if(on){const {error}=await sb.rpc('cgi_staff_uncheck',{p_reg:r.reg_id,p_session:k});if(!error)delete r.att[k]}else{const {data,error}=await sb.rpc('cgi_staff_checkin',{p_course:course,p_session:k,p_code:r.vnc||''});if(!error){r.att=r.att||{};r.att[k]=data.scanned_at}}drawList();drawSes()};
-      td.appendChild(b);tr.appendChild(td)});
-    const c=SES.filter(([k])=>r.att&&r.att[k]).length;tr.appendChild(el('td',c===4?'full':'miss',c+'/4'));
+      const lv=r.left&&r.left[k];if(lv){b.className+=' lvb';const s2=el('span','lv','về '+hm(lv));s2.title='Bấm để bỏ ghi về sớm';s2.style.cursor='pointer';s2.onclick=async()=>{await sb.rpc('cgi_staff_clear_leave',{p_reg:r.reg_id,p_session:k});delete r.left[k];drawList();drawSes()};td.append(b,s2)}else td.appendChild(b);tr.appendChild(td)});
+    const c=SES.filter(([k])=>r.att&&r.att[k]).length,lc=SES.filter(([k])=>r.left&&r.left[k]).length;tr.appendChild(el('td',isFull(r)?'full':'miss',c+'/4'+(lc?' · về sớm '+lc:'')));
     const save=async p=>{const {data,error}=await sb.rpc('cgi_staff_score',{p_reg:r.reg_id,p});if(!error){Object.assign(r,{score:data.score,result:data.result,note:data.note,scored_by:data.updated_by});drawList()}};
     const ts=el('td');const si=el('input');si.type='number';si.min='0';si.max='10';si.style.width='64px';si.value=r.score??'';si.setAttribute('aria-label','Điểm');si.onchange=()=>save({score:si.value});ts.appendChild(si);tr.appendChild(ts);
     const tz=el('td');const se=el('select');[['','—'],['pass','Đạt'],['support','Cần hỗ trợ thêm']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;if((r.result||'')===v)o.selected=true;se.appendChild(o)});se.onchange=()=>save({result:se.value});tz.appendChild(se);if(r.scored_by)tz.appendChild(el('div','muted',r.scored_by));tr.appendChild(tz);
     const tn=el('td');const ta=el('textarea');ta.value=r.note||'';ta.rows=1;ta.setAttribute('aria-label','Nhận xét');ta.onchange=()=>save({note:ta.value});tn.appendChild(ta);tr.appendChild(tn);rt.appendChild(tr)})}
 $('csv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const head=['Họ tên','Trường','Mã VNC',...SES.map(s=>s[1]+' '+s[2]),'Số ca','Điểm','Kết quả','Nhận xét','Người chấm'];
-  const lines=roster.map(r=>[r.full_name,r.school,r.vnc,...SES.map(([k])=>r.att&&r.att[k]?hm(r.att[k]):''),SES.filter(([k])=>r.att&&r.att[k]).length,r.score,{pass:'Đạt',support:'Cần hỗ trợ thêm'}[r.result]||'',r.note,r.scored_by].map(q).join(','));
+  const lines=roster.map(r=>[r.full_name,r.school,r.vnc,...SES.map(([k])=>(r.att&&r.att[k]?hm(r.att[k]):'')+(r.left&&r.left[k]?' (về '+hm(r.left[k])+')':'')),SES.filter(([k])=>r.att&&r.att[k]).length,r.score,{pass:'Đạt',support:'Cần hỗ trợ thêm'}[r.result]||'',r.note,r.scored_by].map(q).join(','));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+head.map(q).join(',')+'\n'+lines.join('\n')],{type:'text/csv'}));a.download='diem-danh-'+course+'.csv';a.click()};
 $('t-scan').onclick=()=>{$('t-scan').setAttribute('aria-pressed',true);$('t-list').setAttribute('aria-pressed',false);$('p-scan').hidden=false;$('p-list').hidden=true};
 $('t-list').onclick=async()=>{$('t-list').setAttribute('aria-pressed',true);$('t-scan').setAttribute('aria-pressed',false);$('p-scan').hidden=true;$('p-list').hidden=false;stopCam();try{await loadRoster()}catch(e){}drawList();drawSes()};
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));last={code:'',t:0}});
 $('camb').onclick=startCam;$('manf').onsubmit=e=>{e.preventDefault();const v=$('manc').value.trim();if(!v)return;last={code:'',t:0};checkin(/^\d+$/.test(v)?'VNC-'+v:v);$('manc').value=''};
 $('hout').onclick=$('dout').onclick=async()=>{stopCam();try{await sb.auth.signOut({scope:'local'})}catch(e){}try{localStorage.removeItem('cgi-gp-auth');localStorage.setItem('cgi-switch','1')}catch(e){}location.reload()};
 async function init(){if(!window.supabase){show('v-login');return}
