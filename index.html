@@ -159,6 +159,33 @@ footer b{color:var(--gold2)}
 @keyframes wave{50%{transform:skewY(-6deg) scaleX(.92)}}
 .tkit h3{margin:22px 0 10px;font-size:17px}.tkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}.tki{display:grid;gap:10px;padding:14px 16px;border:1px solid var(--line,#e3e8ee);border-radius:14px;background:#fff}.tki:hover{border-color:#f26a3d}.tko{display:grid;gap:4px;text-decoration:none;color:inherit}.tka{display:flex;gap:14px;flex-wrap:wrap}.tka a{font-size:13px;font-weight:700;color:#0b2447}.tka a:hover{color:#f26a3d}.tki small{font-size:12px;font-weight:700;color:#f26a3d;text-transform:uppercase;letter-spacing:.04em}.tki b{font-size:15px;line-height:1.35}
 .cmorew{text-align:center;margin:18px 0 4px}
+.prep{margin-top:44px;border-top:4px solid var(--gold);padding-top:22px}
+.prep h2{margin:0 0 6px}.prep .lead{margin-top:0}
+.pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.pbar label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.prep select,.prep input{font:16px "Noto Sans",sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+.pprog{display:flex;align-items:center;gap:12px;margin:8px 0 14px;font-weight:600}
+.pprog div{flex:1;height:10px;border-radius:99px;background:var(--line);overflow:hidden}.pprog i{display:block;height:100%;background:var(--ok)}
+.pf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pf button,.pst,.pmini{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 14px;font:500 14px "Noto Sans",sans-serif;cursor:pointer;min-height:40px}
+.pf button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pg h3{font-size:17px;margin:22px 0 6px;display:flex;justify-content:space-between;gap:8px}.pg h3 small{color:var(--mute);font-weight:500}
+.pit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.pit .pt{font-weight:600}.pit.st-done .pt,.pit.st-skip .pt{text-decoration:line-through;color:var(--mute)}
+.pmeta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute)}.pmeta b{color:var(--ink)}.pmeta .late{color:#d32f2f;font-weight:700}
+.pspec{font-size:14px;color:var(--mute)}
+.pst{min-width:100px;align-self:start}.pst.s-todo{background:color-mix(in srgb,var(--mute) 14%,var(--bg))}.pst.s-doing{background:color-mix(in srgb,#3d6bff 22%,var(--bg))}
+.pst.s-done{background:color-mix(in srgb,var(--ok) 30%,var(--bg))}.pst.s-skip{background:color-mix(in srgb,var(--gold) 22%,var(--bg))}
+.pin{grid-column:2;display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px}
+.pin input{min-height:40px;font-size:16px;padding:6px 10px}
+.ped{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;background:var(--soft);padding:12px;border-radius:10px}
+.ped .w{grid-column:1/-1}.ped label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.pact{grid-column:2;display:flex;gap:8px;flex-wrap:wrap}.pmini{min-height:36px;padding:4px 12px;font-size:13px}
+.padd{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px;align-items:end}
+.padd label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.psv{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:6px}.psv li{padding:8px 12px;background:var(--soft);border-radius:8px}
+.perr{color:#d32f2f;font-size:14px}
+@media(max-width:600px){.pin{grid-column:1/-1;grid-template-columns:1fr}.pact{grid-column:1/-1}}
 </style>
 
 <header><div class="hb">
@@ -223,7 +250,7 @@ footer b{color:var(--gold2)}
 <article class="tp"><div class="av"><img src="img/a18c6fc695b543679f6ee2e9d5f7d8d5.jpg" alt="Nguyễn Đức Ngọc"></div><h3>Nguyễn Đức Ngọc</h3><small>R&amp;A CGI National Tutor</small>
 <ul><li>Trợ lý đội tuyển golf quốc gia</li><li>Đại sứ thương hiệu Mizuno</li><li>Quản lý điều hành sân tập golf Long Biên</li><li>Trọng tài môn golf SEA Games 31</li><li>Trọng tài golf quốc gia; Phó ban điều hành Hội đồng Trọng tài VGA, phụ trách quản lý và điều hành giải đấu</li></ul></article>
 </div>
-<div class="tkit" id="tk-box" hidden><h2 style="margin-top:40px">Tài liệu giảng dạy CGI</h2><p class="lead">Chỉ hiện khi 3 National Tutor đăng nhập. Bấm vào tài liệu để mở trên Google Drive.</p><div id="tk-list"></div></div>
+<div class="tkit" id="tk-box" hidden><h2 style="margin-top:40px">Tài liệu giảng dạy CGI</h2><p class="lead">Chỉ hiện khi 3 National Tutor đăng nhập. Bấm vào tài liệu để mở trên Google Drive.</p><div id="tk-list"></div><div class="prep" id="prep"></div></div>
 <h2 style="margin-top:48px">Vinh danh HLV Golf Cộng đồng</h2>
 <p class="lead">Mỗi thầy cô, HLV hoàn thành khoá CGI có tên ở đây, kèm thành tích và hoạt động đã làm. Hồ sơ gắn mã VNC, dùng chung với trang Vietnam Golf Coach. HLV CGI dạy theo nhóm, lớp, đám đông, không dạy một kèm một.</p>
 <div class="chips" id="fk"></div>
@@ -455,6 +482,72 @@ if(init==='en')setTimeout(()=>set('en'),50);
 })();
 </script>
 <script>
+window.cgiPrep=(sb)=>{
+const root=document.getElementById('prep');if(!root)return;
+const SL={todo:'Chưa làm',doing:'Đang làm',done:'Xong',skip:'Không cần'},ORD=['todo','doing','done','skip'];
+const SV=['Giày thể thao đế bằng','Trang phục thể thao dễ vận động','Bình nước cá nhân','Bút và sổ ghi chép','Điện thoại sạc đầy (mở tài liệu, quét mã QR trên thẻ)','Tài khoản VNC: đăng ký trước qua link riêng của khoá','Có mặt trước giờ học 15 phút','Mũ, kem chống nắng (khi học ngoài trời)','Áo khoác mỏng hoặc áo mưa','Đọc trước CGI Support Pack (bản điện tử trong tài khoản)'];
+let st={course:null,courses:[],items:[]},cur='cgi05',flt='all',edit=null,msg='',nw=null;
+try{cur=localStorage.getItem('cgi-prep-course')||'cgi05'}catch(e){}
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='on')for(const[ev,f]of Object.entries(v))e.addEventListener(ev,f);else if(x==='text')e.textContent=v;else if(x==='value')e.value=v;else if(x==='selected'){if(v)e.selected=true}else if(v!==false&&v!=null)e.setAttribute(x,v===true?'':v)}k.flat().forEach(c=>c!=null&&e.append(c));return e};
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date());
+const due=i=>{if(!st.course||!st.course.start_date||i.days_before==null)return null;const d=new Date(st.course.start_date+'T00:00:00');d.setDate(d.getDate()-i.days_before);return ymd(d)};
+const vn=d=>d?d.slice(8,10)+'/'+d.slice(5,7):'';
+const need=i=>{const q=(st.course&&st.course.students<=16)?i.q16:i.q32;return q==null?'':String(+q)};
+const late=i=>{const d=due(i);return !!d&&d<today()&&i.status!=='done'&&i.status!=='skip'};
+async function call(fn,args){const{data,error}=await sb.rpc(fn,args);if(error){msg='Chưa lưu được: '+(error.message||'lỗi');draw();throw error}msg='';return data}
+async function load(c,label){try{st=await call('cgi_tutor_prep',{p_course:c,p_label:label||null});cur=c;try{localStorage.setItem('cgi-prep-course',c)}catch(e){}draw()}catch(e){if(c!=='cgi05'){cur='cgi05';load('cgi05')}}}
+async function setItem(i,p){Object.assign(i,p);draw();try{Object.assign(i,await call('cgi_tutor_prep_item_set',{p_id:i.id,p}));draw()}catch(e){}}
+async function setCourse(p){Object.assign(st.course,p);draw();try{st.course=await call('cgi_tutor_prep_course_set',{p_course:cur,p});draw()}catch(e){}}
+function draw(){
+root.replaceChildren();const c=st.course;
+root.append(el('h2',{text:'Checklist chuẩn bị khoá'}),el('p',{class:'lead',text:'Dùng chung cho 3 National Tutor. Mọi thay đổi lưu ngay; tên người sửa gần nhất hiện ở mỗi dòng.'}));
+if(!c){root.append(el('p',{class:msg?'perr':'',text:msg||'Đang tải…'}));return}
+const sel=el('select',{id:'prep-course',on:{change:e=>{const v=e.target.value;if(v==='__new'){addCourse();return}load(v)}}},st.courses.map(k=>el('option',{value:k.course,selected:k.course===cur,text:k.label||k.course})),el('option',{value:'__new',text:'+ Khoá mới…'}));
+const stu=el('select',{id:'prep-stu',on:{change:e=>setCourse({students:+e.target.value})}},[16,32].map(n=>el('option',{value:n,selected:c.students<=16?n===16:n===32,text:'Lớp '+n+' học viên'})));
+const dt=el('input',{type:'date',id:'prep-date',value:c.start_date||'',on:{change:e=>setCourse({start_date:e.target.value})}});
+const lb=el('input',{id:'prep-label',value:c.label||'',on:{change:e=>{const o=st.courses.find(k=>k.course===cur);if(o)o.label=e.target.value;setCourse({label:e.target.value})}}});
+root.append(el('div',{class:'pbar'},el('label',{},'Khoá',sel),el('label',{},'Tên khoá',lb),el('label',{},'Ngày khai giảng',dt),el('label',{},'Sĩ số',stu)));
+if(nw)root.append(nw);
+const its=st.items,act=its.filter(i=>i.status!=='skip'),dn=act.filter(i=>i.status==='done').length,lt=its.filter(late).length;
+root.append(el('div',{class:'pprog'},el('span',{text:dn+'/'+act.length+' xong'}),el('div',{},el('i',{style:'width:'+(act.length?Math.round(dn*100/act.length):0)+'%'})),lt?el('span',{class:'perr',text:lt+' mục quá hạn'}):null));
+root.append(el('div',{class:'pf'},[['all','Tất cả'],['open','Chưa xong'],['late','Quá hạn']].map(([k,t])=>el('button',{type:'button','aria-pressed':flt===k?'true':'false',text:t,on:{click:()=>{flt=k;draw()}}}))));
+if(msg)root.append(el('p',{class:'perr',text:msg}));
+const show=its.filter(i=>flt==='all'||(flt==='open'&&i.status!=='done'&&i.status!=='skip')||(flt==='late'&&late(i)));
+const groups=[...new Set(its.map(i=>i.grp))];
+groups.forEach(g=>{const L=show.filter(i=>i.grp===g);if(!L.length)return;const all=its.filter(i=>i.grp===g);
+const box=el('div',{class:'pg'},el('h3',{},el('span',{text:g||'Khác'}),el('small',{text:all.filter(i=>i.status==='done').length+'/'+all.filter(i=>i.status!=='skip').length})));
+L.forEach(i=>box.append(row(i)));root.append(box)});
+if(!show.length)root.append(el('p',{class:'empty',text:'Không có mục nào ở bộ lọc này.'}));
+root.append(addForm(groups));
+const txt='Thầy cô chuẩn bị cho khoá '+(c.label||cur)+':\n'+SV.map(x=>'- '+x).join('\n');
+const cp=el('button',{type:'button',class:'pmini',text:'Chép để gửi Zalo',on:{click:async e=>{try{await navigator.clipboard.writeText(txt);e.target.textContent='Đã chép'}catch(_){e.target.textContent='Không chép được, hãy bôi đen danh sách'}}}});
+root.append(el('h3',{style:'margin-top:30px',text:'Học viên chuẩn bị'}),el('ul',{class:'psv'},SV.map(x=>el('li',{text:x}))),cp);
+}
+function row(i){
+const d=due(i),n=need(i);
+const b=el('button',{type:'button',class:'pst s-'+i.status,title:'Bấm để đổi trạng thái',text:SL[i.status],on:{click:()=>setItem(i,{status:ORD[(ORD.indexOf(i.status)+1)%4]})}});
+const meta=el('div',{class:'pmeta'},n?el('span',{},'Cần ',el('b',{text:n}),' '+(i.unit||'')):null,d?el('span',{class:late(i)?'late':'',text:'Hạn '+vn(d)+(late(i)?' · quá hạn':'')}):null,i.updated_by&&i.updated_by!=='mẫu'?el('span',{text:'Sửa: '+i.updated_by}):null);
+const r=el('div',{class:'pit st-'+i.status},b,el('div',{},el('div',{class:'pt',text:i.title}),i.spec?el('div',{class:'pspec',text:i.spec}):null,meta),
+el('div',{class:'pin'},el('input',{placeholder:'Người phụ trách','aria-label':'Người phụ trách',value:i.owner||'',on:{change:e=>setItem(i,{owner:e.target.value})}}),el('input',{placeholder:'Ghi chú','aria-label':'Ghi chú',value:i.note||'',on:{change:e=>setItem(i,{note:e.target.value})}})),
+el('div',{class:'pact'},el('button',{type:'button',class:'pmini',text:edit===i.id?'Đóng':'Sửa mục',on:{click:()=>{edit=edit===i.id?null:i.id;draw()}}})));
+if(edit===i.id){const f={};const fld=(k,t,v,ty='text',w)=>{f[k]=el('input',{type:ty,value:v??''});return el('label',{class:w?'w':null},t,f[k])};
+let del=0;r.append(el('div',{class:'ped'},fld('title','Hạng mục',i.title,'text',1),fld('grp','Nhóm',i.grp),fld('q16','SL lớp 16',i.q16,'number'),fld('q32','SL lớp 32',i.q32,'number'),fld('unit','Đơn vị',i.unit),fld('days_before','Chuẩn bị trước (ngày)',i.days_before,'number'),fld('spec','Quy cách',i.spec,'text',1),
+el('div',{class:'w',style:'display:flex;gap:8px;flex-wrap:wrap'},el('button',{type:'button',class:'btn',text:'Lưu',on:{click:()=>{const p={};for(const k in f)p[k]=f[k].value;edit=null;setItem(i,p)}}}),
+el('button',{type:'button',class:'btn ghost',text:'Xoá mục này',on:{click:async e=>{if(!del){del=1;e.target.textContent='Bấm lần nữa để xoá';return}try{await call('cgi_tutor_prep_item_delete',{p_id:i.id});st.items=st.items.filter(x=>x.id!==i.id);edit=null;draw()}catch(_){}}}}))))}
+return r}
+function addForm(groups){const f={};const fld=(k,t,ty='text')=>{f[k]=el('input',{type:ty,id:'prep-add-'+k});return el('label',{},t,f[k])};
+const dl=el('datalist',{id:'prep-groups'},groups.map(g=>el('option',{value:g})));
+const w=el('div',{class:'padd'},fld('title','Thêm hạng mục'),fld('grp','Nhóm'),fld('q16','SL lớp 16','number'),fld('q32','SL lớp 32','number'),fld('unit','Đơn vị'),fld('days_before','Trước (ngày)','number'),
+el('button',{type:'button',class:'btn',text:'Thêm',on:{click:async()=>{if(!f.title.value.trim())return f.title.focus();const p={};for(const k in f)p[k]=f[k].value;try{st.items.push(await call('cgi_tutor_prep_item_add',{p_course:cur,p}));draw()}catch(_){}}}}),dl);
+f.grp.setAttribute('list','prep-groups');return w}
+function addCourse(){const id=el('input',{placeholder:'vd. cgi06',id:'prep-new-id'}),lb=el('input',{placeholder:'CGI 06 · ngày · địa điểm',id:'prep-new-label'});
+nw=el('div',{class:'pbar'},el('label',{},'Mã khoá',id),el('label',{},'Tên khoá',lb),el('button',{type:'button',class:'btn',text:'Tạo checklist',on:{click:()=>{const v=id.value.trim().toLowerCase();if(!/^[a-z0-9-]{2,30}$/.test(v))return id.focus();nw=null;load(v,lb.value.trim())}}}),el('button',{type:'button',class:'btn ghost',text:'Huỷ',on:{click:()=>{nw=null;draw()}}}));draw()}
+draw();load(cur);
+};
+</script>
+<script>
 // Đăng nhập Golf Passport trên cgi.vncentre.net (spec 37): chỉ HLV đã được xác nhận (hoặc admin) mới thấy link app soạn giáo án.
 (()=>{const CGI_SSO=true;const TUTORS=['VNC-001492'];const SBU='https://zrfipnqkjrhzrscaaeth.supabase.co',SBK='sb_publishable_Av1bNAWdHq5SZQSl-JtkQA_PgK6fI-m';
 if(!/vncentre\.net$/.test(location.hostname)||!CGI_SSO)return;
@@ -469,7 +562,7 @@ const {data:{session}}=await sb.auth.getSession();if(!session)return;
 const {data:me,error}=await sb.rpc('coach_site_me');if(error||!me)return;
 $('pe-login').hidden=true;const ok=me.is_admin||(me.claims||[]).some(c=>c.status==='approved');
 if(ok){$('pe-hi').textContent=(me.full_name||'')+(me.student_code?' · '+me.student_code:'');$('pe-box').hidden=false}else $('pe-msg').hidden=false;
-if(TUTORS.includes(String(me.student_code||'').toUpperCase())){const TK=[["Slide trình chiếu chính của khoá học", [["CGI Presentation and Tutor Notes – slide trình chiếu chính", "Slide", "1LF9QNzUukX9ptljKfoEqFn3QjgG0zKz5"]]], ["Bộ tài liệu khoá học R&A (bản in khoá Hà Nội 07/2026)", [["Cả thư mục file in khoá Hà Nội 07/2026", "Thư mục", "F:13tS0fRiAv2cMmfgWCErnA2D2aksx4hTX"], ["Bìa khoá đào tạo và cấp chứng chỉ HLV Golf Cộng đồng R&A", "PDF", "17xxVCgW4KHpBQomgrNM_HgrQYRPonVR4"], ["CGI Digital Toolkit", "PDF", "173vIscRo1WkEkYSEmpeCI3xHafl9oiNU"], ["CGI Presentation and Tutor Notes – slide bài giảng kèm ghi chú Tutor", "PDF", "1AS6WW9rbr7JJu9jgqA82mp7qp0IE3My7"], ["CGI Support Pack – tài liệu phát học viên", "PDF", "1VD-pIZerNipYtBlUYvYbYP1lEzYh94mL"], ["CGI Course Assessment – phiếu đánh giá khoá học", "PDF", "1wRp2nmCz3myEujDfqzAcQ2gtKxTYUzT-"]]], ["Tài liệu gốc và bản chỉnh sửa", [["Community Golf Instructor Guide", "PDF", "1yQe3miPxkkG2WxwQVJLARQ-LIV6OmIFz"], ["Community Golf Instructor Training", "PDF", "1C4mkgJL9fE0MtSl77EpWllbHzt4SHeuD"], ["CGI Support Pack – file PowerPoint để chỉnh sửa", "PPTX", "1tPHS7t71KOJAzGSzj58VqyoVdt2QzEUP"], ["Mẫu chứng nhận CGI", "PDF", "1AolQfrs3f38eY4WXkXk78t7FwbFe6559"]]], ["Video, audio và trò chơi", [["Hướng dẫn viên Golf Cộng đồng – video tổng hợp", "Video", "1Rqc3EWMlDaq5tliBhr6ZOwteK6JR4Ppp"], ["Huấn luyện viên Cộng đồng – video", "Video", "1oOxESNY6sEPqkEa1DTDi3WAGnDVaqMHN"], ["Nghệ thuật dẫn dắt từ huấn luyện golf", "Audio", "1Lyiz277SKX8xrgsc593XnuSMGY9pjWlJ"], ["Dạy golf cộng đồng bằng thấu cảm", "Audio", "1HCK9TIG1DIbBEnPUQY0LhOenSPjL0qjW"], ["6 Golf Activities Game", "Thư mục", "F:17sVeTMxC55z3UgBIwAx44FQFHtKbqXmq"], ["15 Putting Games", "Thư mục", "F:13yvipyYoe6Y7zWdo-jycyfmt_q5C3edT"]]]];const box=$('tk-list');TK.forEach(([g,L])=>{const h=document.createElement('h3');h.textContent=g;box.appendChild(h);const ul=document.createElement('div');ul.className='tkg';L.forEach(([t,k,id])=>{const c=document.createElement('div');c.className='tki';const F=id.startsWith('F:');const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.className='tko';a.href=F?'https://drive.google.com/drive/folders/'+id.slice(2):'https://drive.google.com/file/d/'+id+'/view';const b=document.createElement('b');b.textContent=t;const sm=document.createElement('small');sm.textContent=k;a.append(sm,b);c.appendChild(a);const r=document.createElement('div');r.className='tka';const o=document.createElement('a');o.target='_blank';o.rel='noopener';o.href=a.href;o.textContent=F?'Mở thư mục':'Mở xem';r.appendChild(o);if(!F){const d=document.createElement('a');d.href='https://drive.google.com/uc?export=download&id='+id;d.target='_blank';d.rel='noopener';d.textContent='Tải về để in';r.appendChild(d)}c.appendChild(r);ul.appendChild(c)});box.appendChild(ul)});$('tk-box').hidden=false}
+if(TUTORS.includes(String(me.student_code||'').toUpperCase())){const TK=[["Slide trình chiếu chính của khoá học", [["CGI Presentation and Tutor Notes – slide trình chiếu chính", "Slide", "1LF9QNzUukX9ptljKfoEqFn3QjgG0zKz5"]]], ["Bộ tài liệu khoá học R&A (bản in khoá Hà Nội 07/2026)", [["Cả thư mục file in khoá Hà Nội 07/2026", "Thư mục", "F:13tS0fRiAv2cMmfgWCErnA2D2aksx4hTX"], ["Bìa khoá đào tạo và cấp chứng chỉ HLV Golf Cộng đồng R&A", "PDF", "17xxVCgW4KHpBQomgrNM_HgrQYRPonVR4"], ["CGI Digital Toolkit", "PDF", "173vIscRo1WkEkYSEmpeCI3xHafl9oiNU"], ["CGI Presentation and Tutor Notes – slide bài giảng kèm ghi chú Tutor", "PDF", "1AS6WW9rbr7JJu9jgqA82mp7qp0IE3My7"], ["CGI Support Pack – tài liệu phát học viên", "PDF", "1VD-pIZerNipYtBlUYvYbYP1lEzYh94mL"], ["CGI Course Assessment – phiếu đánh giá khoá học", "PDF", "1wRp2nmCz3myEujDfqzAcQ2gtKxTYUzT-"]]], ["Tài liệu gốc và bản chỉnh sửa", [["Community Golf Instructor Guide", "PDF", "1yQe3miPxkkG2WxwQVJLARQ-LIV6OmIFz"], ["Community Golf Instructor Training", "PDF", "1C4mkgJL9fE0MtSl77EpWllbHzt4SHeuD"], ["CGI Support Pack – file PowerPoint để chỉnh sửa", "PPTX", "1tPHS7t71KOJAzGSzj58VqyoVdt2QzEUP"], ["Mẫu chứng nhận CGI", "PDF", "1AolQfrs3f38eY4WXkXk78t7FwbFe6559"]]], ["Video, audio và trò chơi", [["Hướng dẫn viên Golf Cộng đồng – video tổng hợp", "Video", "1Rqc3EWMlDaq5tliBhr6ZOwteK6JR4Ppp"], ["Huấn luyện viên Cộng đồng – video", "Video", "1oOxESNY6sEPqkEa1DTDi3WAGnDVaqMHN"], ["Nghệ thuật dẫn dắt từ huấn luyện golf", "Audio", "1Lyiz277SKX8xrgsc593XnuSMGY9pjWlJ"], ["Dạy golf cộng đồng bằng thấu cảm", "Audio", "1HCK9TIG1DIbBEnPUQY0LhOenSPjL0qjW"], ["6 Golf Activities Game", "Thư mục", "F:17sVeTMxC55z3UgBIwAx44FQFHtKbqXmq"], ["15 Putting Games", "Thư mục", "F:13yvipyYoe6Y7zWdo-jycyfmt_q5C3edT"]]]];const box=$('tk-list');TK.forEach(([g,L])=>{const h=document.createElement('h3');h.textContent=g;box.appendChild(h);const ul=document.createElement('div');ul.className='tkg';L.forEach(([t,k,id])=>{const c=document.createElement('div');c.className='tki';const F=id.startsWith('F:');const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.className='tko';a.href=F?'https://drive.google.com/drive/folders/'+id.slice(2):'https://drive.google.com/file/d/'+id+'/view';const b=document.createElement('b');b.textContent=t;const sm=document.createElement('small');sm.textContent=k;a.append(sm,b);c.appendChild(a);const r=document.createElement('div');r.className='tka';const o=document.createElement('a');o.target='_blank';o.rel='noopener';o.href=a.href;o.textContent=F?'Mở thư mục':'Mở xem';r.appendChild(o);if(!F){const d=document.createElement('a');d.href='https://drive.google.com/uc?export=download&id='+id;d.target='_blank';d.rel='noopener';d.textContent='Tải về để in';r.appendChild(d)}c.appendChild(r);ul.appendChild(c)});box.appendChild(ul)});$('tk-box').hidden=false;try{window.cgiPrep&&window.cgiPrep(sb)}catch(e){}}
 $('pe-out').onclick=async()=>{await sb.auth.signOut();location.reload()};
 }catch(e){}};document.head.appendChild(s)})();
 </script>
