@@ -86,6 +86,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .err{color:var(--err);font-size:14px;min-height:1em}
 .hout{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-left:auto}.hout+.pal{margin-left:8px}
+.myqr{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid var(--gold);border-radius:18px;padding:14px;margin:16px 0;background:var(--bg)}
+#myqrc{background:#fff;padding:8px;border-radius:10px;line-height:0}#myqrc img,#myqrc canvas{width:180px;height:180px}.myqr>div:last-child{flex:1;min-width:180px}.code2{font-size:20px;letter-spacing:.05em}
 </style>
 </head>
 <body>
@@ -154,6 +156,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <div class="crow"><button type="button" class="btn alt" id="ccancel">Huỷ</button><button type="button" class="btn" id="csave">Lưu ảnh</button></div></div></div>
 <div class="idc"><div><small>Mã VNC của thầy cô</small><div class="code" id="vnc"></div><small>Dùng mã này hoặc email để đăng nhập các ứng dụng VN Centre</small></div>
 </div>
+<div class="myqr" id="myqr" hidden><div id="myqrc"></div><div><b>Mã QR điểm danh</b><p class="muted">Đến lớp, thầy cô mở trang này và đưa mã cho ban tổ chức quét, mỗi buổi sáng và chiều. Có thể dùng mã in trên thẻ học viên.</p><b class="code2" id="myqrv"></b></div></div>
 <div id="regs"></div>
 <h2>Chuẩn bị trước khi đến lớp</h2><p class="muted">Thầy cô tích vào từng mục khi đã chuẩn bị xong. <span class="pcount" id="pcount"></span></p><ul class="prep" id="prep"></ul>
 <h2>Chứng nhận CGI</h2><div id="cert" class="card"></div>
@@ -332,6 +335,10 @@ async function saveCrop(){const m=$('cmsg2'),btn=$('csave');m.textContent='';btn
   $('ccancel').onclick=closeCrop;$('csave').onclick=saveCrop;
   $('avbtn').onclick=()=>$('avfile').click();
   $('avfile').onchange=e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)openCrop(f)};})();
+
+async function renderQr(){const c=me&&me.student_code;const box=$('myqr');if(!c){box.hidden=true;return}box.hidden=false;$('myqrv').textContent=c;
+  try{if(!window.QRCode)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+    const d=$('myqrc');d.textContent='';new QRCode(d,{text:location.origin+'/giao-vien/?vnc='+encodeURIComponent(c),width:360,height:360,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('myqrc').textContent=''}}
 function renderAcc(){
   const reg=(me.regs||[]).find(r=>r.course===course)||(me.regs||[])[0]||{};
   $('hello').textContent='Xin chào '+(reg.full_name||me.full_name||'thầy cô')+'. '+(label?('Thầy cô đã đăng ký: '+label+'.'):'');
@@ -340,7 +347,7 @@ function renderAcc(){
   if(reg.foc_code){const fs={granted:['ok','Suất miễn phí: đã xác nhận'],waitlist:['muted','Suất miễn phí: đang trong danh sách chờ, VN Centre sẽ báo lại'],denied:['muted','Suất miễn phí: chưa được duyệt']}[reg.foc_status]||['muted','Suất miễn phí: đang xử lý'];
     box.appendChild(el('p',fs[0],fs[1]+' · mã '+reg.foc_code+(reg.foc_school?' ('+reg.foc_school+')':'')))}
   if(reg.school){const p=el('p','muted');p.textContent=[reg.school,reg.department,reg.homeroom?('Chủ nhiệm lớp '+reg.homeroom):''].filter(Boolean).join(' · ');box.appendChild(p)}
-  renderPrep();renderPhoto();
+  renderPrep();renderPhoto();renderQr();
   const cert=$('cert');cert.textContent='';
   const cr=(me.regs||[]).find(r=>r.status==='certified'&&r.cert_url);
   if(cr&&/^https:\/\//.test(cr.cert_url)){
