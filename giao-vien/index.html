@@ -88,6 +88,12 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .hout{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-left:auto}.hout+.pal{margin-left:8px}
 .myqr{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid var(--gold);border-radius:18px;padding:14px;margin:16px 0;background:var(--bg)}
 #myqrc{background:#fff;padding:8px;border-radius:10px;line-height:0}#myqrc img,#myqrc canvas{width:180px;height:180px}.myqr>div:last-child{flex:1;min-width:180px}.code2{font-size:20px;letter-spacing:.05em}
+.cinfo{border-radius:16px;padding:14px 16px;margin:14px 0;background:var(--soft)}.cinfo b{display:block;font-size:17px}.cinfo p{margin:4px 0;white-space:pre-line}
+.ntc{border-left:4px solid var(--gold);padding:10px 14px;margin:10px 0;background:var(--bg);border-radius:0 12px 12px 0;box-shadow:0 0 0 1px var(--line)}.ntc p{margin:4px 0;white-space:pre-line}.ntc small{color:var(--mute)}
+.rate{display:grid;gap:10px;margin-bottom:12px}.rate div{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.stars{display:flex;gap:4px}.stars button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
+.stars button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+#fbf textarea{width:100%;min-height:90px;font:16px inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 </style>
 </head>
 <body>
@@ -158,7 +164,11 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 </div>
 <div class="myqr" id="myqr" hidden><div id="myqrc"></div><div><b>Mã QR điểm danh</b><p class="muted">Đến lớp, thầy cô mở trang này và đưa mã cho ban tổ chức quét, mỗi buổi sáng và chiều. Có thể dùng mã in trên thẻ học viên.</p><b class="code2" id="myqrv"></b></div></div>
 <div id="regs"></div>
+<div class="cinfo" id="cinfo" hidden></div>
+<div id="notices"></div>
 <h2>Chuẩn bị trước khi đến lớp</h2><p class="muted">Thầy cô tích vào từng mục khi đã chuẩn bị xong. <span class="pcount" id="pcount"></span></p><ul class="prep" id="prep"></ul>
+<div id="fbw" hidden><h2>Phiếu đánh giá khoá học</h2><p class="muted">Thầy cô chấm từ 1 (chưa tốt) đến 5 (rất tốt) và góp ý để ban tổ chức làm khoá sau tốt hơn. Có thể sửa lại bất cứ lúc nào.</p>
+<div class="card" id="fbf"></div></div>
 <h2>Chứng nhận CGI</h2><div id="cert" class="card"></div>
 <h2>Quyển tài liệu khoá học</h2>
 <p class="muted">Bản điện tử của quyển tài liệu in phát cho học viên. Bấm từng phần để xem, chuyển Tiếng Việt / English.</p>
@@ -339,6 +349,20 @@ async function saveCrop(){const m=$('cmsg2'),btn=$('csave');m.textContent='';btn
 async function renderQr(){const c=me&&me.student_code;const box=$('myqr');if(!c){box.hidden=true;return}box.hidden=false;$('myqrv').textContent=c;
   try{if(!window.QRCode)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
     const d=$('myqrc');d.textContent='';new QRCode(d,{text:location.origin+'/giao-vien/?vnc='+encodeURIComponent(c),width:360,height:360,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('myqrc').textContent=''}}
+
+const CRIT=[['overall','Đánh giá chung về khoá học'],['content','Nội dung khoá học'],['tutors','Giảng viên (National Tutor)'],['practice','Phần thực hành, trò chơi'],['materials','Tài liệu'],['venue','Công tác tổ chức, địa điểm'],['recommend','Sẵn sàng giới thiệu khoá học cho đồng nghiệp']];
+async function renderCourse(){if(!course)return;let d;try{const r=await sb.rpc('cgi_course_for_me',{p_course:course});if(r.error)return;d=r.data}catch(e){return}
+  const c=d.course||{};const ci=$('cinfo');ci.textContent='';const dm=x=>x?x.slice(8,10)+'/'+x.slice(5,7)+'/'+x.slice(0,4):'';
+  if(c.start_date||c.venue||c.schedule){ci.hidden=false;ci.append(el('b',null,'Thông tin buổi học'));if(c.start_date){const d1=new Date(c.start_date+'T00:00:00'),d2=new Date(d1.getTime()+864e5);ci.appendChild(el('p',null,'Ngày học: '+dm(c.start_date)+' và '+String(d2.getDate()).padStart(2,'0')+'/'+String(d2.getMonth()+1).padStart(2,'0')+'/'+d2.getFullYear()))}if(c.venue)ci.appendChild(el('p',null,'Địa điểm: '+c.venue));if(c.schedule)ci.appendChild(el('p',null,c.schedule))}
+  const nb=$('notices');nb.textContent='';(d.notices||[]).slice(0,5).forEach((n,i)=>{const x=el('div','ntc');x.append(el('b',null,(i===0?'Thông báo mới · ':'')+n.title),el('p',null,n.body),el('small',null,new Date(n.created_at).toLocaleString('vi-VN')));nb.appendChild(x)});
+  const today=new Date();const ymd=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  const open=c.start_date&&ymd>=c.start_date;$('fbw').hidden=!open;if(!open)return;
+  const fb=d.feedback||{};const val=Object.assign({},fb.ratings||{});const f=$('fbf');f.textContent='';const rt=el('div','rate');
+  CRIT.forEach(([k,t])=>{const row=el('div');const st=el('div','stars');for(let n=1;n<=5;n++){const b=el('button',null,String(n));b.type='button';b.setAttribute('aria-label',t+' '+n+' điểm');b.setAttribute('aria-pressed',val[k]===n);b.onclick=()=>{val[k]=n;st.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j+1===n))};st.appendChild(b)}row.append(el('span',null,t),st);rt.appendChild(row)});
+  const ta=el('textarea');ta.id='fbc';ta.placeholder='Điều thầy cô thấy hữu ích nhất, điều cần cải thiện, mong muốn cho khoá sau…';ta.value=fb.comments||'';
+  const bt=el('button','btn',fb.updated_at?'Cập nhật phiếu':'Gửi phiếu đánh giá');bt.type='button';const m=el('p','muted');
+  bt.onclick=async()=>{bt.disabled=true;const {error}=await sb.rpc('cgi_feedback_submit',{p_course:course,p:{ratings:val,comments:ta.value}});bt.disabled=false;m.textContent=error?'Chưa gửi được, thầy cô thử lại.':'Cảm ơn thầy cô đã góp ý!';if(!error)bt.textContent='Cập nhật phiếu'};
+  f.append(rt,ta,bt,m)}
 function renderAcc(){
   const reg=(me.regs||[]).find(r=>r.course===course)||(me.regs||[])[0]||{};
   $('hello').textContent='Xin chào '+(reg.full_name||me.full_name||'thầy cô')+'. '+(label?('Thầy cô đã đăng ký: '+label+'.'):'');
@@ -347,7 +371,7 @@ function renderAcc(){
   if(reg.foc_code){const fs={granted:['ok','Suất miễn phí: đã xác nhận'],waitlist:['muted','Suất miễn phí: đang trong danh sách chờ, VN Centre sẽ báo lại'],denied:['muted','Suất miễn phí: chưa được duyệt']}[reg.foc_status]||['muted','Suất miễn phí: đang xử lý'];
     box.appendChild(el('p',fs[0],fs[1]+' · mã '+reg.foc_code+(reg.foc_school?' ('+reg.foc_school+')':'')))}
   if(reg.school){const p=el('p','muted');p.textContent=[reg.school,reg.department,reg.homeroom?('Chủ nhiệm lớp '+reg.homeroom):''].filter(Boolean).join(' · ');box.appendChild(p)}
-  renderPrep();renderPhoto();renderQr();
+  renderPrep();renderPhoto();renderQr();renderCourse();
   const cert=$('cert');cert.textContent='';
   const cr=(me.regs||[]).find(r=>r.status==='certified'&&r.cert_url);
   if(cr&&/^https:\/\//.test(cr.cert_url)){

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Ban tổ chức – CGI Việt Nam</title>
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<meta name="theme-color" content="#0b2447">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1030);--soft:light-dark(#fff4ee,#141b45);--ink:light-dark(#111A48,#eef0ff);--mute:light-dark(#4f5677,#aab0d0);
+--deep:#0B2349;--deep2:#1d5579;--gold:#F26639;--gold2:#8FDDF0;--on:#ffffff;--line:light-dark(#e9e3ea,#262e5e);--ok:#1E8A5A;--err:light-dark(#b3261e,#ff8a80);
+--grad:linear-gradient(135deg,#0B2349 0%,#1d5579 55%,#3C99B8 100%)}
+:root[data-pal=vnc]{--bg:light-dark(#ffffff,#16100a);--soft:light-dark(#f7f1e8,#22180f);--ink:light-dark(#2b1d10,#f4ead9);--mute:light-dark(#6b625a,#b9ab97);
+--deep:#3A2510;--deep2:#55290E;--gold:#C57B2F;--gold2:#FACC73;--on:#fff6e6;--line:light-dark(#e6dccd,#3a2b1c);--grad:#3A2510}
+:root[data-pal=gp]{--bg:light-dark(#ffffff,#07061f);--soft:light-dark(#eef0fb,#12113a);--ink:light-dark(#0d0b2e,#e9ebff);--mute:light-dark(#5d6075,#a9acc8);
+--deep:#080634;--deep2:#1a1760;--gold:#3d6bff;--gold2:#ffd166;--on:#f3f5ff;--line:light-dark(#dcdff0,#26245a);--grad:#080634}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,Inter,system-ui,sans-serif}
+a{color:inherit}
+header{background:var(--grad);color:var(--on);padding:14px 16px}
+.hd{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hd img{width:40px;height:40px}.hd b{font-size:19px;flex:1}
+.pal{display:flex;border:1px solid color-mix(in srgb,var(--on) 35%,transparent);border-radius:99px;overflow:hidden;font-size:12px}
+.pal button{background:none;border:0;color:var(--on);padding:6px 10px;cursor:pointer;font:inherit}
+.pal button[aria-pressed=true]{background:var(--gold2);color:#1a1206}
+main{max-width:960px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 8px}
+h2{font-size:22px;margin:30px 0 10px}h3{font-size:16px;margin:20px 0 8px}
+.lead{color:var(--mute);margin:0 0 18px}
+.card{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg)}
+.soft{background:var(--soft);border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 18px;min-height:46px;font:700 15px Montserrat,system-ui,sans-serif;cursor:pointer;background:var(--gold);color:#fff;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.lnk{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px 18px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--mute)}
+.full{grid-column:1/-1}
+input,select{font:16px Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+input:focus,select:focus,.btn:focus-visible{outline:3px solid var(--gold2);outline-offset:1px}
+.rad{display:flex;gap:18px;flex-wrap:wrap;font-weight:400}.rad label{display:flex;gap:8px;align-items:center;font-weight:400}.rad input{width:18px;height:18px;min-height:0}
+.err{color:var(--err);font-weight:600}.ok{color:var(--ok);font-weight:700}
+.idc{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--grad);color:var(--on);border-radius:18px;padding:20px}
+.idc .code{font-size:26px;font-weight:800;letter-spacing:.02em}.idc small{opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fi{display:grid;gap:8px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fi small{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+.fi b{font-size:15px;line-height:1.35}.fi .act{display:flex;gap:14px;flex-wrap:wrap}.fi .act a{font-size:13px;font-weight:700}
+.cert img{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.muted{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+.prep{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.prep li label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer;min-height:44px}
+.prep input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok);flex:none}
+.prep li.done label{background:var(--soft)}.prep li.done span{text-decoration:line-through;color:var(--mute)}
+.prep small{display:block;color:var(--mute);font-size:13px}.prep li.done small{text-decoration:none}
+.pcount{font-weight:600}
+.qwarn{background:light-dark(#fff3cd,#3a2f0b);border:1px solid #D9A40A;border-radius:12px;padding:12px 14px;font-size:15px}
+.viewer{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);margin:10px 0 18px}
+.vbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid var(--line);background:var(--soft)}
+.vtabs,.vlang{display:flex;gap:6px;flex-wrap:wrap}
+.vbar button,.vbar a{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 14px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+.vbar button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.vframe{height:min(78vh,900px);background:#525659}.vframe iframe{width:100%;height:100%;border:0;display:block}
+.vnote{padding:8px 12px;margin:0}
+.vframe{position:relative;overflow:hidden}.vmask{position:absolute;top:0;right:0;width:64px;height:56px;background:transparent}
+.viewer.full{position:fixed;inset:0;z-index:1000;margin:0;border-radius:0;display:flex;flex-direction:column;height:100dvh}
+.viewer.full .vframe{flex:1;height:auto}.viewer.full .vnote{display:none}
+.vbar .vfull{background:var(--gold);color:#fff;border-color:var(--gold)}
+.viewer{-webkit-user-select:none;user-select:none}
+.vwm{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;gap:60px 40px;padding:20px;transform:rotate(-24deg) scale(1.4);opacity:.16}
+.vwm span{font:700 15px sans-serif;color:#000;white-space:nowrap;text-shadow:0 0 2px #fff}
+.viewer.full.rot{inset:auto;top:0;left:0;width:100dvh;height:100vw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}
+.avrow{display:flex;gap:16px;align-items:center;margin:6px 0 18px}
+.av{width:96px;height:96px;border-radius:50%;overflow:hidden;flex:none;background:var(--soft);border:2px solid var(--line);display:grid;place-items:center;font:700 36px inherit;color:var(--mute)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.cropw{position:fixed;inset:0;z-index:1100;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:12px}
+.cropb{background:var(--bg);color:var(--ink);border-radius:18px;padding:16px;width:min(100%,440px);max-height:100dvh;overflow:auto}
+.cropb h3{margin:0 0 4px}.cropb canvas{width:100%;aspect-ratio:1;touch-action:none;border-radius:12px;display:block;background:#fff;cursor:grab}
+.czl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin:12px 0}.czl input{flex:1}
+.crow{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{border:0;background:var(--bg);color:var(--ink);padding:8px 16px;min-height:44px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--deep);color:#fff}
+.err{color:var(--err);font-size:14px;min-height:1em}
+.hout{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-left:auto}.hout+.pal{margin-left:8px}
+.ses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
+.ses button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 4px;min-height:52px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;line-height:1.2}
+.ses button small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.ses button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}.ses button[aria-pressed=true] small{color:#dfe6ff}
+.tabs{display:flex;gap:6px;margin:6px 0 14px}.tabs button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;min-height:44px;font-family:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.cam{position:relative;background:#000;border-radius:16px;overflow:hidden;aspect-ratio:1/1;max-height:46vh;margin:0 auto}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam .frame{position:absolute;inset:14%;border:3px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.25)}
+.cam .ph{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+.res{border-radius:16px;padding:14px 16px;margin:12px 0;display:flex;gap:12px;align-items:center;min-height:76px;font-size:17px}
+.res b{display:block;font-size:20px}.res.ok{background:color-mix(in srgb,var(--ok) 18%,var(--bg));border:2px solid var(--ok)}
+.res.dup{background:color-mix(in srgb,#D9A40A 20%,var(--bg));border:2px solid #D9A40A}.res.bad{background:color-mix(in srgb,var(--err) 14%,var(--bg));border:2px solid var(--err)}
+.res .ic{font-size:34px;line-height:1}
+.cnt{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin:6px 0}
+.man{display:flex;gap:8px;margin:10px 0}.man input{flex:1;min-width:0;font:16px inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+.recent{list-style:none;padding:0;margin:8px 0;display:grid;gap:4px;font-size:14px}.recent li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+.roster{width:100%;border-collapse:collapse;font-size:14px}.roster th,.roster td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.roster th{background:var(--soft);font-size:13px}
+.ck{border:1px solid var(--line);background:var(--bg);border-radius:8px;width:40px;height:36px;cursor:pointer;font-size:16px;color:var(--ink)}
+.ck.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.full{font-weight:700;color:var(--ok)}.miss{font-weight:700;color:var(--err)}
+.roster input,.roster select,.roster textarea{font:15px inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:36px}
+.roster textarea{width:100%;min-width:160px;min-height:36px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.flt button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 14px;min-height:40px;font-family:inherit;cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}.sum div{background:var(--soft);border-radius:12px;padding:10px 12px}.sum b{display:block;font-size:24px}
+@media(max-width:640px){.roster .hs{display:none}}
+.mode{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:4px 0 8px}
+.mode button{border:0;background:var(--bg);color:var(--ink);min-height:48px;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.mode button[aria-pressed=true][data-m=in]{background:var(--ok);color:#fff}.mode button[aria-pressed=true][data-m=out]{background:#D9822B;color:#fff}
+.res.out{background:color-mix(in srgb,#D9822B 18%,var(--bg));border:2px solid #D9822B}
+.lv{display:block;font-size:11px;color:#B5651D;font-weight:700;margin-top:2px}.ck.lvb{background:#D9822B;border-color:#D9822B;color:#fff}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:12px 0}.kpis div{background:var(--soft);border-radius:14px;padding:12px 14px}.kpis b{display:block;font-size:28px;line-height:1.1}.kpis span{font-size:13px;color:var(--mute)}
+.kpis .hi{background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.card2{border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:var(--bg)}
+.card2 h2{margin:0 0 10px;font-size:19px}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.f2{display:grid;gap:8px}.f2 label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+.f2 input,.f2 textarea{font:16px inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+.f2 textarea{min-height:110px}
+.bars{display:grid;gap:6px}.bar{display:grid;grid-template-columns:110px 1fr 54px;gap:8px;align-items:center;font-size:14px}.bar i{display:block;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.bar i b{display:block;height:100%;background:var(--ok)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}.tbl th{background:var(--soft);font-size:13px}
+.ntc{border-left:4px solid var(--gold);padding:8px 12px;margin:8px 0;background:var(--soft);border-radius:0 10px 10px 0}.ntc p{margin:4px 0;white-space:pre-line}
+.msg{font-size:14px;min-height:1em}.msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<header><div class="hd"><img src="/logo-cgi-icon.png" alt=""><b>CGI · Ban tổ chức</b>
+<button type="button" class="hout" id="hout" hidden>Đăng xuất</button><div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div></div></header>
+<main>
+<div id="v-load"><p class="muted">Đang tải…</p></div>
+<div id="v-login" hidden><h1>Trang ban tổ chức khoá CGI</h1><p class="lead">Dành cho quản trị VN Centre, National Tutor và ekip hỗ trợ. Đăng nhập bằng tài khoản Golf Passport.</p><p><a class="btn" id="go-login" href="#">Đăng nhập Golf Passport</a></p></div>
+<div id="v-deny" hidden><h1>Chưa có quyền</h1><p class="lead">Tài khoản này chưa được cấp quyền ban tổ chức. Liên hệ VN Centre.</p><p><button class="btn alt" id="dout" type="button">Đăng xuất</button></p></div>
+<div id="v-app" hidden>
+<h1 id="ttl">Khoá CGI</h1>
+<p class="lead" id="sub"></p>
+<div class="links"><a class="btn" href="/diem-danh/">Điểm danh & chấm điểm</a><a class="btn alt" href="/#tk-box">Checklist chuẩn bị</a></div>
+<div class="kpis" id="kpis"></div>
+
+<section class="card2"><h2>Chuyên cần theo ca</h2><div class="bars" id="bars"></div><p class="muted" id="early"></p></section>
+
+<section class="card2"><h2>Đủ điều kiện cấp chứng nhận</h2><p class="muted">Đủ 4 ca, không về sớm, Tutor đánh giá "Đạt". Cấp chứng nhận ở phần quản trị trên trang đăng ký giáo viên.</p><div class="scroll"><table class="tbl" id="elig"></table></div></section>
+
+<section class="card2"><h2>Thông tin buổi học</h2><p class="muted">Hiện trong tài khoản của từng học viên.</p>
+<div class="f2"><label>Ngày khai giảng<input type="date" id="i-date"></label><label>Địa điểm<input id="i-venue" maxlength="300"></label><label>Giờ học, lịch 2 ngày<textarea id="i-sched" maxlength="1000" placeholder="vd: 7:30 có mặt, nhận thẻ · 8:00–11:30 học sáng · 13:30–16:30 học chiều"></textarea></label>
+<div class="row2"><button class="btn" type="button" id="i-save">Lưu thông tin</button><span class="msg" id="i-msg"></span></div></div></section>
+
+<section class="card2"><h2>Gửi thông báo cho học viên</h2><p class="muted">Thông báo hiện ngay trong tài khoản học viên. Có thể gửi thêm email tới tất cả thầy cô đã đăng ký, hoặc chép nội dung để gửi nhóm Zalo.</p>
+<div class="f2"><label>Tiêu đề<input id="n-title" maxlength="200" placeholder="vd: Nhắc lịch học ngày 19/12"></label><label>Nội dung<textarea id="n-body" maxlength="4000"></textarea></label>
+<div class="row2"><button class="btn" type="button" id="n-post">Đăng thông báo</button><button class="btn alt" type="button" id="n-tpl">Dùng mẫu nhắc lịch học</button><button class="btn alt" type="button" id="n-copy">Chép để gửi Zalo</button></div><p class="msg" id="n-msg"></p></div>
+<div id="nlist"></div></section>
+
+<section class="card2"><h2>Phiếu đánh giá cuối khoá</h2><div id="fb"></div></section>
+
+<section class="card2"><h2>Danh bạ học viên</h2><p class="muted">Dùng để gọi điện, lập nhóm Zalo. Chỉ ban tổ chức xem được, không chia sẻ ra ngoài.</p><div class="row2"><button class="btn alt" type="button" id="c-csv">Tải danh bạ (CSV)</button><button class="btn alt" type="button" id="c-phones">Chép danh sách số điện thoại</button></div><p class="msg" id="c-msg"></p></section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(()=>{
+const $=i=>document.getElementById(i);
+const setPal=p=>{p=['vnc','gp'].includes(p)?p:'def';document.documentElement.dataset.pal=p==='def'?'':p;['def','vnc','gp'].forEach(k=>$('p-'+k).setAttribute('aria-pressed',k===p));try{localStorage.setItem('cgi-pal2',p)}catch(e){}};
+['def','vnc','gp'].forEach(k=>$('p-'+k).onclick=()=>setPal(k));try{setPal(localStorage.getItem('cgi-pal2')||'def')}catch(e){setPal('def')}
+const SBU='https://zrfipnqkjrhzrscaaeth.supabase.co',SBK='sb_publishable_Av1bNAWdHq5SZQSl-JtkQA_PgK6fI-m';
+const VIEWS=['v-load','v-login','v-deny','v-app'];const show=v=>VIEWS.forEach(x=>$(x).hidden=x!==v);
+const u=new URL(location.href);const course=(u.searchParams.get('k')||'cgi05').toLowerCase().replace(/[^a-z0-9-]/g,'')||'cgi05';
+const SES=[['d1am','Ngày 1 · Sáng'],['d1pm','Ngày 1 · Chiều'],['d2am','Ngày 2 · Sáng'],['d2pm','Ngày 2 · Chiều']];
+const CRIT=[['overall','Đánh giá chung'],['content','Nội dung khoá học'],['tutors','Giảng viên'],['practice','Phần thực hành'],['materials','Tài liệu'],['venue','Tổ chức, địa điểm'],['recommend','Sẵn sàng giới thiệu']];
+let sb,ov=null;
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const sw=()=>{try{return localStorage.getItem('cgi-switch')?'&prompt=login':''}catch(e){return ''}};
+const pad=n=>String(n).padStart(2,'0');const dmy=s=>s?s.slice(8,10)+'/'+s.slice(5,7)+'/'+s.slice(0,4):'';
+const msg=(id,t,ok)=>{const m=$(id);m.textContent=t;m.className='msg '+(ok?'ok':'err')};
+async function copy(t,id){try{await navigator.clipboard.writeText(t);msg(id,'Đã chép, dán vào Zalo là gửi được.',true)}catch(e){msg(id,'Trình duyệt không cho chép tự động, hãy bôi đen nội dung để chép.',false)}}
+function zaloText(){const c=ov.course||{};return '['+(c.label||course.toUpperCase())+'] '+$('n-title').value.trim()+'\n'+$('n-body').value.trim()+'\n\nTài khoản khoá học: https://cgi.vncentre.net/giao-vien/'}
+function draw(){const c=ov.course||{};$('ttl').textContent=c.label||course.toUpperCase();$('sub').textContent=[c.start_date?'Khai giảng '+dmy(c.start_date):'',c.venue].filter(Boolean).join(' · ');
+  const k=$('kpis');k.textContent='';[['Đã đăng ký',ov.registered],['Có ảnh thẻ',ov.with_photo],['Đủ 4 ca',ov.full],['Đã chấm',ov.scored],['Đạt',ov.passed],['Đủ điều kiện',ov.eligible,1],['Đã cấp chứng nhận',ov.certified],['Phiếu đánh giá',(ov.feedback||{}).count||0]].forEach(([a,b,h])=>{const d=el('div',h?'hi':null);d.append(el('b',null,String(b??0)),el('span',null,a));k.appendChild(d)});
+  const bs=$('bars');bs.textContent='';SES.forEach(([s,t])=>{const n=(ov.sessions||{})[s]||0,tot=ov.registered||0;const r=el('div','bar');const i=el('i');const f=el('b');f.style.width=(tot?Math.round(n*100/tot):0)+'%';i.appendChild(f);r.append(el('span',null,t),i,el('span',null,n+'/'+tot));bs.appendChild(r)});
+  $('early').textContent=ov.left_early?ov.left_early+' học viên có ca về sớm.':'';
+  const e=$('elig');e.textContent='';const h=el('tr');['Họ tên','Trường','Điểm','Chứng nhận'].forEach(x=>h.appendChild(el('th',null,x)));e.appendChild(h);
+  (ov.eligible_list||[]).forEach(r=>{const tr=el('tr');[r.full_name,r.school,r.score??'',r.status==='certified'?'Đã cấp':'Chưa cấp'].forEach(x=>tr.appendChild(el('td',null,String(x||''))));e.appendChild(tr)});
+  if(!(ov.eligible_list||[]).length){const tr=el('tr');const td=el('td','muted','Chưa có học viên đủ điều kiện.');td.colSpan=4;tr.appendChild(td);e.appendChild(tr)}
+  $('i-date').value=c.start_date||'';$('i-venue').value=c.venue||'';$('i-sched').value=c.schedule||'';
+  const nl=$('nlist');nl.textContent='';(ov.notices||[]).forEach(n=>{const d=el('div','ntc');d.append(el('b',null,n.title),el('p',null,n.body),el('span','muted',(n.created_by||'')+' · '+new Date(n.created_at).toLocaleString('vi-VN')+(n.emailed_at?' · đã email '+n.emailed_count+' người':'')));
+    const r=el('div','row2');if(!n.emailed_at){const be=el('button','btn alt','Gửi email cho học viên');be.type='button';be.onclick=()=>email(n,be);r.appendChild(be)}
+    const bd=el('button','btn alt','Xoá');bd.type='button';let sure=0;bd.onclick=async()=>{if(!sure){sure=1;bd.textContent='Bấm lần nữa để xoá';return}await sb.rpc('cgi_notice_delete',{p_id:n.id});load()};r.appendChild(bd);d.appendChild(r);nl.appendChild(d)});
+  const fb=$('fb');fb.textContent='';const f=ov.feedback||{};if(!f.count){fb.appendChild(el('p','muted','Chưa có phiếu đánh giá. Học viên điền phiếu trong tài khoản từ ngày khai giảng.'))}else{
+    const b2=el('div','bars');CRIT.forEach(([k,t])=>{const a=(f.avg||{})[k];if(a==null)return;const r=el('div','bar');const i=el('i');const x=el('b');x.style.width=(a*20)+'%';i.appendChild(x);r.append(el('span',null,t),i,el('span',null,a+'/5'));b2.appendChild(r)});fb.append(el('p',null,f.count+' phiếu'),b2);
+    const bl=el('button','btn alt','Xem nhận xét chi tiết');bl.type='button';bl.onclick=async()=>{const {data}=await sb.rpc('cgi_staff_feedback_list',{p_course:course});const t=el('table','tbl');const hh=el('tr');['Họ tên','Điểm','Góp ý'].forEach(x=>hh.appendChild(el('th',null,x)));t.appendChild(hh);(data||[]).forEach(r=>{const tr=el('tr');tr.append(el('td',null,r.full_name+(r.school?' · '+r.school:'')),el('td',null,CRIT.filter(([k])=>r.ratings&&r.ratings[k]).map(([k,t])=>t+': '+r.ratings[k]).join(' · ')),el('td',null,r.comments||''));t.appendChild(tr)});const w=el('div','scroll');w.appendChild(t);bl.replaceWith(w)};fb.appendChild(bl)}}
+async function email(n,btn){btn.disabled=true;try{const {data,error}=await sb.functions.invoke('cgi-notify',{body:{notice_id:n.id,dry_run:true}});if(error)throw error;
+  btn.disabled=false;btn.textContent='Xác nhận gửi email tới '+data.recipients+' thầy cô';btn.onclick=async()=>{btn.disabled=true;btn.textContent='Đang gửi…';
+    const r=await sb.functions.invoke('cgi-notify',{body:{notice_id:n.id,dry_run:false}});if(r.error){btn.disabled=false;btn.textContent='Gửi chưa được, thử lại';return}
+    btn.textContent='Đã gửi '+r.data.sent+' email'+(r.data.failed?(', lỗi '+r.data.failed):'');setTimeout(load,1500)}}catch(e){btn.disabled=false;btn.textContent='Chưa gửi được email, thử lại'}}
+$('i-save').onclick=async()=>{const {error}=await sb.rpc('cgi_course_info_set',{p_course:course,p:{start_date:$('i-date').value,venue:$('i-venue').value,schedule:$('i-sched').value}});if(error)msg('i-msg','Chưa lưu được: '+error.message,false);else{msg('i-msg','Đã lưu, học viên thấy ngay trong tài khoản.',true);load()}};
+$('n-tpl').onclick=()=>{const c=ov.course||{};const d=c.start_date?new Date(c.start_date+'T00:00:00'):null;const d2=d?new Date(d.getTime()+864e5):null;const f=x=>x?pad(x.getDate())+'/'+pad(x.getMonth()+1):'';
+  $('n-title').value='Nhắc lịch học '+(c.label||'khoá CGI');$('n-body').value='Khoá học diễn ra ngày '+f(d)+(d2?' và '+f(d2):'')+(c.venue?' tại '+c.venue:'')+'.\n'+(c.schedule?c.schedule+'\n':'')+'\nThầy cô vui lòng:\n- Mặc trang phục thể thao, đi giày thể thao, mang bình nước, bút và sổ.\n- Mở tài khoản khoá học trên điện thoại, đưa mã QR cho ban tổ chức quét mỗi buổi sáng và chiều.\n- Đọc trước quyển tài liệu khoá học trong tài khoản.\n\nHẹn gặp thầy cô tại lớp!'};
+$('n-copy').onclick=()=>{if(!$('n-title').value.trim())return msg('n-msg','Nhập tiêu đề trước.',false);copy(zaloText(),'n-msg')};
+$('n-post').onclick=async()=>{const t=$('n-title').value.trim();if(!t)return msg('n-msg','Nhập tiêu đề trước.',false);const {error}=await sb.rpc('cgi_notice_post',{p_course:course,p_title:t,p_body:$('n-body').value});if(error)return msg('n-msg','Chưa đăng được: '+error.message,false);msg('n-msg','Đã đăng, học viên thấy ngay trong tài khoản. Muốn gửi email thì bấm "Gửi email cho học viên" ở thông báo bên dưới.',true);$('n-title').value='';$('n-body').value='';load()};
+$('c-csv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const rows=(ov.contacts||[]).map(c=>[c.full_name,c.school,c.phone,c.email].map(q).join(','));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿Họ tên,Trường,Điện thoại,Email\n'+rows.join('\n')],{type:'text/csv'}));a.download='danh-ba-'+course+'.csv';a.click()};
+$('c-phones').onclick=()=>copy((ov.contacts||[]).map(c=>c.phone).filter(Boolean).join(', '),'c-msg');
+$('hout').onclick=$('dout').onclick=async()=>{try{await sb.auth.signOut({scope:'local'})}catch(e){}try{localStorage.removeItem('cgi-gp-auth');localStorage.setItem('cgi-switch','1')}catch(e){}location.reload()};
+async function load(){const {data,error}=await sb.rpc('cgi_staff_overview',{p_course:course});if(error)throw error;ov=data;draw()}
+async function init(){if(!window.supabase){show('v-login');return}
+  sb=supabase.createClient(SBU,SBK,{auth:{storageKey:'cgi-gp-auth',persistSession:true}});
+  const code=u.searchParams.get('code');if(code){u.searchParams.delete('code');u.searchParams.delete('gp');history.replaceState(null,'',u.pathname+(u.search||''));
+    try{const r=await fetch(SBU+'/functions/v1/login-link',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify({action:'sso_session',app:'cgi',code})});const j=await r.json().catch(()=>({}));if(j.token_hash)await sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})}catch(e){}}
+  $('go-login').href='https://app.vncentre.net/sso?app=cgi&return='+encodeURIComponent(location.origin+'/ban-to-chuc/'+(course!=='cgi05'?'?k='+course:''))+sw();
+  const {data:{session}}=await sb.auth.getSession();if(!session){show('v-login');return}
+  try{localStorage.removeItem('cgi-switch')}catch(e){}$('hout').hidden=false;
+  const {data:ok}=await sb.rpc('cgi_is_staff');if(ok!==true){show('v-deny');return}
+  try{await load()}catch(e){show('v-deny');return}show('v-app')}
+init().catch(()=>show('v-login'));
+})();
+</script>
+</body>
+</html>
