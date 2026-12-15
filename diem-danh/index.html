@@ -119,11 +119,14 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .mode button[aria-pressed=true][data-m=in]{background:var(--ok);color:#fff}.mode button[aria-pressed=true][data-m=out]{background:#D9822B;color:#fff}
 .res.out{background:color-mix(in srgb,#D9822B 18%,var(--bg));border:2px solid #D9822B}
 .lv{display:block;font-size:11px;color:#B5651D;font-weight:700;margin-top:2px}.ck.lvb{background:#D9822B;border-color:#D9822B;color:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.hd .pal+.pal{margin-left:6px}
 </style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('cgi-mode')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
 <header><div class="hd"><img src="/logo-cgi-icon.png" alt=""><b>CGI · Điểm danh & chấm điểm</b>
-<button type="button" class="hout" id="hout" hidden>Đăng xuất</button><div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div></div></header>
+<button type="button" class="hout" id="hout" hidden>Đăng xuất</button><div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div><div class="pal" role="group" aria-label="Sáng tối"><button data-tm="light" aria-pressed="true">Sáng</button><button data-tm="dark" aria-pressed="false">Tối</button></div></div></header>
 <main>
 <div id="v-load"><p class="muted">Đang tải…</p></div>
 <div id="v-login" hidden><h1>Điểm danh khoá CGI</h1><p class="lead">Dành cho ban tổ chức và National Tutor. Đăng nhập bằng tài khoản Golf Passport.</p><p><a class="btn" id="go-login" href="#">Đăng nhập Golf Passport</a></p></div>
@@ -228,5 +231,6 @@ async function init(){if(!window.supabase){show('v-login');return}
 init().catch(()=>show('v-login'));
 })();
 </script>
+<script>(()=>{const g=document.querySelectorAll('[data-tm]');const set=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('cgi-mode',t)}catch(e){}g.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===t))};g.forEach(b=>b.onclick=()=>set(b.dataset.tm));set(document.documentElement.dataset.theme==='dark'?'dark':'light')})()</script>
 </body>
 </html>

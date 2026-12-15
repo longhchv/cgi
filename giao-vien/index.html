@@ -94,11 +94,14 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .stars{display:flex;gap:4px}.stars button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer;font-family:inherit}
 .stars button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
 #fbf textarea{width:100%;min-height:90px;font:16px inherit;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.hd .pal+.pal{margin-left:6px}
 </style>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('cgi-mode')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
 <header><div class="hd"><img src="/logo-cgi-icon.png" alt=""><b>CGI Việt Nam · Giáo viên</b>
-<button type="button" class="hout" id="hout" hidden>Đăng xuất</button><div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div></div></header>
+<button type="button" class="hout" id="hout" hidden>Đăng xuất</button><div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div><div class="pal" role="group" aria-label="Sáng tối"><button data-tm="light" aria-pressed="true">Sáng</button><button data-tm="dark" aria-pressed="false">Tối</button></div></div></header>
 <main>
 <div id="v-load"><p class="muted">Đang tải…</p></div>
 
@@ -430,5 +433,6 @@ $('out').onclick=$('nout').onclick=$('hout').onclick=async()=>{try{await sb.auth
 init().catch(()=>show('v-bad'));
 })();
 </script>
+<script>(()=>{const g=document.querySelectorAll('[data-tm]');const set=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('cgi-mode',t)}catch(e){}g.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===t))};g.forEach(b=>b.onclick=()=>set(b.dataset.tm));set(document.documentElement.dataset.theme==='dark'?'dark':'light')})()</script>
 </body>
 </html>
