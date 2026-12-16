@@ -196,6 +196,7 @@ async function startCam(){if(stream){stopCam();return}
     try{let txt='';if(det){const c=await det.detect(v);if(c&&c[0])txt=c[0].rawValue}else if(window.jsQR){const w=Math.min(640,v.videoWidth),h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);const q=jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(q)txt=q.data}
       if(txt)checkin(txt)}catch(e){}};raf=requestAnimationFrame(loop)}
 function stopCam(){cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('camph').hidden=false;$('camb').textContent='Bật camera'}
+let canScore=true;
 function drawList(){const rt=$('rt');rt.textContent='';const isFull=r=>SES.every(([k])=>r.att&&r.att[k]&&!(r.left&&r.left[k]));const full=roster.filter(isFull).length,scored=roster.filter(r=>r.result).length;
   const sm=$('sum');sm.textContent='';[['Học viên',roster.length],['Đủ 4 ca',full],['Thiếu ca',roster.length-full],['Đã chấm',scored]].forEach(([a,b])=>{const d=el('div');d.append(el('b',null,String(b)),el('span','muted',a));sm.appendChild(d)});
   const f=$('flt');f.textContent='';[['all','Tất cả'],['miss','Thiếu ca'],['noscore','Chưa chấm']].forEach(([k,t])=>{const b=el('button',null,t);b.type='button';b.setAttribute('aria-pressed',flt===k);b.onclick=()=>{flt=k;drawList()};f.appendChild(b)});
@@ -208,7 +209,7 @@ function drawList(){const rt=$('rt');rt.textContent='';const isFull=r=>SES.every
     const save=async p=>{const {data,error}=await sb.rpc('cgi_staff_score',{p_reg:r.reg_id,p});if(!error){Object.assign(r,{score:data.score,result:data.result,note:data.note,scored_by:data.updated_by});drawList()}};
     const ts=el('td');const si=el('input');si.type='number';si.min='0';si.max='10';si.style.width='64px';si.value=r.score??'';si.setAttribute('aria-label','Điểm');si.onchange=()=>save({score:si.value});ts.appendChild(si);tr.appendChild(ts);
     const tz=el('td');const se=el('select');[['','—'],['pass','Đạt'],['support','Cần hỗ trợ thêm']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;if((r.result||'')===v)o.selected=true;se.appendChild(o)});se.onchange=()=>save({result:se.value});tz.appendChild(se);if(r.scored_by)tz.appendChild(el('div','muted',r.scored_by));tr.appendChild(tz);
-    const tn=el('td');const ta=el('textarea');ta.value=r.note||'';ta.rows=1;ta.setAttribute('aria-label','Nhận xét');ta.onchange=()=>save({note:ta.value});tn.appendChild(ta);tr.appendChild(tn);rt.appendChild(tr)})}
+    const tn=el('td');const ta=el('textarea');ta.value=r.note||'';ta.rows=1;ta.setAttribute('aria-label','Nhận xét');ta.onchange=()=>save({note:ta.value});tn.appendChild(ta);if(!canScore){si.disabled=se.disabled=ta.disabled=true;ts.title=tz.title=tn.title='Chỉ National Tutor chấm điểm'}tr.appendChild(tn);rt.appendChild(tr)})}
 $('csv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const head=['Họ tên','Trường','Mã VNC',...SES.map(s=>s[1]+' '+s[2]),'Số ca','Điểm','Kết quả','Nhận xét','Người chấm'];
   const lines=roster.map(r=>[r.full_name,r.school,r.vnc,...SES.map(([k])=>(r.att&&r.att[k]?hm(r.att[k]):'')+(r.left&&r.left[k]?' (về '+hm(r.left[k])+')':'')),SES.filter(([k])=>r.att&&r.att[k]).length,r.score,{pass:'Đạt',support:'Cần hỗ trợ thêm'}[r.result]||'',r.note,r.scored_by].map(q).join(','));
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+head.map(q).join(',')+'\n'+lines.join('\n')],{type:'text/csv'}));a.download='diem-danh-'+course+'.csv';a.click()};
@@ -225,6 +226,7 @@ async function init(){if(!window.supabase){show('v-login');return}
   const {data:{session}}=await sb.auth.getSession();if(!session){show('v-login');return}
   try{localStorage.removeItem('cgi-switch')}catch(e){}$('hout').hidden=false;
   const {data:ok}=await sb.rpc('cgi_is_staff');if(ok!==true){show('v-deny');return}
+  try{const {data:role}=await sb.rpc('cgi_staff_role');canScore=role!=='ekip'}catch(e){}
   try{await loadRoster()}catch(e){show('v-deny');return}
   ses=autoSes();$('ttl').textContent='Khoá '+course.toUpperCase().replace(/(\D)(\d)/,'$1 $2');
   $('who').textContent='Chọn ca rồi quét mã QR trên thẻ hoặc trên điện thoại của học viên. Trang tự chọn ca theo giờ hiện tại.';
