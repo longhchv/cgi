@@ -414,6 +414,13 @@ async function admin(){
   rows.forEach(r=>{const tr=el('tr');[r.full_name,r.student_code,r.school,r.department,r.homeroom,r.phone,r.email,r.id_number,r.photo_consent?'Đồng ý':'Không'].forEach(x=>tr.appendChild(el('td',null,x||'')));
     const tf=el('td');if(r.foc_code){tf.appendChild(el('div',null,r.foc_code+' · '+({granted:'Đã xác nhận',waitlist:'Chờ',denied:'Không duyệt'}[r.foc_status]||'')));
       [['granted','Duyệt'],['denied','Không duyệt']].forEach(([k,lb])=>{if(r.foc_status===k)return;const bb=el('button','btn alt',lb);bb.style.margin='4px 4px 0 0';bb.onclick=async()=>{const {error}=await sb.rpc('cgi_foc_admin_set',{p_reg:r.id,p_status:k});if(error)alertBox(tf,'Lỗi: '+error.message);else admin()};tf.appendChild(bb)})}
+    {const codes=(!fl.error&&fl.data)||[];if(codes.length){const wrap=el('div');wrap.style.marginTop='6px';const sel=el('select');sel.setAttribute('aria-label','Gán mã trường cho '+(r.full_name||''));
+      const o0=el('option',null,r.foc_code?'Đổi mã…':'Gán mã trường…');o0.value='?';sel.appendChild(o0);
+      codes.forEach(f=>{if(f.code===r.foc_code)return;const left=Math.max(0,f.seats-f.granted);const o=el('option',null,f.code+' · '+f.school+(left?' (còn '+left+')':' (hết suất, vào chờ)'));o.value=f.code;sel.appendChild(o)});
+      if(r.foc_code){const ob=el('option',null,'Bỏ mã');ob.value='';sel.appendChild(ob)}
+      const gb=el('button','btn alt','Lưu');gb.style.margin='4px 0 0 4px';gb.onclick=async()=>{if(sel.value==='?'){alertBox(tf,'Chọn mã trường trước');return}gb.disabled=true;
+        const {error}=await sb.rpc('cgi_foc_admin_assign',{p_reg:r.id,p_code:sel.value});gb.disabled=false;if(error)alertBox(tf,'Lỗi: '+error.message);else admin()};
+      wrap.append(sel,gb);tf.appendChild(wrap)}}
     tr.appendChild(tf);
     const td=el('td');const i=el('input');i.placeholder='https://… link chứng nhận';i.value=r.cert_url||'';i.style.minWidth='200px';const b=el('button','btn alt',r.status==='certified'?'Cập nhật':'Cấp');b.style.marginTop='6px';
     b.onclick=async()=>{const url=i.value.trim();if(!/^https:\/\//.test(url)){alertBox(td,'Link phải bắt đầu bằng https://');return}
