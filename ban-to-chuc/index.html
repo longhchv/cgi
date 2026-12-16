@@ -85,14 +85,26 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{border:0;background:var(--bg);color:var(--ink);padding:8px 16px;min-height:44px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .err{color:var(--err);font-size:14px;min-height:1em}
-.pf-q{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line,#d6dbe4);border-radius:10px;font:inherit;background:transparent;color:inherit;margin:4px 0 6px}
-.pf-list{display:grid;gap:8px}
-.pf{border:1px solid var(--line,#d6dbe4);border-radius:12px;padding:10px 12px}
-.pf summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.pf summary::-webkit-details-marker{display:none}
-.pf-av{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:#dfe6ef;color:#123;display:grid;place-items:center;font-weight:700;font-size:18px}
-.pf-hd b{display:block}.pf-hd span{font-size:13px;opacity:.75}
-.pf dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0 0;font-size:14px}.pf dt{opacity:.7}.pf dd{margin:0;word-break:break-word}
-.pf-big{display:block;max-width:240px;width:100%;border-radius:12px;margin:10px 0 0}
+.pf-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.pf-head h2{margin:0}.pf-head .btn{min-height:40px;padding:8px 14px;font-size:14px}
+.pf-tools{display:flex;gap:8px;margin:6px 0}.pf-q{flex:1;min-width:0;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line,#d6dbe4);border-radius:10px;font:inherit;background:transparent;color:inherit}
+.pf-tools select{padding:8px;border:1px solid var(--line,#d6dbe4);border-radius:10px;font:inherit;background:transparent;color:inherit;max-width:42%}
+.pf-list{display:flex;flex-direction:column;border:1px solid var(--line,#d6dbe4);border-radius:12px;overflow:hidden}
+.pf-row{border-top:1px solid var(--line,#d6dbe4)}.pf-row:first-child{border-top:0}.pf-row.open{background:rgba(127,127,127,.06)}
+.pf-top{display:flex;align-items:center;gap:10px;padding:8px 10px;cursor:pointer;min-height:48px}
+.pf-no{width:20px;text-align:right;font-size:12px;opacity:.55;flex:none}
+.pf-av{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:#dfe6ef}.pf-av.ini{display:grid;place-items:center;font-weight:700;font-size:14px;color:#123}
+.pf-nm{flex:1;min-width:0}.pf-nm b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pf-nm span{display:block;font-size:12.5px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-tags{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(127,127,127,.15);white-space:nowrap}.tag.warn{background:#fde6c8;color:#8a4b00}.tag.ok{background:#d8f2df;color:#165c2c}.tag.mute{opacity:.7}
+.pf-ph{font-size:13px;white-space:nowrap;flex:none}
+@media (max-width:560px){.pf-ph{display:none}.pf-tags{max-width:38%}}
+.pf-body{padding:4px 12px 14px 40px}.pf-big{width:120px;height:120px;border-radius:14px;object-fit:cover;margin:6px 0;background:#dfe6ef}.pf-big.ini{display:grid;place-items:center;font-size:40px;font-weight:700;color:#123}
+.pf-body dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:8px 0;font-size:14px}.pf-body dt{opacity:.7}.pf-body dd{margin:0;word-break:break-word}
+.pf-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.pf-act .btn{min-height:40px;padding:8px 14px;font-size:14px}.btn.danger{color:#b42318;border-color:#e7a29b}
+.pf-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 12px;margin:8px 0}.pf-form .pf-act,.pf-form .pf-msg{grid-column:1/-1}
+.pf-f{display:flex;flex-direction:column;gap:3px;font-size:13px}.pf-f span{opacity:.75}.pf-f input,.pf-f select{padding:9px 10px;border:1px solid var(--line,#d6dbe4);border-radius:9px;font:inherit;font-size:15px;background:transparent;color:inherit}
+.pf-msg{margin:0;font-size:14px}.pf-msg.err{color:#b42318}
+.pf-row.open>b{display:block;padding:10px 12px 0}.pf-row.open>p.muted{padding:0 12px;margin:4px 0}.pf-row.open>.pf-form{padding:0 12px 12px}
+.pf-del{margin-top:10px;font-size:14px}.pf-del summary{cursor:pointer;opacity:.8;padding:6px 0}.pf-delrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px dashed var(--line,#d6dbe4)}.pf-delrow .btn{min-height:36px;padding:6px 12px;font-size:13px}
 .hback{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px 6px 10px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}.hlink{color:#fff;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .hout{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-left:auto}.hout+.pal{margin-left:8px}
 .ses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
@@ -160,6 +172,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <div class="links"><a class="btn" href="/diem-danh/">Điểm danh & chấm điểm</a><a class="btn alt" href="/#tk-box">Checklist chuẩn bị</a></div>
 <div class="kpis" id="kpis"></div>
 
+<section class="card2" id="lop"><div class="pf-head"><h2>Danh sách lớp</h2><button type="button" class="btn" id="pf-add">+ Thêm học viên</button></div><p class="muted">Bấm vào một người để xem hồ sơ, sửa, xoá khỏi lớp, hoặc chép link mời nhận tài khoản. Chỉ ban tổ chức xem được.</p><div class="pf-tools"><input class="pf-q" id="pf-q" type="search" placeholder="Tìm theo tên, trường, số điện thoại, mã VNC…" aria-label="Tìm học viên"><select id="pf-sort" aria-label="Sắp xếp"><option value="name">Xếp theo tên</option><option value="school">Xếp theo trường</option><option value="date">Mới ghi danh trước</option></select></div><p class="muted" id="pf-n"></p><div class="pf-list" id="pf-list"></div></section>
 <section class="card2"><h2>Chuyên cần theo ca</h2><div class="bars" id="bars"></div><p class="muted" id="early"></p></section>
 
 <section class="card2"><h2>Đủ điều kiện cấp chứng nhận</h2><p class="muted">Đủ 4 ca, không về sớm, Tutor đánh giá "Đạt". Cấp chứng nhận ở phần quản trị trên trang đăng ký giáo viên.</p><div class="scroll"><table class="tbl" id="elig"></table></div></section>
@@ -175,7 +188,6 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 
 <section class="card2"><h2>Phiếu đánh giá cuối khoá</h2><div id="fb"></div></section>
 
-<section class="card2"><h2>Hồ sơ học viên</h2><p class="muted">Thông tin học viên tự điền khi đăng ký và ảnh đại diện (nếu đã tải lên). Chỉ ban tổ chức xem được, không chia sẻ ra ngoài.</p><input class="pf-q" id="pf-q" type="search" placeholder="Tìm theo tên, trường, số điện thoại, mã VNC…" aria-label="Tìm học viên"><p class="muted" id="pf-n"></p><div class="pf-list" id="pf-list"></div></section>
 <section class="card2"><h2>Danh bạ học viên</h2><p class="muted">Dùng để gọi điện, lập nhóm Zalo. Chỉ ban tổ chức xem được, không chia sẻ ra ngoài.</p><div class="row2"><button class="btn alt" type="button" id="c-csv">Tải danh bạ (CSV)</button><button class="btn alt" type="button" id="c-phones">Chép danh sách số điện thoại</button></div><p class="msg" id="c-msg"></p></section>
 </div>
 </main>
@@ -224,24 +236,72 @@ $('c-csv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'
 $('c-phones').onclick=()=>copy((ov.contacts||[]).map(c=>c.phone).filter(Boolean).join(', '),'c-msg');
 $('hout').onclick=$('dout').onclick=async()=>{try{await sb.auth.signOut({scope:'local'})}catch(e){}try{localStorage.removeItem('cgi-gp-auth');localStorage.setItem('cgi-switch','1')}catch(e){}location.reload()};
 
-let pfs=[],pfu={};
+let pfs=[],pfu={},pfOpen=null,pfSort='name',pfAdd=false;
+const PH='(chưa cập nhật)';
 async function loadProfiles(){try{const {data,error}=await sb.rpc('cgi_staff_profiles',{p_course:course});if(error)throw error;pfs=data||[];
   const paths=pfs.map(x=>x.photo_path).filter(Boolean);pfu={};if(paths.length){try{const r=await sb.storage.from('cgi-teacher-photos').createSignedUrls(paths,3600);(r.data||[]).forEach(d=>{if(d.signedUrl)pfu[d.path]=d.signedUrl})}catch(e){}}
-  drawProfiles()}catch(e){$('pf-n').textContent='Chưa tải được hồ sơ học viên.'}}
+  drawProfiles()}catch(e){$('pf-n').textContent='Chưa tải được danh sách lớp.'}}
+const errVi=m=>{m=String(m||'');return /vnc_not_found/.test(m)?'Không tìm thấy tài khoản có mã VNC này.':/already_registered/.test(m)?'Người này đã có trong danh sách lớp.':/missing_fields/.test(m)?'Cần nhập ít nhất họ tên, giới tính và điện thoại.':/birth_year_invalid/.test(m)?'Năm sinh phải từ 1926 đến 2011.':/forbidden/.test(m)?'Tài khoản này không có quyền sửa.':'Chưa lưu được: '+m};
+const claimLink=t=>location.origin+'/giao-vien/?c='+encodeURIComponent(t);
+const claimMsg=x=>'Chào '+(x.gender==='nu'?'cô ':x.gender==='nam'?'thầy ':'')+x.full_name+', Ban tổ chức khoá CGI 05 (19–20/12, TH Kim Liên A) đã ghi danh thầy cô. Thầy cô mở link sau và đăng nhập Golf Passport (bằng email hoặc Google) để nhận tài khoản học viên, mã QR điểm danh và tài liệu khoá học: '+claimLink(x.claim_token);
+async function copyTxt(t,btn,ok){try{await navigator.clipboard.writeText(t);const o=btn.textContent;btn.textContent=ok||'Đã chép';setTimeout(()=>btn.textContent=o,1500)}catch(e){prompt('Sao chép:',t)}}
+function pfAvatar(x,cls){const url=x.photo_path&&pfu[x.photo_path];let a;if(url){a=el('img',cls);a.src=url;a.alt='';a.loading='lazy'}else{a=el('div',cls+' ini',(x.full_name||'?').trim().split(/\s+/).pop().charAt(0).toUpperCase())}return a}
+function pfForm(x,onDone){const f=el('form','pf-form');const isNew=!x;x=x||{};
+  const fld=(k,lb,type,opt)=>{const w=el('label','pf-f');w.appendChild(el('span',null,lb));let i;
+    if(type==='gender'){i=el('select');[['','—'],['nam','Nam'],['nu','Nữ']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;if((x.gender||'')===v)o.selected=true;i.appendChild(o)})}
+    else if(type==='consent'){i=el('select');[['true','Đồng ý'],['false',isNew?'Chưa hỏi / không đồng ý':'Không đồng ý']].forEach(([v,t])=>{const o=el('option',null,t);o.value=v;if(String(!!x.photo_consent)===v)o.selected=true;i.appendChild(o)})}
+    else{i=el('input');i.type=type||'text';const v=x[k];i.value=(v==null||v===PH)?'':String(v);if(opt&&opt.ph)i.placeholder=opt.ph;if(type==='number'){i.min=1926;i.max=2011}}
+    i.name=k;w.appendChild(i);f.appendChild(w)};
+  if(isNew)fld('vnc','Mã VNC (nếu đã có tài khoản)','text',{ph:'VD: VNC-001234 — để trống nếu chưa có'});
+  fld('full_name','Họ và tên *');fld('gender','Giới tính *','gender');fld('phone','Điện thoại *','tel');fld('email','Email','email');
+  fld('birth_year','Năm sinh','number');fld('school','Trường / đơn vị');fld('department','Tổ / chuyên ngành');fld('homeroom','Chủ nhiệm lớp');fld('address','Địa chỉ');fld('photo_consent','Đồng ý dùng hình ảnh','consent');
+  const act=el('div','pf-act');const sv=el('button','btn',isNew?'Thêm vào lớp':'Lưu');sv.type='submit';const cc=el('button','btn alt','Huỷ');cc.type='button';cc.onclick=()=>onDone(false);const msg=el('p','pf-msg');act.append(sv,cc);f.append(act,msg);
+  f.onsubmit=async e=>{e.preventDefault();const fd=new FormData(f);const p={};['full_name','gender','phone','email','birth_year','school','department','homeroom','address'].forEach(k=>{const v=String(fd.get(k)||'').trim();if(v!==''||!isNew)p[k]=v});p.photo_consent=fd.get('photo_consent')==='true';
+    if(!isNew){['email','school','department','address'].forEach(k=>{if(p[k]==='')p[k]=PH})}
+    sv.disabled=true;msg.className='pf-msg';msg.textContent='Đang lưu…';
+    const r=isNew?await sb.rpc('cgi_staff_reg_add',{p_course:course,p_vnc:String(fd.get('vnc')||'').trim(),p}):await sb.rpc('cgi_staff_reg_update',{p_reg:x.id,p});
+    sv.disabled=false;if(r.error){msg.className='pf-msg err';msg.textContent=errVi(r.error.message);return}
+    if(isNew)pfOpen=r.data&&r.data.id;onDone(true)};
+  return f}
 function drawProfiles(){const q=($('pf-q').value||'').trim().toLowerCase();const L=$('pf-list');L.textContent='';
-  const nz=v=>String(v==null?'':v).toLowerCase();const list=pfs.filter(x=>!q||[x.full_name,x.school,x.department,x.phone,x.email,x.vnc].some(v=>nz(v).includes(q)));
-  const nPh=pfs.filter(x=>x.photo_path).length;$('pf-n').textContent=pfs.length+' học viên · '+nPh+' người đã có ảnh'+(q?' · đang lọc: '+list.length:'');
-  list.forEach(x=>{const d=el('details','pf');const sm=el('summary');const url=x.photo_path&&pfu[x.photo_path];
-    let av;if(url){av=el('img','pf-av');av.src=url;av.alt='Ảnh '+x.full_name;av.loading='lazy'}else{av=el('div','pf-av',(x.full_name||'?').trim().split(/\s+/).pop().charAt(0).toUpperCase())}
-    const hd=el('div','pf-hd');hd.append(el('b',null,x.full_name||''),el('span',null,[x.vnc||'Chưa có mã VNC',x.school].filter(Boolean).join(' · ')));sm.append(av,hd);d.appendChild(sm);
-    if(url){const big=el('img','pf-big');big.alt='Ảnh '+x.full_name;d.addEventListener('toggle',()=>{if(d.open&&!big.src)big.src=url});d.appendChild(big)}
-    const dl=el('dl');const row=(k,v,href)=>{if(v==null||v==='')return;dl.appendChild(el('dt',null,k));const dd=el('dd');if(href){const a=el('a',null,String(v));a.href=href;dd.appendChild(a)}else dd.textContent=String(v);dl.appendChild(dd)};
-    row('Giới tính',x.gender==='nam'?'Nam':x.gender==='nu'?'Nữ':'');row('Năm sinh',x.birth_year);row('Điện thoại',x.phone,'tel:'+String(x.phone||'').replace(/[^\d+]/g,''));row('Email',x.email,'mailto:'+x.email);
-    row('Địa chỉ',x.address);row('Trường / đơn vị',x.school);row('Tổ / chuyên ngành',x.department);row('Chủ nhiệm lớp',x.homeroom);
-    row('Suất miễn phí',x.foc_code?x.foc_code+' · '+({granted:'đã nhận',waitlist:'danh sách chờ',denied:'không duyệt'}[x.foc_status]||''):'');
-    row('Đồng ý dùng hình ảnh',x.photo_consent?'Đồng ý':'Không đồng ý');row('Trạng thái',x.status==='certified'?'Đã cấp chứng nhận':'Đã đăng ký');
-    row('Ngày đăng ký',x.created_at?new Date(x.created_at).toLocaleDateString('vi-VN'):'');d.appendChild(dl);L.appendChild(d)})}
+  const nz=v=>String(v==null?'':v).toLowerCase();
+  const act=pfs.filter(x=>x.status!=='cancelled'),del=pfs.filter(x=>x.status==='cancelled');
+  const list=act.filter(x=>!q||[x.full_name,x.school,x.department,x.phone,x.email,x.vnc].some(v=>nz(v).includes(q)));
+  const cmp={name:(a,b)=>(a.full_name||'').split(/\s+/).pop().localeCompare((b.full_name||'').split(/\s+/).pop(),'vi')||(a.full_name||'').localeCompare(b.full_name||'','vi'),
+    school:(a,b)=>(a.school||'').localeCompare(b.school||'','vi')||cmp.name(a,b),date:(a,b)=>String(b.created_at).localeCompare(String(a.created_at))};
+  list.sort(cmp[pfSort]);
+  const nPh=act.filter(x=>x.photo_path).length,nWait=act.filter(x=>!x.linked).length;
+  $('pf-n').textContent=act.length+' học viên · '+nPh+' có ảnh'+(nWait?' · '+nWait+' chưa nhận tài khoản':'')+(q?' · đang lọc: '+list.length:'');
+  // add
+  if(pfAdd){const box=el('div','pf-row open');box.appendChild(el('b',null,'Thêm học viên'));box.appendChild(el('p','muted','Có mã VNC: hệ thống gắn ngay vào tài khoản đó. Chưa có (ví dụ danh sách VGA đã đóng phí): sau khi thêm, bấm "Chép tin nhắn" gửi qua Zalo để thầy cô tự nhận tài khoản.'));
+    box.appendChild(pfForm(null,ok=>{pfAdd=false;ok?loadProfiles():drawProfiles()}));L.appendChild(box)}
+  let i=0;list.forEach(x=>{i++;const row=el('div','pf-row'+(pfOpen===x.id?' open':''));const top=el('div','pf-top');
+    top.appendChild(el('span','pf-no',String(i)));top.appendChild(pfAvatar(x,'pf-av'));
+    const nm=el('div','pf-nm');nm.appendChild(el('b',null,x.full_name||''));const sub=[x.school&&x.school!==PH?x.school:'',x.vnc||''].filter(Boolean).join(' · ');nm.appendChild(el('span',null,sub||' '));top.appendChild(nm);
+    const tg=el('div','pf-tags');if(!x.linked)tg.appendChild(el('span','tag warn','Chưa nhận TK'));if(x.foc_code)tg.appendChild(el('span','tag',x.foc_code+(x.foc_status==='waitlist'?' · chờ':x.foc_status==='denied'?' · không duyệt':'')));if(x.status==='certified')tg.appendChild(el('span','tag ok','Đã cấp CN'));if(!x.photo_consent)tg.appendChild(el('span','tag mute','Không dùng ảnh'));top.appendChild(tg);
+    if(x.phone){const ph=el('a','pf-ph',x.phone);ph.href='tel:'+String(x.phone).replace(/[^\d+]/g,'');ph.onclick=e=>e.stopPropagation();top.appendChild(ph)}
+    top.onclick=()=>{pfOpen=pfOpen===x.id?null:x.id;drawProfiles()};row.appendChild(top);
+    if(pfOpen===x.id){const body=el('div','pf-body');
+      if(row.dataset.edit){}
+      const big=pfAvatar(x,'pf-big');body.appendChild(big);
+      const dl=el('dl');const rr=(k,v,href)=>{if(v==null||v===''||v===PH)return;dl.appendChild(el('dt',null,k));const dd=el('dd');if(href){const a=el('a',null,String(v));a.href=href;dd.appendChild(a)}else dd.textContent=String(v);dl.appendChild(dd)};
+      rr('Mã VNC',x.vnc);rr('Giới tính',x.gender==='nam'?'Nam':x.gender==='nu'?'Nữ':'');rr('Năm sinh',x.birth_year);rr('Điện thoại',x.phone,'tel:'+String(x.phone||'').replace(/[^\d+]/g,''));rr('Email',x.email,'mailto:'+x.email);rr('Địa chỉ',x.address);rr('Trường / đơn vị',x.school);rr('Tổ / chuyên ngành',x.department);rr('Chủ nhiệm lớp',x.homeroom);
+      rr('Suất miễn phí',x.foc_code?x.foc_code+' · '+({granted:'đã nhận',waitlist:'danh sách chờ',denied:'không duyệt'}[x.foc_status]||''):'');rr('Dùng hình ảnh',x.photo_consent?'Đồng ý':'Không đồng ý');rr('Ngày ghi danh',x.created_at?new Date(x.created_at).toLocaleDateString('vi-VN')+(x.added_by_staff?' (ban tổ chức thêm)':''):'');
+      body.appendChild(dl);
+      const bar=el('div','pf-act');
+      if(!x.linked&&x.claim_token){const c1=el('button','btn','Chép tin nhắn mời');c1.type='button';c1.onclick=()=>copyTxt(claimMsg(x),c1);const c2=el('button','btn alt','Chép link');c2.type='button';c2.onclick=()=>copyTxt(claimLink(x.claim_token),c2);bar.append(c1,c2)}
+      const ed=el('button','btn alt','Sửa');ed.type='button';const dbt=el('button','btn alt danger','Xoá khỏi lớp');dbt.type='button';bar.append(ed,dbt);body.appendChild(bar);
+      ed.onclick=()=>{body.textContent='';body.appendChild(pfForm(x,ok=>{ok?loadProfiles():drawProfiles()}))};
+      let armed=false;dbt.onclick=async()=>{if(!armed){armed=true;dbt.textContent='Bấm lần nữa để xoá';setTimeout(()=>{armed=false;dbt.textContent='Xoá khỏi lớp'},4000);return}
+        dbt.disabled=true;const {error}=await sb.rpc('cgi_staff_reg_cancel',{p_reg:x.id,p_cancel:true});if(error){dbt.disabled=false;dbt.textContent=errVi(error.message);return}pfOpen=null;loadProfiles()};
+      row.appendChild(body)}
+    L.appendChild(row)});
+  if(!list.length&&!pfAdd)L.appendChild(el('p','muted',q?'Không có ai khớp.':'Chưa có học viên.'));
+  if(del.length){const d=el('details','pf-del');d.appendChild(el('summary',null,'Đã xoá khỏi lớp ('+del.length+')'));del.forEach(x=>{const r=el('div','pf-delrow');r.appendChild(el('span',null,x.full_name+(x.school&&x.school!==PH?' · '+x.school:'')));const b=el('button','btn alt','Khôi phục');b.type='button';b.onclick=async()=>{b.disabled=true;const {error}=await sb.rpc('cgi_staff_reg_cancel',{p_reg:x.id,p_cancel:false});if(error){b.disabled=false;b.textContent=errVi(error.message);return}loadProfiles()};r.appendChild(b);d.appendChild(r)});L.appendChild(d)}
+}
 $('pf-q').addEventListener('input',drawProfiles);
+$('pf-sort').addEventListener('change',e=>{pfSort=e.target.value;drawProfiles()});
+$('pf-add').addEventListener('click',()=>{pfAdd=!pfAdd;pfOpen=null;drawProfiles();if(pfAdd)$('pf-list').scrollIntoView({behavior:'smooth',block:'start'})});
 async function load(){const {data,error}=await sb.rpc('cgi_staff_overview',{p_course:course});if(error)throw error;ov=data;draw();loadProfiles()}
 async function init(){if(!window.supabase){show('v-login');return}
   sb=supabase.createClient(SBU,SBK,{auth:{storageKey:'cgi-gp-auth',persistSession:true}});

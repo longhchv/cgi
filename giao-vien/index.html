@@ -90,6 +90,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{border:0;background:var(--bg);color:var(--ink);padding:8px 16px;min-height:44px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .err{color:var(--err);font-size:14px;min-height:1em}
+.hback{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px 6px 10px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}
 .hout{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-left:auto}.hout+.pal{margin-left:8px}
 .myqr{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border:2px solid var(--gold);border-radius:18px;padding:14px;margin:16px 0;background:var(--bg)}
 #myqrc{background:#fff;padding:8px;border-radius:10px;line-height:0}#myqrc img,#myqrc canvas{width:180px;height:180px}.myqr>div:last-child{flex:1;min-width:180px}.code2{font-size:20px;letter-spacing:.05em}
@@ -105,7 +106,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('cgi-mode')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
-<header><div class="hd"><img src="/logo-cgi-icon.png" alt=""><b>CGI Việt Nam · Giáo viên</b>
+<header><div class="hd"><a class="hback" id="hback" href="/" aria-label="Quay lại trang CGI">‹ Quay lại</a><img src="/logo-cgi-icon.png" alt=""><b>CGI Việt Nam · Giáo viên</b>
 <button type="button" class="hout" id="hout" hidden>Đăng xuất</button><div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div><div class="pal" role="group" aria-label="Sáng tối"><button data-tm="light" aria-pressed="true">Sáng</button><button data-tm="dark" aria-pressed="false">Tối</button></div></div></header>
 <main>
 <div id="v-load"><p class="muted">Đang tải…</p></div>
@@ -205,7 +206,8 @@ const u=new URL(location.href);const K=(u.searchParams.get('k')||'').trim();
 let sb,me=null,course=null,label='';
 const QV=(u.searchParams.get('vnc')||'').trim().toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,20);
 const sw=()=>{try{return localStorage.getItem('cgi-switch')?'&prompt=login':''}catch(e){return ''}};
-const ret=()=>location.origin+'/giao-vien/'+(K?'?k='+encodeURIComponent(K):(QV?'?vnc='+encodeURIComponent(QV):''));
+let CT=(u.searchParams.get('c')||'').trim().replace(/[^a-z0-9]/gi,'').slice(0,40);
+const ret=()=>location.origin+'/giao-vien/'+(K?'?k='+encodeURIComponent(K):(CT?'?c='+encodeURIComponent(CT):(QV?'?vnc='+encodeURIComponent(QV):'')));
 const ACC=!K;
 const clabel=c=>{const m=/^cgi(\d+)$/i.exec(c||'');return m?'khoá CGI '+m[1]:(c||'').toUpperCase()};
 async function tutorBox(id){try{const {data}=await sb.rpc('cgi_is_tutor');if(data===true)$(id).hidden=false}catch(e){}}
@@ -220,6 +222,7 @@ async function init(){
       const j=await r.json().catch(()=>({}));if(j.token_hash)await sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})}catch(e){}}
   if(ACC){
     $('go-qlogin').href='https://app.vncentre.net/sso?app=cgi&return='+encodeURIComponent(ret())+sw();
+    if(CT)$('qhint').textContent='Ban tổ chức đã ghi danh thầy cô vào khoá học. Thầy cô đăng nhập Golf Passport (bằng email hoặc Google; chưa có tài khoản thì tạo mới) để nhận tài khoản học viên.';
     if(QV)$('qhint').textContent='Thẻ của mã '+QV+'. Đăng nhập Golf Passport bằng mã này hoặc email của thầy cô để mở tài khoản.';
     const {data:{session}}=await sb.auth.getSession();if(!session){show('v-qlogin');return}
     await load();return}
@@ -233,12 +236,14 @@ async function init(){
 }
 
 async function load(force){
+  if(CT){const t=CT;CT='';const cr=await sb.rpc('cgi_teacher_claim',{p_token:t});u.searchParams.delete('c');history.replaceState(null,'',u.pathname+(u.search||''));
+    if(cr.error){const m=String(cr.error.message||'');window._claimErr=/already_registered/.test(m)?'Tài khoản này đã có đăng ký khác trong khoá. Thầy cô liên hệ Ban tổ chức để gộp.':/claim_invalid/.test(m)?'Link nhận tài khoản không còn hiệu lực (có thể đã được dùng). Nếu chưa thấy khoá học, thầy cô liên hệ Ban tổ chức.':'Chưa nhận được tài khoản: '+m}}
   const {data,error}=await sb.rpc('cgi_teacher_me');
   if(error){show(ACC?'v-qlogin':'v-login');return}
   $('hout').hidden=false;
   me=data;try{localStorage.removeItem('cgi-switch')}catch(e){}
   if(ACC){const r0=(me.regs||[])[0];
-    if(!r0){$('nhello').textContent='Xin chào '+(me.full_name||'')+(me.student_code?' · '+me.student_code:'')+'.';$('nnone').hidden=false;tutorBox('ntutor');show('v-none');return}
+    if(!r0){$('nhello').textContent='Xin chào '+(me.full_name||'')+(me.student_code?' · '+me.student_code:'')+'.';if(window._claimErr)$('nnone').textContent=window._claimErr;$('nnone').hidden=false;tutorBox('ntutor');show('v-none');return}
     course=r0.course;label=clabel(course);
     if(force){fill(r0);show('v-form');return}
     renderAcc();qcheck();tutorBox('atutor');show('v-acc');return}
@@ -450,5 +455,6 @@ init().catch(()=>show('v-bad'));
 })();
 </script>
 <script>(()=>{const g=document.querySelectorAll('[data-tm]');const set=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('cgi-mode',t)}catch(e){}g.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===t))};g.forEach(b=>b.onclick=()=>set(b.dataset.tm));set(document.documentElement.dataset.theme==='dark'?'dark':'light')})()</script>
+<script>document.getElementById('hback').addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
 </body>
 </html>
