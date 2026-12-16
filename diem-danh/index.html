@@ -85,6 +85,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{border:0;background:var(--bg);color:var(--ink);padding:8px 16px;min-height:44px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .err{color:var(--err);font-size:14px;min-height:1em}
+.hback{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px 6px 10px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}.hlink{color:#fff;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .hout{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-left:auto}.hout+.pal{margin-left:8px}
 .ses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
 .ses button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 4px;min-height:52px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;line-height:1.2}
@@ -125,8 +126,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('cgi-mode')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
-<header><div class="hd"><img src="/logo-cgi-icon.png" alt=""><b>CGI · Điểm danh & chấm điểm</b>
-<button type="button" class="hout" id="hout" hidden>Đăng xuất</button><div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div><div class="pal" role="group" aria-label="Sáng tối"><button data-tm="light" aria-pressed="true">Sáng</button><button data-tm="dark" aria-pressed="false">Tối</button></div></div></header>
+<header><div class="hd"><a class="hback" id="hback" href="/#hlv" aria-label="Quay lại trang CGI">‹ Quay lại</a><img src="/logo-cgi-icon.png" alt=""><b>CGI · Điểm danh & chấm điểm</b>
+<a class="hlink" href="/ban-to-chuc/">Ban tổ chức →</a><button type="button" class="hout" id="hout" hidden>Đăng xuất</button><div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div><div class="pal" role="group" aria-label="Sáng tối"><button data-tm="light" aria-pressed="true">Sáng</button><button data-tm="dark" aria-pressed="false">Tối</button></div></div></header>
 <main>
 <div id="v-load"><p class="muted">Đang tải…</p></div>
 <div id="v-login" hidden><h1>Điểm danh khoá CGI</h1><p class="lead">Dành cho ban tổ chức và National Tutor. Đăng nhập bằng tài khoản Golf Passport.</p><p><a class="btn" id="go-login" href="#">Đăng nhập Golf Passport</a></p></div>
@@ -232,5 +233,6 @@ init().catch(()=>show('v-login'));
 })();
 </script>
 <script>(()=>{const g=document.querySelectorAll('[data-tm]');const set=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('cgi-mode',t)}catch(e){}g.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===t))};g.forEach(b=>b.onclick=()=>set(b.dataset.tm));set(document.documentElement.dataset.theme==='dark'?'dark':'light')})()</script>
+<script>document.getElementById('hback').addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
 </body>
 </html>

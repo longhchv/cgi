@@ -85,6 +85,15 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{border:0;background:var(--bg);color:var(--ink);padding:8px 16px;min-height:44px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .err{color:var(--err);font-size:14px;min-height:1em}
+.pf-q{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line,#d6dbe4);border-radius:10px;font:inherit;background:transparent;color:inherit;margin:4px 0 6px}
+.pf-list{display:grid;gap:8px}
+.pf{border:1px solid var(--line,#d6dbe4);border-radius:12px;padding:10px 12px}
+.pf summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}.pf summary::-webkit-details-marker{display:none}
+.pf-av{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:#dfe6ef;color:#123;display:grid;place-items:center;font-weight:700;font-size:18px}
+.pf-hd b{display:block}.pf-hd span{font-size:13px;opacity:.75}
+.pf dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:10px 0 0;font-size:14px}.pf dt{opacity:.7}.pf dd{margin:0;word-break:break-word}
+.pf-big{display:block;max-width:240px;width:100%;border-radius:12px;margin:10px 0 0}
+.hback{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px 6px 10px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none}.hlink{color:#fff;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .hout{background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-left:auto}.hout+.pal{margin-left:8px}
 .ses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0}
 .ses button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 4px;min-height:52px;font-family:inherit;font-weight:700;font-size:14px;cursor:pointer;line-height:1.2}
@@ -139,8 +148,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('cgi-mode')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 </head>
 <body>
-<header><div class="hd"><img src="/logo-cgi-icon.png" alt=""><b>CGI · Ban tổ chức</b>
-<button type="button" class="hout" id="hout" hidden>Đăng xuất</button><div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div><div class="pal" role="group" aria-label="Sáng tối"><button data-tm="light" aria-pressed="true">Sáng</button><button data-tm="dark" aria-pressed="false">Tối</button></div></div></header>
+<header><div class="hd"><a class="hback" id="hback" href="/#hlv" aria-label="Quay lại trang CGI">‹ Quay lại</a><img src="/logo-cgi-icon.png" alt=""><b>CGI · Ban tổ chức</b>
+<a class="hlink" href="/diem-danh/">Điểm danh →</a><button type="button" class="hout" id="hout" hidden>Đăng xuất</button><div class="pal" role="group" aria-label="Màu giao diện"><button id="p-def" aria-pressed="true">Mặc định</button><button id="p-vnc" aria-pressed="false">VN Centre</button><button id="p-gp" aria-pressed="false">Golf Passport</button></div><div class="pal" role="group" aria-label="Sáng tối"><button data-tm="light" aria-pressed="true">Sáng</button><button data-tm="dark" aria-pressed="false">Tối</button></div></div></header>
 <main>
 <div id="v-load"><p class="muted">Đang tải…</p></div>
 <div id="v-login" hidden><h1>Trang ban tổ chức khoá CGI</h1><p class="lead">Dành cho quản trị VN Centre, National Tutor và ekip hỗ trợ. Đăng nhập bằng tài khoản Golf Passport.</p><p><a class="btn" id="go-login" href="#">Đăng nhập Golf Passport</a></p></div>
@@ -166,6 +175,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 
 <section class="card2"><h2>Phiếu đánh giá cuối khoá</h2><div id="fb"></div></section>
 
+<section class="card2"><h2>Hồ sơ học viên</h2><p class="muted">Thông tin học viên tự điền khi đăng ký và ảnh đại diện (nếu đã tải lên). Chỉ ban tổ chức xem được, không chia sẻ ra ngoài.</p><input class="pf-q" id="pf-q" type="search" placeholder="Tìm theo tên, trường, số điện thoại, mã VNC…" aria-label="Tìm học viên"><p class="muted" id="pf-n"></p><div class="pf-list" id="pf-list"></div></section>
 <section class="card2"><h2>Danh bạ học viên</h2><p class="muted">Dùng để gọi điện, lập nhóm Zalo. Chỉ ban tổ chức xem được, không chia sẻ ra ngoài.</p><div class="row2"><button class="btn alt" type="button" id="c-csv">Tải danh bạ (CSV)</button><button class="btn alt" type="button" id="c-phones">Chép danh sách số điện thoại</button></div><p class="msg" id="c-msg"></p></section>
 </div>
 </main>
@@ -213,7 +223,26 @@ $('n-post').onclick=async()=>{const t=$('n-title').value.trim();if(!t)return msg
 $('c-csv').onclick=()=>{const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const rows=(ov.contacts||[]).map(c=>[c.full_name,c.school,c.phone,c.email].map(q).join(','));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿Họ tên,Trường,Điện thoại,Email\n'+rows.join('\n')],{type:'text/csv'}));a.download='danh-ba-'+course+'.csv';a.click()};
 $('c-phones').onclick=()=>copy((ov.contacts||[]).map(c=>c.phone).filter(Boolean).join(', '),'c-msg');
 $('hout').onclick=$('dout').onclick=async()=>{try{await sb.auth.signOut({scope:'local'})}catch(e){}try{localStorage.removeItem('cgi-gp-auth');localStorage.setItem('cgi-switch','1')}catch(e){}location.reload()};
-async function load(){const {data,error}=await sb.rpc('cgi_staff_overview',{p_course:course});if(error)throw error;ov=data;draw()}
+
+let pfs=[],pfu={};
+async function loadProfiles(){try{const {data,error}=await sb.rpc('cgi_staff_profiles',{p_course:course});if(error)throw error;pfs=data||[];
+  const paths=pfs.map(x=>x.photo_path).filter(Boolean);pfu={};if(paths.length){try{const r=await sb.storage.from('cgi-teacher-photos').createSignedUrls(paths,3600);(r.data||[]).forEach(d=>{if(d.signedUrl)pfu[d.path]=d.signedUrl})}catch(e){}}
+  drawProfiles()}catch(e){$('pf-n').textContent='Chưa tải được hồ sơ học viên.'}}
+function drawProfiles(){const q=($('pf-q').value||'').trim().toLowerCase();const L=$('pf-list');L.textContent='';
+  const nz=v=>String(v==null?'':v).toLowerCase();const list=pfs.filter(x=>!q||[x.full_name,x.school,x.department,x.phone,x.email,x.vnc].some(v=>nz(v).includes(q)));
+  const nPh=pfs.filter(x=>x.photo_path).length;$('pf-n').textContent=pfs.length+' học viên · '+nPh+' người đã có ảnh'+(q?' · đang lọc: '+list.length:'');
+  list.forEach(x=>{const d=el('details','pf');const sm=el('summary');const url=x.photo_path&&pfu[x.photo_path];
+    let av;if(url){av=el('img','pf-av');av.src=url;av.alt='Ảnh '+x.full_name;av.loading='lazy'}else{av=el('div','pf-av',(x.full_name||'?').trim().split(/\s+/).pop().charAt(0).toUpperCase())}
+    const hd=el('div','pf-hd');hd.append(el('b',null,x.full_name||''),el('span',null,[x.vnc||'Chưa có mã VNC',x.school].filter(Boolean).join(' · ')));sm.append(av,hd);d.appendChild(sm);
+    if(url){const big=el('img','pf-big');big.alt='Ảnh '+x.full_name;d.addEventListener('toggle',()=>{if(d.open&&!big.src)big.src=url});d.appendChild(big)}
+    const dl=el('dl');const row=(k,v,href)=>{if(v==null||v==='')return;dl.appendChild(el('dt',null,k));const dd=el('dd');if(href){const a=el('a',null,String(v));a.href=href;dd.appendChild(a)}else dd.textContent=String(v);dl.appendChild(dd)};
+    row('Giới tính',x.gender==='nam'?'Nam':x.gender==='nu'?'Nữ':'');row('Năm sinh',x.birth_year);row('Điện thoại',x.phone,'tel:'+String(x.phone||'').replace(/[^\d+]/g,''));row('Email',x.email,'mailto:'+x.email);
+    row('Địa chỉ',x.address);row('Trường / đơn vị',x.school);row('Tổ / chuyên ngành',x.department);row('Chủ nhiệm lớp',x.homeroom);
+    row('Suất miễn phí',x.foc_code?x.foc_code+' · '+({granted:'đã nhận',waitlist:'danh sách chờ',denied:'không duyệt'}[x.foc_status]||''):'');
+    row('Đồng ý dùng hình ảnh',x.photo_consent?'Đồng ý':'Không đồng ý');row('Trạng thái',x.status==='certified'?'Đã cấp chứng nhận':'Đã đăng ký');
+    row('Ngày đăng ký',x.created_at?new Date(x.created_at).toLocaleDateString('vi-VN'):'');d.appendChild(dl);L.appendChild(d)})}
+$('pf-q').addEventListener('input',drawProfiles);
+async function load(){const {data,error}=await sb.rpc('cgi_staff_overview',{p_course:course});if(error)throw error;ov=data;draw();loadProfiles()}
 async function init(){if(!window.supabase){show('v-login');return}
   sb=supabase.createClient(SBU,SBK,{auth:{storageKey:'cgi-gp-auth',persistSession:true}});
   const code=u.searchParams.get('code');if(code){u.searchParams.delete('code');u.searchParams.delete('gp');history.replaceState(null,'',u.pathname+(u.search||''));
@@ -227,5 +256,6 @@ init().catch(()=>show('v-login'));
 })();
 </script>
 <script>(()=>{const g=document.querySelectorAll('[data-tm]');const set=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem('cgi-mode',t)}catch(e){}g.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===t))};g.forEach(b=>b.onclick=()=>set(b.dataset.tm));set(document.documentElement.dataset.theme==='dark'?'dark':'light')})()</script>
+<script>document.getElementById('hback').addEventListener('click',e=>{try{const r=document.referrer&&new URL(document.referrer);if(r&&r.origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}});</script>
 </body>
 </html>
