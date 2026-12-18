@@ -170,6 +170,11 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 .hd .pal+.pal{margin-left:6px}
+.albr{display:grid;grid-template-columns:1fr 1.6fr auto;gap:6px;margin:6px 0}.albr input{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px;background:transparent;color:inherit;min-width:0}.albr button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:0 10px;cursor:pointer}
+@media(max-width:560px){.albr{grid-template-columns:1fr auto}.albr input:nth-child(2){grid-column:1/2}}
+.eco{border-top:1px solid var(--line);margin-top:28px;padding:22px 16px 28px}.eco-in{max-width:1100px;margin:0 auto}.eco-h{font-size:17px;margin:0 0 12px}
+.eco-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.eco-a{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}.eco-a:hover{border-color:var(--gold)}
+.eco-i{font-size:22px;line-height:1;flex:none}.eco-a b{display:block;font-size:14.5px}.eco-a small{display:block;font-size:12.5px;opacity:.7}.eco-f{font-size:12.5px;opacity:.7;margin:14px 0 0}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('cgi-mode')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
 <script>window.cgiCard=(()=>{
@@ -252,6 +257,7 @@ return {make,mount}})();
 <section class="card2"><h2>Thông tin buổi học</h2><p class="muted">Hiện trong tài khoản của từng học viên.</p>
 <div class="f2"><label>Ngày khai giảng<input type="date" id="i-date"></label><label>Địa điểm<input id="i-venue" maxlength="300"></label><label>Giờ học, lịch 2 ngày<textarea id="i-sched" maxlength="1000" placeholder="vd: 7:30 có mặt, nhận thẻ · 8:00–11:30 học sáng · 13:30–16:30 học chiều"></textarea></label>
 <div class="row2"><button class="btn" type="button" id="i-save">Lưu thông tin</button><span class="msg" id="i-msg"></span></div></div></section>
+<section class="card2" id="albsec"><h2>Ảnh và video khoá học</h2><p class="muted">Dán link album Google Drive, Facebook hoặc YouTube. Học viên thấy ngay trong tài khoản của mình. Nhớ để album ở chế độ "Ai có đường liên kết đều xem được".</p><div id="albrows"></div><div class="row2"><button class="btn alt" type="button" id="alb-add">+ Thêm link</button><button class="btn" type="button" id="alb-save">Lưu album</button><span class="msg" id="alb-msg"></span></div></section>
 
 <section class="card2"><h2>Gửi thông báo cho học viên</h2><p class="muted">Thông báo hiện ngay trong tài khoản học viên. Có thể gửi thêm email tới tất cả thầy cô đã đăng ký, hoặc chép nội dung để gửi nhóm Zalo.</p>
 <div class="f2"><label>Tiêu đề<input id="n-title" maxlength="200" placeholder="vd: Nhắc lịch học ngày 19/12"></label><label>Nội dung<textarea id="n-body" maxlength="4000"></textarea></label>
@@ -263,6 +269,8 @@ return {make,mount}})();
 <section class="card2"><h2>Danh bạ học viên</h2><p class="muted">Dùng để gọi điện, lập nhóm Zalo. Chỉ ban tổ chức xem được, không chia sẻ ra ngoài.</p><div class="row2"><button class="btn alt" type="button" id="c-csv">Tải danh bạ (CSV)</button><button class="btn alt" type="button" id="c-phones">Chép danh sách số điện thoại</button></div><p class="msg" id="c-msg"></p></section>
 </div>
 </main>
+<section class="eco" aria-label="Ứng dụng golf của VN Centre"><div class="eco-in"><h2 class="eco-h">Hệ sinh thái golf VN Centre</h2><div class="eco-g"><a class="eco-a" href="https://golftre.vncentre.net/" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">⛳</span><span><b>Golf trẻ Việt Nam</b><small>Giải đấu, bảng xếp hạng, gương mặt golf trẻ</small></span></a><a class="eco-a" href="https://courses.vncentre.net/" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">🏌️</span><span><b>Tìm sân golf</b><small>Thông tin các sân golf Việt Nam</small></span></a><a class="eco-a" href="https://tapgolf.vncentre.net/" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">🎯</span><span><b>Tìm sân tập golf</b><small>Sân tập, phòng golf 3D</small></span></a><a class="eco-a" href="https://coach.vncentre.net/" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">👤</span><span><b>Huấn luyện viên golf</b><small>Danh bạ HLV có chứng chỉ</small></span></a><a class="eco-a" href="https://giai.vncentre.net/" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">🏆</span><span><b>Giải đấu</b><small>Lịch giải, kết quả trực tiếp</small></span></a><a class="eco-a" href="https://review.vncentre.net/" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">☕</span><span><b>Cafe Review</b><small>Quán cà phê đáng ngồi ở Hà Nội</small></span></a><a class="eco-a" href="https://app.vncentre.net/" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">🛂</span><span><b>Golf Passport</b><small>Tài khoản, mã VNC, hồ sơ của bạn</small></span></a><a class="eco-a" href="https://www.vncentre.net/" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">🏠</span><span><b>VN Centre</b><small>Golf Education · Beyond the Swing</small></span></a></div><p class="eco-f">CGI Việt Nam · Dự án Phát triển Golf trẻ R&amp;A – VGA · Hotline / Zalo: 0835 701 111</p></div></section>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 (()=>{
@@ -299,6 +307,13 @@ async function email(n,btn){btn.disabled=true;try{const {data,error}=await sb.fu
   btn.disabled=false;btn.textContent='Xác nhận gửi email tới '+data.recipients+' thầy cô';btn.onclick=async()=>{btn.disabled=true;btn.textContent='Đang gửi…';
     const r=await sb.functions.invoke('cgi-notify',{body:{notice_id:n.id,dry_run:false}});if(r.error){btn.disabled=false;btn.textContent='Gửi chưa được, thử lại';return}
     btn.textContent='Đã gửi '+r.data.sent+' email'+(r.data.failed?(', lỗi '+r.data.failed):'');setTimeout(load,1500)}}catch(e){btn.disabled=false;btn.textContent='Chưa gửi được email, thử lại'}}
+
+function albRow(t,u){const r=el('div','albr');const a=el('input');a.placeholder='Tên album, vd: Ngày 1 – buổi sáng';a.value=t||'';a.maxLength=120;const b=el('input');b.type='url';b.placeholder='https://drive.google.com/…';b.value=u||'';const x=el('button',null,'✕');x.type='button';x.title='Xoá dòng';x.onclick=()=>r.remove();r.append(a,b,x);$('albrows').appendChild(r)}
+async function loadAlbum(){try{const {data}=await sb.rpc('cgi_course_for_me',{p_course:course});const al=(data&&data.course&&data.course.album)||[];$('albrows').textContent='';(al.length?al:[{}]).forEach(x=>albRow(x.title,x.url))}catch(e){}}
+$('alb-add').onclick=()=>albRow('','');
+$('alb-save').onclick=async()=>{const items=[...document.querySelectorAll('.albr')].map(r=>{const i=r.querySelectorAll('input');return {title:i[0].value.trim(),url:i[1].value.trim()}}).filter(x=>x.url);
+  if(items.some(x=>!/^https:\/\/\S+$/.test(x.url))){msg('alb-msg','Link phải bắt đầu bằng https://');return}
+  const {error}=await sb.rpc('cgi_course_album_set',{p_course:course,p_items:items});if(error)msg('alb-msg','Chưa lưu được: '+error.message);else msg('alb-msg','Đã lưu, học viên thấy ngay.')};
 $('i-save').onclick=async()=>{const {error}=await sb.rpc('cgi_course_info_set',{p_course:course,p:{start_date:$('i-date').value,venue:$('i-venue').value,schedule:$('i-sched').value}});if(error)msg('i-msg','Chưa lưu được: '+error.message,false);else{msg('i-msg','Đã lưu, học viên thấy ngay trong tài khoản.',true);load()}};
 $('n-tpl').onclick=()=>{const c=ov.course||{};const d=c.start_date?new Date(c.start_date+'T00:00:00'):null;const d2=d?new Date(d.getTime()+864e5):null;const f=x=>x?pad(x.getDate())+'/'+pad(x.getMonth()+1):'';
   $('n-title').value='Nhắc lịch học '+(c.label||'khoá CGI');$('n-body').value='Khoá học diễn ra ngày '+f(d)+(d2?' và '+f(d2):'')+(c.venue?' tại '+c.venue:'')+'.\n'+(c.schedule?c.schedule+'\n':'')+'\nThầy cô vui lòng:\n- Mặc trang phục thể thao, đi giày thể thao, mang bình nước, bút và sổ.\n- Mở tài khoản khoá học trên điện thoại, đưa mã QR cho ban tổ chức quét mỗi buổi sáng và chiều.\n- Đọc trước quyển tài liệu khoá học trong tài khoản.\n\nHẹn gặp thầy cô tại lớp!'};
@@ -387,7 +402,7 @@ async function init(){if(!window.supabase){show('v-login');return}
   try{localStorage.removeItem('cgi-switch')}catch(e){}$('hout').hidden=false;
   const {data:ok}=await sb.rpc('cgi_is_staff');if(ok!==true){show('v-deny');return}
   try{await load()}catch(e){show('v-deny');return}show('v-app')
-  myCard()}
+  myCard();loadAlbum()}
 init().catch(()=>show('v-login'));
 })();
 </script>
