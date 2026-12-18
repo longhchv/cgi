@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{border:0;background:var(--bg);color:var(--ink);padding:8px 16px;min-height:44px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .err{color:var(--err);font-size:14px;min-height:1em}
+.zl{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;display:grid;gap:10px}.zlt b{display:block}.zlt small{opacity:.75}.zlb{width:100%;background:#0068ff}
+.zlq summary{cursor:pointer;font-size:14px;opacity:.85}#zlqc{display:grid;place-items:center;padding:10px;background:#fff;border-radius:10px;margin:8px auto 4px;width:max-content;max-width:100%;box-sizing:border-box;color:#333;font-size:13px;text-align:center}.zlq small{display:block;text-align:center;opacity:.7}
 .way{border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--card,transparent)}.way summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none}.way summary::-webkit-details-marker{display:none}.way summary::after{content:'▾';float:right;opacity:.6}.way[open] summary::after{content:'▴'}
 .wayb{padding:0 14px 12px}.wayb p{margin:6px 0}.wbtn .btn{width:100%}.wsteps{margin:10px 0;padding-left:20px;line-height:1.55}.wsteps li{margin:6px 0}
 .near{margin:14px 0}.nearbtn{width:100%;justify-content:flex-start}
@@ -186,6 +188,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <div id="regs"></div>
 <div class="cinfo" id="cinfo" hidden></div>
 <div id="notices"></div>
+<div class="zl"><div class="zlt"><b>💬 Nhóm Zalo "CGI 5 – Học viên"</b><small>Nơi Ban tổ chức gửi thông báo nhanh trong 2 ngày học.</small></div><a class="btn zlb" href="https://zalo.me/g/q5skcmp7xeuzwpxfbut5" target="_blank" rel="noopener">Vào nhóm Zalo</a>
+<details class="zlq" id="zlq"><summary>Hiện mã QR nhóm (cho người khác quét)</summary><div id="zlqc"></div><small>zalo.me/g/q5skcmp7xeuzwpxfbut5</small></details></div>
 <details class="way" id="way"><summary>🧭 Đường đến lớp và di chuyển trong trường</summary><div class="wayb">
 <p><b>Trường Tiểu học Kim Liên A</b><br>Số 3 Hoàng Tích Trí, phường Kim Liên, Hà Nội</p>
 <p class="wbtn"><a class="btn" href="https://maps.app.goo.gl/SKGx3FSaE4s1uAF77" target="_blank" rel="noopener">📍 Mở vị trí trường trên Google Maps</a></p>
@@ -488,5 +492,6 @@ nm.appendChild(mk('small',null,[q.k,q.p,q.t].filter(Boolean).join(' · ')));nm.a
 const go=mk('a','ngo','Chỉ đường');go.href='https://www.google.com/maps/dir/?api=1&origin='+S+'&destination='+q.la+','+q.lo+'&travelmode=walking';go.target='_blank';go.rel='noopener';li.appendChild(go);ul.appendChild(li)});p.appendChild(ul);
 const src=mk('p','nsrc','Điểm sao và số đánh giá theo Google Maps (18/12/2026). Xem thêm quán cà phê tại ');const a=mk('a',null,'Cafe Review by VN Centre');a.href='https://review.vncentre.net/';a.target='_blank';a.rel='noopener';src.appendChild(a);src.appendChild(document.createTextNode('.'));p.appendChild(src)}
 b.onclick=()=>{const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open&&!p.firstChild)draw()};})();</script>
+<script>(()=>{const d=document.getElementById('zlq');if(!d)return;d.addEventListener('toggle',async()=>{const c=document.getElementById('zlqc');if(!d.open||c.firstChild)return;try{if(!window.QRCode)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});new QRCode(c,{text:'https://zalo.me/g/q5skcmp7xeuzwpxfbut5',width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(e){c.textContent='Chưa tải được mã QR, thầy cô dùng nút Vào nhóm Zalo.'}})})();</script>
 </body>
 </html>
