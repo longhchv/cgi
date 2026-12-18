@@ -90,6 +90,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{border:0;background:var(--bg);color:var(--ink);padding:8px 16px;min-height:44px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .err{color:var(--err);font-size:14px;min-height:1em}
+.mycardw{margin:14px 0}.cardimg{display:block;width:100%;max-width:340px;margin:6px auto;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.12)}.cardact{display:flex;justify-content:center;margin:10px 0 4px}.cardact .btn{width:100%;max-width:340px}.cardhint{text-align:center;font-size:13px}
 .zl{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;display:grid;gap:10px}.zlt b{display:block}.zlt small{opacity:.75}.zlb{width:100%;background:#0068ff}
 .zlq summary{cursor:pointer;font-size:14px;opacity:.85}#zlqc{display:grid;place-items:center;padding:10px;background:#fff;border-radius:10px;margin:8px auto 4px;width:max-content;max-width:100%;box-sizing:border-box;color:#333;font-size:13px;text-align:center}.zlq small{display:block;text-align:center;opacity:.7}
 .way{border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--card,transparent)}.way summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none}.way summary::-webkit-details-marker{display:none}.way summary::after{content:'▾';float:right;opacity:.6}.way[open] summary::after{content:'▴'}
@@ -117,6 +118,49 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .hd .pal+.pal{margin-left:6px}
 </style>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('cgi-mode')==='dark'?'dark':'light'}catch(e){document.documentElement.dataset.theme='light'}</script>
+<script>window.cgiCard=(()=>{
+const NAVY='#111A48',ORANGE='#F26639',SKY='#3FA9D6';
+const loadImg=(src,cors)=>new Promise(ok=>{if(!src)return ok(null);const i=new Image();if(cors)i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+async function qrCanvas(text){try{if(!window.QRCode)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+  const d=document.createElement('div');new QRCode(d,{text,width:520,height:520,correctLevel:QRCode.CorrectLevel.M});return d.querySelector('canvas')}catch(e){return null}}
+function rr(x,c,y,w,h,r){x.beginPath();x.moveTo(c+r,y);x.arcTo(c+w,y,c+w,y+h,r);x.arcTo(c+w,y+h,c,y+h,r);x.arcTo(c,y+h,c,y,r);x.arcTo(c,y,c+w,y,r);x.closePath()}
+function fit(x,t,max,size,weight){let s=size;do{x.font=weight+' '+s+'px Montserrat, system-ui, sans-serif';if(x.measureText(t).width<=max)break;s-=2}while(s>24);return s}
+function wrap(x,t,max){const w=String(t||'').split(/\s+/);const out=[];let l='';w.forEach(v=>{const tt=l?l+' '+v:v;if(x.measureText(tt).width>max&&l){out.push(l);l=v}else l=tt});if(l)out.push(l);return out.slice(0,2)}
+async function make(o){try{if(document.fonts&&document.fonts.ready)await document.fonts.ready}catch(e){}
+  const W=1080,H=1680,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,NAVY);g.addColorStop(1,'#1d5f8f');x.fillStyle=g;x.fillRect(0,0,W,300);
+  const logo=await loadImg('/logo-cgi-icon.png',false);if(logo)x.drawImage(logo,70,75,150,150);
+  x.fillStyle='#fff';x.textBaseline='middle';x.font='800 64px Montserrat, system-ui, sans-serif';x.fillText('CGI Việt Nam',250,128);
+  x.font='500 34px Montserrat, system-ui, sans-serif';x.globalAlpha=.85;x.fillText('Community Golf Instructor · R&A',250,190);x.globalAlpha=1;
+  // role pill
+  const role=(o.role||'HỌC VIÊN').toUpperCase();x.font='800 38px Montserrat, system-ui, sans-serif';const pw=x.measureText(role).width+80;x.fillStyle=o.roleColor||ORANGE;rr(x,(W-pw)/2,340,pw,78,39);x.fill();x.fillStyle='#fff';x.textAlign='center';x.fillText(role,W/2,380);
+  // photo
+  const cx=W/2,cy=600,R=150;const ph=await loadImg(o.photo,true);
+  x.save();x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.closePath();x.clip();
+  if(ph){const s=Math.max(2*R/ph.width,2*R/ph.height);x.drawImage(ph,cx-ph.width*s/2,cy-ph.height*s/2,ph.width*s,ph.height*s)}else{x.fillStyle='#e3ebf4';x.fillRect(cx-R,cy-R,2*R,2*R);x.fillStyle=NAVY;x.font='800 120px Montserrat, system-ui, sans-serif';x.fillText(((o.name||'?').trim().split(/\s+/).pop()||'?').charAt(0).toUpperCase(),cx,cy+6)}
+  x.restore();x.lineWidth=10;x.strokeStyle=SKY;x.beginPath();x.arc(cx,cy,R+5,0,Math.PI*2);x.stroke();
+  // name
+  x.fillStyle=NAVY;const ns=fit(x,o.name||'',W-140,72,'800');x.font='800 '+ns+'px Montserrat, system-ui, sans-serif';x.fillText(o.name||'',cx,830);
+  x.fillStyle='#55607a';x.font='500 36px Montserrat, system-ui, sans-serif';wrap(x,o.sub||'',W-160).forEach((l,i)=>x.fillText(l,cx,895+i*46));
+  // VNC
+  x.fillStyle=NAVY;x.font='800 54px Montserrat, system-ui, sans-serif';x.fillText(o.vnc||'',cx,1000);
+  // QR
+  const q=await qrCanvas(o.qr||o.vnc||'');const qs=420,qx=(W-qs)/2,qy=1090;x.fillStyle='#fff';rr(x,qx-24,qy-24,qs+48,qs+48,28);x.fill();x.lineWidth=4;x.strokeStyle='#e3e7ef';x.stroke();if(q)x.drawImage(q,qx,qy,qs,qs);
+  // footer
+  x.fillStyle=NAVY;x.fillRect(0,H-110,W,110);x.fillStyle='#fff';x.font='600 34px Montserrat, system-ui, sans-serif';x.fillText(o.foot||'Khoá CGI 05 · 19–20/12/2026 · TH Kim Liên A',cx,H-55);
+  return cv}
+async function mount(box,o){box.textContent='';const st=document.createElement('p');st.className='muted';st.textContent='Đang tạo thẻ…';box.appendChild(st);
+  const cv=await make(o);let url='',blob=null;try{blob=await new Promise(r=>cv.toBlob(r,'image/png'));url=URL.createObjectURL(blob)}catch(e){}
+  if(!blob){o=Object.assign({},o,{photo:''});const c2=await make(o);blob=await new Promise(r=>c2.toBlob(r,'image/png'));url=URL.createObjectURL(blob)}
+  box.textContent='';const img=document.createElement('img');img.className='cardimg';img.src=url;img.alt='Thẻ '+(o.role||'học viên')+' '+(o.name||'');box.appendChild(img);
+  const fn=('The-'+(o.vnc||'CGI')+'.png').replace(/[^A-Za-z0-9._-]/g,'');const row=document.createElement('div');row.className='cardact';
+  const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='⬇ Tải thẻ về máy';
+  b.onclick=async()=>{const f=new File([blob],fn,{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Thẻ CGI'});return}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=url;a.download=fn;document.body.appendChild(a);a.click();a.remove()};
+  row.appendChild(b);box.appendChild(row);const h=document.createElement('p');h.className='muted cardhint';h.textContent='Trên điện thoại: bấm Tải thẻ rồi chọn "Lưu hình ảnh", hoặc nhấn giữ vào ảnh thẻ để lưu.';box.appendChild(h)}
+return {make,mount}})();
+</script>
 </head>
 <body>
 <header><div class="hd"><a class="hback" id="hback" href="/" aria-label="Quay lại trang CGI">‹ Quay lại</a><img src="/logo-cgi-icon.png" alt=""><b>CGI Việt Nam · Giáo viên</b>
@@ -185,6 +229,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <div class="idc"><div><small>Mã VNC của thầy cô</small><div class="code" id="vnc"></div><small>Dùng mã này hoặc email để đăng nhập các ứng dụng VN Centre</small></div>
 </div>
 <div class="myqr" id="myqr" hidden><div id="myqrc"></div><div><b>Mã QR điểm danh</b><p class="muted">Đến lớp, thầy cô mở trang này và đưa mã cho ban tổ chức quét, mỗi buổi sáng và chiều. Có thể dùng mã in trên thẻ học viên.</p><b class="code2" id="myqrv"></b></div></div>
+<div class="mycardw" id="mycardw" hidden><h2>Thẻ học viên của tôi</h2><p class="muted">Thẻ có ảnh, mã VNC và mã QR điểm danh. Thầy cô tải về điện thoại để dùng khi đến lớp.</p><div id="mycard"></div></div>
 <div id="regs"></div>
 <div class="cinfo" id="cinfo" hidden></div>
 <div id="notices"></div>
@@ -372,7 +417,7 @@ async function saveCrop(){const m=$('cmsg2'),btn=$('csave');m.textContent='';btn
     const up=await sb.storage.from(PB).upload(path,blob,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
     const r=await sb.rpc('cgi_teacher_set_photo',{p_path:path});if(r.error)throw r.error;
     (me.regs||[]).forEach(x=>x.photo_path=path);if(old&&old!==path)sb.storage.from(PB).remove([old]).catch(()=>{});
-    closeCrop();await renderPhoto()}
+    closeCrop();await renderPhoto();renderCard()}
   catch(e){m.textContent='Chưa lưu được: '+((e&&e.message)||'lỗi')}finally{btn.disabled=false;btn.textContent='Lưu ảnh'}}
 (()=>{const c=$('ccv');let drag=null;const pts=new Map();let pinch=0;
   c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)drag=[e.clientX,e.clientY];else if(pts.size===2){const [a,b]=[...pts.values()];pinch=Math.hypot(a[0]-b[0],a[1]-b[1])}});
@@ -393,6 +438,9 @@ async function renderQr(){const c=me&&me.student_code;const box=$('myqr');if(!c)
   try{if(!window.QRCode)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
     const d=$('myqrc');d.textContent='';new QRCode(d,{text:location.origin+'/giao-vien/?vnc='+encodeURIComponent(c),width:360,height:360,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('myqrc').textContent=''}}
 
+
+async function renderCard(){const w=$('mycardw');if(!me||!me.student_code){w.hidden=true;return}w.hidden=false;const reg=(me.regs||[]).find(r=>r.course===course)||(me.regs||[])[0]||{};
+  const ph=await photoUrl(reg.photo_path);await cgiCard.mount($('mycard'),{role:'Học viên',name:reg.full_name||me.full_name||'',sub:[reg.school].filter(Boolean).join(' · '),vnc:me.student_code,qr:location.origin+'/giao-vien/?vnc='+encodeURIComponent(me.student_code),photo:ph})}
 const CRIT=[['overall','Đánh giá chung về khoá học'],['content','Nội dung khoá học'],['tutors','Giảng viên (National Tutor)'],['practice','Phần thực hành, trò chơi'],['materials','Tài liệu'],['venue','Công tác tổ chức, địa điểm'],['recommend','Sẵn sàng giới thiệu khoá học cho đồng nghiệp']];
 async function renderCourse(){if(!course)return;let d;try{const r=await sb.rpc('cgi_course_for_me',{p_course:course});if(r.error)return;d=r.data}catch(e){return}
   const c=d.course||{};const ci=$('cinfo');ci.textContent='';const dm=x=>x?x.slice(8,10)+'/'+x.slice(5,7)+'/'+x.slice(0,4):'';
@@ -414,7 +462,7 @@ function renderAcc(){
   if(reg.foc_code){const fs={granted:['ok','Suất miễn phí: đã xác nhận'],waitlist:['muted','Suất miễn phí: đang trong danh sách chờ, VN Centre sẽ báo lại'],denied:['muted','Suất miễn phí: chưa được duyệt']}[reg.foc_status]||['muted','Suất miễn phí: đang xử lý'];
     box.appendChild(el('p',fs[0],fs[1]+' · mã '+reg.foc_code+(reg.foc_school?' ('+reg.foc_school+')':'')))}
   if(reg.school){const p=el('p','muted');p.textContent=[reg.school,reg.department,reg.homeroom?('Chủ nhiệm lớp '+reg.homeroom):''].filter(Boolean).join(' · ');box.appendChild(p)}
-  renderPrep();renderPhoto();renderQr();renderCourse();
+  renderPrep();renderPhoto();renderQr();renderCourse();renderCard();
   const cert=$('cert');cert.textContent='';
   const cr=(me.regs||[]).find(r=>r.status==='certified'&&r.cert_url);
   if(cr&&/^https:\/\//.test(cr.cert_url)){
