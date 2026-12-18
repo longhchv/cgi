@@ -163,7 +163,7 @@ async function make(o){try{if(document.fonts&&document.fonts.ready)await documen
   // VNC
   x.fillStyle=NAVY;x.font='800 54px Montserrat, system-ui, sans-serif';x.fillText(o.vnc||'',cx,P?960:1000);
   // QR
-  const q=await qrCanvas(o.qr||o.vnc||'');const qs=P?380:420,qx=(W-qs)/2,qy=P?1025:1090;x.fillStyle='#fff';rr(x,qx-24,qy-24,qs+48,qs+48,28);x.fill();x.lineWidth=4;x.strokeStyle='#e3e7ef';x.stroke();if(q)x.drawImage(q,qx,qy,qs,qs);
+  const q=(o.qr||o.vnc)?await qrCanvas(o.qr||o.vnc):null;const qs=P?380:420,qx=(W-qs)/2,qy=P?1025:1090;if(q){x.fillStyle='#fff';rr(x,qx-24,qy-24,qs+48,qs+48,28);x.fill();x.lineWidth=4;x.strokeStyle='#e3e7ef';x.stroke();x.drawImage(q,qx,qy,qs,qs)}
   // footer
   x.fillStyle=NAVY;x.fillRect(0,H-110,W,110);x.fillStyle='#fff';x.font='600 34px Montserrat, system-ui, sans-serif';x.fillText(o.foot||'Khoá CGI 05 · 19–20/12/2026 · TH Kim Liên A',cx,H-55);
   return cv}
