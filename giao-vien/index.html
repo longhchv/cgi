@@ -90,6 +90,15 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{border:0;background:var(--bg);color:var(--ink);padding:8px 16px;min-height:44px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .err{color:var(--err);font-size:14px;min-height:1em}
+.today{border-radius:16px;padding:14px 16px;margin:10px 0 14px;background:linear-gradient(135deg,#111A48,#1d5f8f);color:#fff}.today b{display:block;font-size:17px}.today span{display:block;opacity:.9;font-size:14px;margin-top:4px;line-height:1.5}
+.jr{margin:6px 0 16px}.jsteps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:0}.jsteps li{display:grid;grid-template-columns:34px 1fr;gap:10px;position:relative;padding:0 0 14px}
+.jsteps li:not(:last-child)::before{content:'';position:absolute;left:16px;top:32px;bottom:0;width:2px;background:var(--line)}.jsteps li.done:not(:last-child)::before{background:#2fb36b}
+.jdot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;border:2px solid var(--line);background:var(--bg,#fff);position:relative;z-index:1}.done .jdot{background:#2fb36b;border-color:#2fb36b;color:#fff}.now .jdot{border-color:var(--gold);color:var(--gold)}
+.jsteps b{display:block;padding-top:6px}.jsteps small{display:block;opacity:.75;font-size:13.5px;line-height:1.45}.jsteps a{font-weight:700;color:var(--gold)}
+.aft{margin:18px 0}.afl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}.afl li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:4px}.afl span{font-size:14px;opacity:.85;line-height:1.5}.afa{font-weight:700;color:var(--gold);text-decoration:none;font-size:14px}
+.askbtc{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50;background:#0068ff;color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:11px 16px;border-radius:99px;box-shadow:0 6px 20px rgba(0,60,160,.35)}
+#v-acc[hidden] .askbtc{display:none}
+#v-acc{padding-bottom:70px}
 .mycardw{margin:14px 0}.cardimg{display:block;width:100%;max-width:340px;margin:6px auto;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.12)}.cardact{display:flex;justify-content:center;margin:10px 0 4px}.cardact .btn{width:100%;max-width:340px}.cardhint{text-align:center;font-size:13px}
 .zl{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;display:grid;gap:10px}.zlt b{display:block}.zlt small{opacity:.75}.zlb{width:100%;background:#0068ff}
 .zlq summary{cursor:pointer;font-size:14px;opacity:.85}#zlqc{display:grid;place-items:center;padding:10px;background:#fff;border-radius:10px;margin:8px auto 4px;width:max-content;max-width:100%;box-sizing:border-box;color:#333;font-size:13px;text-align:center}.zlq small{display:block;text-align:center;opacity:.7}
@@ -215,10 +224,13 @@ return {make,mount}})();
 </div>
 
 <div id="v-acc" hidden>
+<a class="askbtc" id="askbtc" href="https://zalo.me/g/q5skcmp7xeuzwpxfbut5" target="_blank" rel="noopener" aria-label="Hỏi Ban tổ chức qua nhóm Zalo">💬 Hỏi Ban tổ chức</a>
 <p class="qwarn" id="qwarn" hidden></p>
 <h1>Tài khoản của tôi</h1>
 <div class="card soft" id="atutor" hidden><p><b>Thầy cô là National Tutor.</b> Tài liệu giảng dạy và checklist chuẩn bị khoá ở trang chính.</p><p><a class="btn" href="/">Mở trang chính CGI Việt Nam</a></p></div>
 <p class="lead" id="hello"></p>
+<div class="today" id="today" hidden></div>
+<div class="jr" id="journey" hidden><h2>Hành trình của tôi</h2><ol class="jsteps" id="jsteps"></ol></div>
 <div class="avrow"><div class="av" id="av"></div><div><b>Ảnh đại diện</b><p class="muted" style="margin:2px 0 8px">Dùng để in lên thẻ học viên. Chọn ảnh rõ mặt, căn giữa, chọn khung tròn hoặc vuông.</p><button class="btn alt" type="button" id="avbtn">Tải ảnh đại diện</button><input type="file" id="avfile" accept="image/*" hidden></div></div>
 <div class="cropw" id="cropw" hidden><div class="cropb" role="dialog" aria-label="Căn chỉnh ảnh đại diện"><h3>Căn chỉnh ảnh</h3><p class="muted">Kéo ảnh để căn, kéo thanh trượt hoặc chụm hai ngón để phóng to, thu nhỏ.</p>
 <canvas id="ccv" width="600" height="600"></canvas>
@@ -249,6 +261,12 @@ return {make,mount}})();
 <h2>Chuẩn bị trước khi đến lớp</h2><p class="muted">Thầy cô tích vào từng mục khi đã chuẩn bị xong. <span class="pcount" id="pcount"></span></p><ul class="prep" id="prep"></ul>
 <div id="fbw" hidden><h2>Phiếu đánh giá khoá học</h2><p class="muted">Thầy cô chấm từ 1 (chưa tốt) đến 5 (rất tốt) và góp ý để ban tổ chức làm khoá sau tốt hơn. Có thể sửa lại bất cứ lúc nào.</p>
 <div class="card" id="fbf"></div></div>
+<div class="aft" id="after"><h2>Sau khoá học</h2><ul class="afl">
+<li><b>📚 Tài liệu khoá học</b><span>Quyển tài liệu điện tử bên dưới vẫn mở được sau khoá, thầy cô dùng lại khi soạn bài và đứng lớp.</span><a href="#viewer" class="afa">Xem tài liệu</a></li>
+<li><b>🔁 Lớp ôn tập</b><span>Lịch ôn tập, dự giờ dành cho học viên CGI 05 (nếu có) sẽ được thông báo trong nhóm Zalo.</span><a href="https://zalo.me/g/q5skcmp7xeuzwpxfbut5" target="_blank" rel="noopener" class="afa">Theo dõi nhóm Zalo</a></li>
+<li><b>⛳ Sự kiện golf học đường</b><span>Giải giao lưu, ngày hội golf cho các bạn nhỏ do VN Centre và VGA tổ chức, nơi thầy cô có thể đưa học sinh tham gia.</span><a href="https://vncentre.net/" target="_blank" rel="noopener" class="afa">Xem tại VN Centre</a></li>
+<li><b>👤 Hồ sơ huấn luyện viên</b><span>Sau khi được cấp chứng nhận, hồ sơ của thầy cô được tạo trên trang Huấn luyện viên Golf Việt Nam và hiện công khai khi Ban tổ chức duyệt.</span><a href="https://coach.vncentre.net/#ho-so-cua-toi" target="_blank" rel="noopener" class="afa">Mở hồ sơ của tôi</a></li>
+</ul></div>
 <h2>Chứng nhận CGI</h2><div id="cert" class="card"></div>
 <h2>Quyển tài liệu khoá học</h2>
 <p class="muted">Bản điện tử của quyển tài liệu in phát cho học viên. Bấm từng phần để xem, chuyển Tiếng Việt / English.</p>
@@ -441,6 +459,27 @@ async function renderQr(){const c=me&&me.student_code;const box=$('myqr');if(!c)
 
 async function renderCard(){const w=$('mycardw');if(!me||!me.student_code){w.hidden=true;return}w.hidden=false;const reg=(me.regs||[]).find(r=>r.course===course)||(me.regs||[])[0]||{};
   const ph=await photoUrl(reg.photo_path);await cgiCard.mount($('mycard'),{role:'Học viên',name:reg.full_name||me.full_name||'',sub:[reg.school].filter(Boolean).join(' · '),vnc:me.student_code,qr:location.origin+'/giao-vien/?vnc='+encodeURIComponent(me.student_code),photo:ph})}
+
+const SESS={d1am:'Sáng 19/12',d1pm:'Chiều 19/12',d2am:'Sáng 20/12',d2pm:'Chiều 20/12'};
+function callName(reg){const n=(reg.full_name||'').trim().split(/\s+/).pop()||'';return (reg.gender==='nam'?'thầy ':reg.gender==='nu'?'cô ':'')+n}
+function renderToday(reg){const t=$('today');$('hello').hidden=true;t.textContent='';const now=new Date();const d=now.toLocaleDateString('en-CA',{timeZone:'Asia/Ho_Chi_Minh'});const h=+now.toLocaleString('en-GB',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',hour12:false});
+  const b=document.createElement('b');b.textContent='Chào '+callName(reg)+' 👋';const sp=document.createElement('span');
+  const days=Math.ceil((new Date('2026-12-19T00:00:00+07:00')-now)/864e5);
+  let msg=[reg.school,'Khoá CGI 05'].filter(Boolean).join(' · ')+'. ';
+  if(d<'2026-12-19')msg+=(days<=1?'Ngày mai khai giảng, 09:00 tại Phòng Hội đồng tầng 3. ':'Còn '+days+' ngày đến khai giảng (19/12). ')+'Thầy cô kiểm tra danh sách cần chuẩn bị bên dưới.';
+  else if(d==='2026-12-19'||d==='2026-12-20'){const day=d==='2026-12-19'?'Ngày 1':'Ngày 2';msg+=day+' · '+(h<10?'Trước 10:00: Phòng Hội đồng tầng 3 (Cầu thang số 1).':h<12?'Ca sáng: thực hành tại Phòng Đa năng tầng 5 (Cầu thang số 2).':h<17?'Ca chiều · Phòng Đa năng tầng 5.':'Buổi học hôm nay đã kết thúc, hẹn gặp lại.')+' Nhớ đưa mã QR để điểm danh.'}
+  else msg+='Khoá học đã kết thúc. Cảm ơn thầy cô đã đồng hành!';
+  sp.textContent=msg;t.append(b,sp);t.hidden=false}
+async function renderJourney(reg){const box=$('journey'),ol=$('jsteps');let pr=null;try{const r=await sb.rpc('cgi_my_progress',{p_course:course});pr=r.data}catch(e){}
+  if(!pr){box.hidden=true;return}ol.textContent='';const att=(pr.attendance||[]).filter(a=>a.in);const n=att.length;const left=(pr.attendance||[]).some(a=>a.left);const cert=pr.status==='certified';
+  const st=[['Đăng ký khoá học','Đã ghi danh khoá CGI 05.',true],
+    ['Đến lớp và điểm danh',n?('Đã điểm danh '+n+'/4 buổi: '+att.map(a=>SESS[a.session]).join(', ')+(left?' · có buổi về sớm':'')+'.'):'Đưa mã QR cho Ban tổ chức quét mỗi buổi sáng, chiều (4 buổi).',n>=4],
+    ['National Tutor đánh giá',pr.assessed?(pr.result==='pass'?'Đã đánh giá: Đạt.':'Đã được đánh giá, Tutor sẽ hỗ trợ thêm.'):'Tutor đánh giá khi thầy cô thực hành đứng lớp ngày 2.',!!pr.assessed],
+    ['Nhận chứng nhận CGI',cert?'Đã cấp chứng nhận.':'Cấp khi đủ 4 buổi và đạt đánh giá.',cert,cert&&/^https:\/\//.test(pr.cert_url||'')?['Tải chứng nhận',pr.cert_url]:null],
+    ['Hồ sơ huấn luyện viên',pr.coach_status==='approved'?'Hồ sơ đã được duyệt và hiện trên trang Huấn luyện viên.':pr.coach_status==='pending'?'Hồ sơ đã tạo, đang chờ Ban tổ chức duyệt.':'Tạo tự động sau khi được cấp chứng nhận.',pr.coach_status==='approved',pr.coach_status?['Mở hồ sơ','https://coach.vncentre.net/#ho-so-cua-toi']:null]];
+  let cur=st.findIndex(x=>!x[2]);st.forEach((x,i)=>{const li=document.createElement('li');li.className=x[2]?'done':(i===cur?'now':'');const dot=document.createElement('span');dot.className='jdot';dot.textContent=x[2]?'✓':String(i+1);
+    const d=document.createElement('div');const b=document.createElement('b');b.textContent=x[0];const sm=document.createElement('small');sm.textContent=x[1];d.append(b,sm);
+    if(x[3]){const a=document.createElement('a');a.href=x[3][1];a.target='_blank';a.rel='noopener';a.textContent=x[3][0]+' →';const s2=document.createElement('small');s2.appendChild(a);d.appendChild(s2)}li.append(dot,d);ol.appendChild(li)});box.hidden=false}
 const CRIT=[['overall','Đánh giá chung về khoá học'],['content','Nội dung khoá học'],['tutors','Giảng viên (National Tutor)'],['practice','Phần thực hành, trò chơi'],['materials','Tài liệu'],['venue','Công tác tổ chức, địa điểm'],['recommend','Sẵn sàng giới thiệu khoá học cho đồng nghiệp']];
 async function renderCourse(){if(!course)return;let d;try{const r=await sb.rpc('cgi_course_for_me',{p_course:course});if(r.error)return;d=r.data}catch(e){return}
   const c=d.course||{};const ci=$('cinfo');ci.textContent='';const dm=x=>x?x.slice(8,10)+'/'+x.slice(5,7)+'/'+x.slice(0,4):'';
@@ -462,7 +501,7 @@ function renderAcc(){
   if(reg.foc_code){const fs={granted:['ok','Suất miễn phí: đã xác nhận'],waitlist:['muted','Suất miễn phí: đang trong danh sách chờ, VN Centre sẽ báo lại'],denied:['muted','Suất miễn phí: chưa được duyệt']}[reg.foc_status]||['muted','Suất miễn phí: đang xử lý'];
     box.appendChild(el('p',fs[0],fs[1]+' · mã '+reg.foc_code+(reg.foc_school?' ('+reg.foc_school+')':'')))}
   if(reg.school){const p=el('p','muted');p.textContent=[reg.school,reg.department,reg.homeroom?('Chủ nhiệm lớp '+reg.homeroom):''].filter(Boolean).join(' · ');box.appendChild(p)}
-  renderPrep();renderPhoto();renderQr();renderCourse();renderCard();
+  renderPrep();renderPhoto();renderQr();renderCourse();renderCard();renderToday(reg);renderJourney(reg);
   const cert=$('cert');cert.textContent='';
   const cr=(me.regs||[]).find(r=>r.status==='certified'&&r.cert_url);
   if(cr&&/^https:\/\//.test(cr.cert_url)){
