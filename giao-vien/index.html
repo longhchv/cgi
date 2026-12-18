@@ -90,6 +90,8 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .seg{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.seg button{border:0;background:var(--bg);color:var(--ink);padding:8px 16px;min-height:44px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--deep);color:#fff}
 .err{color:var(--err);font-size:14px;min-height:1em}
+.way{border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--card,transparent)}.way summary{cursor:pointer;padding:12px 14px;font-weight:700;list-style:none}.way summary::-webkit-details-marker{display:none}.way summary::after{content:'▾';float:right;opacity:.6}.way[open] summary::after{content:'▴'}
+.wayb{padding:0 14px 12px}.wayb p{margin:6px 0}.wbtn .btn{width:100%}.wsteps{margin:10px 0;padding-left:20px;line-height:1.55}.wsteps li{margin:6px 0}
 .near{margin:14px 0}.nearbtn{width:100%;justify-content:flex-start}
 .nearp{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}
 .ntabs{display:flex;gap:6px;margin-bottom:8px}.ntabs button{flex:1;border:1px solid var(--line);background:transparent;color:inherit;border-radius:99px;padding:8px;font:600 14px inherit;font-family:inherit;cursor:pointer}.ntabs button[aria-pressed=true]{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}
@@ -184,6 +186,16 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 <div id="regs"></div>
 <div class="cinfo" id="cinfo" hidden></div>
 <div id="notices"></div>
+<details class="way" id="way"><summary>🧭 Đường đến lớp và di chuyển trong trường</summary><div class="wayb">
+<p><b>Trường Tiểu học Kim Liên A</b><br>Số 3 Hoàng Tích Trí, phường Kim Liên, Hà Nội</p>
+<p class="wbtn"><a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=21.0079339,105.8364444" target="_blank" rel="noopener">📍 Chỉ đường bằng Google Maps</a></p>
+<ol class="wsteps">
+<li><b>Gửi xe:</b> ô tô và xe máy để ngay <b>trước cổng trường</b>, khu sân rộng trước <b>phòng bảo vệ</b>.</li>
+<li><b>Phòng học lý thuyết – Phòng Hội đồng, tầng 3:</b> từ cổng trường đi thẳng lối vào, lên <b>Cầu thang số 1</b> tới tầng 3. Phòng Hội đồng ngay cạnh cầu thang. Cả lớp tập trung tại đây để khai giảng và học lý thuyết.</li>
+<li><b>Phòng thực hành – Phòng Đa năng, tầng 5:</b> khoảng <b>sau 10:00</b>, từ phòng Hội đồng đi sang <b>Cầu thang số 2</b>, lên tầng 5.</li>
+</ol>
+<p class="muted">Buổi học bắt đầu lúc 09:00, thầy cô đến sớm vài phút để gửi xe và điểm danh bằng mã QR trên trang này.</p>
+</div></details>
 <div class="near"><button type="button" class="btn alt nearbtn" id="nearbtn" aria-expanded="false" aria-controls="nearp">☕ Ăn uống, cà phê quanh lớp học</button><div class="nearp" id="nearp" hidden></div></div>
 <h2>Chuẩn bị trước khi đến lớp</h2><p class="muted">Thầy cô tích vào từng mục khi đã chuẩn bị xong. <span class="pcount" id="pcount"></span></p><ul class="prep" id="prep"></ul>
 <div id="fbw" hidden><h2>Phiếu đánh giá khoá học</h2><p class="muted">Thầy cô chấm từ 1 (chưa tốt) đến 5 (rất tốt) và góp ý để ban tổ chức làm khoá sau tốt hơn. Có thể sửa lại bất cứ lúc nào.</p>
