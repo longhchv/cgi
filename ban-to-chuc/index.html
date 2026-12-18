@@ -403,6 +403,7 @@ function drawProfiles(){const q=($('pf-q').value||'').trim().toLowerCase();const
       body.appendChild(dl);
       const bar=el('div','pf-act');
       if(!x.linked&&x.claim_token){const c1=el('button','btn','Chép tin nhắn mời');c1.type='button';c1.onclick=()=>copyTxt(claimMsg(x),c1);const c2=el('button','btn alt','Chép link');c2.type='button';c2.onclick=()=>copyTxt(claimLink(x.claim_token),c2);bar.append(c1,c2)}
+      const pb=el('button','btn alt',x.photo_path?'📷 Đổi ảnh':'📷 Tải ảnh cho học viên');pb.type='button';pb.onclick=async()=>{pb.disabled=true;pb.textContent='Đang tải ảnh…';try{const path=await uploadPhoto(x.id,'btc');if(path){const r=await sb.rpc('cgi_staff_set_reg_photo',{p_reg:x.id,p_path:path});if(r.error)throw r.error;loadProfiles();return}}catch(e){pb.textContent=errVi(e&&e.message)}pb.disabled=false;pb.textContent=x.photo_path?'📷 Đổi ảnh':'📷 Tải ảnh cho học viên'};bar.appendChild(pb);
       const ed=el('button','btn alt','Sửa');ed.type='button';const dbt=el('button','btn alt danger','Xoá khỏi lớp');dbt.type='button';bar.append(ed,dbt);body.appendChild(bar);
       ed.onclick=()=>{body.textContent='';body.appendChild(pfForm(x,ok=>{ok?loadProfiles():drawProfiles()}))};
       let armed=false;dbt.onclick=async()=>{if(!armed){armed=true;dbt.textContent='Bấm lần nữa để xoá';setTimeout(()=>{armed=false;dbt.textContent='Xoá khỏi lớp'},4000);return}
@@ -415,9 +416,23 @@ function drawProfiles(){const q=($('pf-q').value||'').trim().toLowerCase();const
 $('pf-q').addEventListener('input',drawProfiles);
 $('pf-sort').addEventListener('change',e=>{pfSort=e.target.value;drawProfiles()});
 $('pf-add').addEventListener('click',()=>{pfAdd=!pfAdd;pfOpen=null;drawProfiles();if(pfAdd)$('pf-list').scrollIntoView({behavior:'smooth',block:'start'})});
-async function myCard(){try{const [idr,rr,tr]=await Promise.all([sb.rpc('auth_my_identity'),sb.rpc('cgi_staff_role'),sb.rpc('cgi_is_tutor')]);const me=idr.data||{};if(!me.student_code)return;
-  const tutor=tr.data===true,role=tutor?'National CGI Tutor':'Ban tổ chức';$('mycardw').hidden=false;
-  await cgiCard.mount($('mycard'),{role,roleColor:tutor?'#3FA9D6':'#111A48',name:me.full_name||'',sub:tutor?'Giảng viên khoá CGI 05':(rr.data==='admin'?'Ban tổ chức · VN Centre':'Ban tổ chức · VGA'),vnc:me.student_code,qr:location.origin+'/giao-vien/?vnc='+encodeURIComponent(me.student_code)})}catch(e){}}
+
+const PB='cgi-teacher-photos';
+function pickPhoto(){return new Promise(ok=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>ok(i.files&&i.files[0]||null);i.click()})}
+async function squareJpeg(file){const url=URL.createObjectURL(file);const img=await new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=url});
+  const side=Math.min(img.naturalWidth,img.naturalHeight);const sx=(img.naturalWidth-side)/2,sy=Math.max(0,(img.naturalHeight-side)/2-side*0.08);let sz=480,q=.86,blob=null;
+  for(let k=0;k<12;k++){const c=document.createElement('canvas');c.width=c.height=sz;c.getContext('2d').drawImage(img,sx,Math.min(sy,img.naturalHeight-side),side,side,0,0,sz,sz);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(blob.size<=51200)break;if(q>.5)q-=.08;else sz=Math.round(sz*.85)}
+  URL.revokeObjectURL(url);return blob}
+async function uploadPhoto(folder,tag){const f=await pickPhoto();if(!f)return null;const blob=await squareJpeg(f);const path=folder+'/'+tag+'-'+Date.now()+'.jpg';
+  const {error}=await sb.storage.from(PB).upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;return path}
+async function myCard(){try{const [idr,rr,tr,pr,ses]=await Promise.all([sb.rpc('auth_my_identity'),sb.rpc('cgi_staff_role'),sb.rpc('cgi_is_tutor'),sb.rpc('cgi_staff_my_photo'),sb.auth.getSession()]);const me=idr.data||{};if(!me.student_code)return;
+  const uid=ses&&ses.data&&ses.data.session&&ses.data.session.user&&ses.data.session.user.id;
+  const tutor=tr.data===true,role=tutor?'National CGI Tutor':'Ban tổ chức';$('mycardw').hidden=false;let ph='';
+  if(pr.data){try{const r=await sb.storage.from(PB).createSignedUrl(pr.data,3600);ph=(r.data&&r.data.signedUrl)||''}catch(e){}}
+  await cgiCard.mount($('mycard'),{role,roleColor:tutor?'#3FA9D6':'#111A48',name:me.full_name||'',sub:tutor?'Giảng viên khoá CGI 05':(rr.data==='admin'?'Ban tổ chức · VN Centre':'Ban tổ chức · VGA'),vnc:me.student_code,qr:location.origin+'/giao-vien/?vnc='+encodeURIComponent(me.student_code),photo:ph});
+  if(uid){const b=el('button','btn alt',ph?'📷 Đổi ảnh thẻ':'📷 Tải ảnh lên thẻ');b.type='button';b.style.cssText='width:100%;max-width:340px;margin:6px auto 0;display:flex';const m=el('p','muted cardhint',ph?'':'Chọn ảnh rõ mặt, hệ thống tự cắt vuông ở giữa.');
+    b.onclick=async()=>{b.disabled=true;b.textContent='Đang tải ảnh…';try{const path=await uploadPhoto(uid,'staff');if(path){const old=pr.data;const r=await sb.rpc('cgi_staff_my_photo_set',{p_path:path});if(r.error)throw r.error;if(old&&old!==path)sb.storage.from(PB).remove([old]).catch(()=>{});myCard();return}}catch(e){m.textContent='Chưa tải được ảnh: '+((e&&e.message)||'lỗi')}b.disabled=false;b.textContent=ph?'📷 Đổi ảnh thẻ':'📷 Tải ảnh lên thẻ'};
+    $('mycard').append(b,m)}}catch(e){}}
 async function load(){const {data,error}=await sb.rpc('cgi_staff_overview',{p_course:course});if(error)throw error;ov=data;draw();loadProfiles()}
 async function init(){if(!window.supabase){show('v-login');return}
   sb=supabase.createClient(SBU,SBK,{auth:{storageKey:'cgi-gp-auth',persistSession:true}});
