@@ -201,7 +201,7 @@ async function make(o){try{if(document.fonts&&document.fonts.ready)await documen
   // photo
   const cx=W/2,cy=600,R=150;const ph=await loadImg(o.photo,true);
   x.save();x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.closePath();x.clip();
-  if(ph){const s=Math.max(2*R/ph.width,2*R/ph.height);x.drawImage(ph,cx-ph.width*s/2,cy-ph.height*s/2,ph.width*s,ph.height*s)}else{x.fillStyle='#e3ebf4';x.fillRect(cx-R,cy-R,2*R,2*R);x.fillStyle=NAVY;x.font='800 120px Montserrat, system-ui, sans-serif';x.fillText(((o.name||'?').trim().split(/\s+/).pop()||'?').charAt(0).toUpperCase(),cx,cy+6)}
+  if(ph){const s=Math.max(2*R/ph.width,2*R/ph.height);x.drawImage(ph,cx-ph.width*s/2,cy-ph.height*s/2,ph.width*s,ph.height*s)}else{const lg=await loadImg('/app-icon-512.png',false);if(lg){const k=lg.width/512,sr=195*k;x.drawImage(lg,256*k-sr,256*k-sr,2*sr,2*sr,cx-R,cy-R,2*R,2*R)}else{x.fillStyle='#e3ebf4';x.fillRect(cx-R,cy-R,2*R,2*R);x.fillStyle=NAVY;x.font='800 120px Montserrat, system-ui, sans-serif';x.fillText(((o.name||'?').trim().split(/\s+/).pop()||'?').charAt(0).toUpperCase(),cx,cy+6)}}
   x.restore();x.lineWidth=10;x.strokeStyle=SKY;x.beginPath();x.arc(cx,cy,R+5,0,Math.PI*2);x.stroke();
   // name
   x.fillStyle=NAVY;const ns=fit(x,o.name||'',W-140,72,'800');x.font='800 '+ns+'px Montserrat, system-ui, sans-serif';x.fillText(o.name||'',cx,830);
