@@ -172,6 +172,10 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;p
 .hd .pal+.pal{margin-left:6px}
 .albr{display:grid;grid-template-columns:1fr 1.6fr auto;gap:6px;margin:6px 0}.albr input{padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:14px;background:transparent;color:inherit;min-width:0}.albr button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:0 10px;cursor:pointer}
 @media(max-width:560px){.albr{grid-template-columns:1fr auto}.albr input:nth-child(2){grid-column:1/2}}
+.a2hs{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:10px 0;background:linear-gradient(135deg,#fff7f2,#eef7fc);color:#111A48;font:inherit;text-align:left;cursor:pointer}.a2hs img{width:44px;height:44px;border-radius:11px;flex:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}.a2hs b{display:block;font-size:15px}.a2hs small{display:block;font-size:12.5px;opacity:.75}.a2hs[hidden]{display:none}
+.a2m{position:fixed;inset:0;z-index:100;background:rgba(10,15,40,.55);display:flex;align-items:flex-end;justify-content:center}.a2m[hidden]{display:none}.a2b{background:var(--bg,#fff);color:var(--ink,#111);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.a2t{display:flex;gap:12px;align-items:center}.a2t img{width:56px;height:56px;border-radius:14px}.a2t b{display:block;font-size:17px}.a2t small{opacity:.75}.a2s{line-height:1.6;padding-left:20px;margin:14px 0}.a2s li{margin:6px 0}.a2k{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px}.a2n{font-size:13.5px;opacity:.8}.a2b .btn{width:100%}
+.prrow{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}.prrow b{display:block}.prrow small{opacity:.75}.prrow .acts{display:flex;gap:6px;flex-wrap:wrap;flex:none}.prrow button{border:1px solid var(--line);background:transparent;color:inherit;border-radius:9px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px}.prrow.off{opacity:.55}
 .eco{border-top:1px solid var(--line);margin-top:28px;padding:22px 16px 28px}.eco-in{max-width:1100px;margin:0 auto}.eco-h{font-size:17px;margin:0 0 12px}
 .eco-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}.eco-a{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit}.eco-a:hover{border-color:var(--gold)}
 .eco-i{font-size:22px;line-height:1;flex:none}.eco-a b{display:block;font-size:14.5px}.eco-a small{display:block;font-size:12.5px;opacity:.7}.eco-f{font-size:12.5px;opacity:.7;margin:14px 0 0}
@@ -220,6 +224,12 @@ async function mount(box,o){box.textContent='';const st=document.createElement('
   row.appendChild(b);box.appendChild(row);const h=document.createElement('p');h.className='muted cardhint';h.textContent='Trên điện thoại: bấm Tải thẻ rồi chọn "Lưu hình ảnh", hoặc nhấn giữ vào ảnh thẻ để lưu.';box.appendChild(h)}
 return {make,mount}})();
 </script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="/app-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CGI Việt Nam">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
 <body>
 <header><div class="hd"><a class="hback" id="hback" href="/#hlv" aria-label="Quay lại trang CGI">‹ Quay lại</a><img src="/logo-cgi-icon.png" alt=""><b>CGI · Ban tổ chức</b>
@@ -229,6 +239,7 @@ return {make,mount}})();
 <div id="v-login" hidden><h1>Trang ban tổ chức khoá CGI</h1><p class="lead">Dành cho quản trị VN Centre, National Tutor và ekip hỗ trợ. Đăng nhập bằng tài khoản Golf Passport.</p><p><a class="btn" id="go-login" href="#">Đăng nhập Golf Passport</a></p></div>
 <div id="v-deny" hidden><h1>Chưa có quyền</h1><p class="lead">Tài khoản này chưa được cấp quyền ban tổ chức. Liên hệ VN Centre.</p><p><button class="btn alt" id="dout" type="button">Đăng xuất</button></p></div>
 <div id="v-app" hidden>
+<button type="button" class="a2hs" id="a2hs"><img src="/app-icon-192.png" alt=""><span><b>📲 Thêm CGI vào màn hình chính</b><small>Mở trang của mình chỉ với một chạm, như một ứng dụng</small></span></button>
 <section class="card2" id="mycardw" hidden><h2>Thẻ của tôi</h2><p class="muted">Thẻ có mã VNC và mã QR. Tải về điện thoại để dùng trong 2 ngày học.</p><div id="mycard"></div></section>
 <h1 id="ttl">Khoá CGI</h1>
 <p class="lead" id="sub"></p>
@@ -257,6 +268,9 @@ return {make,mount}})();
 <section class="card2"><h2>Thông tin buổi học</h2><p class="muted">Hiện trong tài khoản của từng học viên.</p>
 <div class="f2"><label>Ngày khai giảng<input type="date" id="i-date"></label><label>Địa điểm<input id="i-venue" maxlength="300"></label><label>Giờ học, lịch 2 ngày<textarea id="i-sched" maxlength="1000" placeholder="vd: 7:30 có mặt, nhận thẻ · 8:00–11:30 học sáng · 13:30–16:30 học chiều"></textarea></label>
 <div class="row2"><button class="btn" type="button" id="i-save">Lưu thông tin</button><span class="msg" id="i-msg"></span></div></div></section>
+<section class="card2" id="prsec"><h2>Chương trình sắp tới</h2><p class="muted">Tập huấn, khoá chuyên đề, hoạt động cho học viên CGI (mọi khoá). Hiện trong mục "Sau khoá học" của học viên, kèm nút đăng ký.</p><div id="prlist"></div>
+<div class="f2 prf"><label>Tên chương trình<input id="pr-title" maxlength="150" placeholder="vd: Tập huấn SNAG Golf cho giáo viên"></label><label>Thời gian<input id="pr-when" maxlength="120" placeholder="vd: Sáng 10/01/2027"></label><label>Địa điểm<input id="pr-place" maxlength="200"></label><label>Ngày (để sắp xếp)<input type="date" id="pr-date"></label><label>Mô tả ngắn<textarea id="pr-body" maxlength="2000"></textarea></label><label>Link đăng ký (https://…)<input id="pr-url" type="url" maxlength="600"></label>
+<div class="row2"><button class="btn" type="button" id="pr-save">Thêm chương trình</button><button class="btn alt" type="button" id="pr-cancel" hidden>Huỷ sửa</button><span class="msg" id="pr-msg"></span></div></div></section>
 <section class="card2" id="albsec"><h2>Ảnh và video khoá học</h2><p class="muted">Dán link album Google Drive, Facebook hoặc YouTube. Học viên thấy ngay trong tài khoản của mình. Nhớ để album ở chế độ "Ai có đường liên kết đều xem được".</p><div id="albrows"></div><div class="row2"><button class="btn alt" type="button" id="alb-add">+ Thêm link</button><button class="btn" type="button" id="alb-save">Lưu album</button><span class="msg" id="alb-msg"></span></div></section>
 
 <section class="card2"><h2>Gửi thông báo cho học viên</h2><p class="muted">Thông báo hiện ngay trong tài khoản học viên. Có thể gửi thêm email tới tất cả thầy cô đã đăng ký, hoặc chép nội dung để gửi nhóm Zalo.</p>
@@ -314,6 +328,18 @@ $('alb-add').onclick=()=>albRow('','');
 $('alb-save').onclick=async()=>{const items=[...document.querySelectorAll('.albr')].map(r=>{const i=r.querySelectorAll('input');return {title:i[0].value.trim(),url:i[1].value.trim()}}).filter(x=>x.url);
   if(items.some(x=>!/^https:\/\/\S+$/.test(x.url))){msg('alb-msg','Link phải bắt đầu bằng https://');return}
   const {error}=await sb.rpc('cgi_course_album_set',{p_course:course,p_items:items});if(error)msg('alb-msg','Chưa lưu được: '+error.message);else msg('alb-msg','Đã lưu, học viên thấy ngay.')};
+
+let prEdit=null;
+function prForm(x){prEdit=x?x.id:null;$('pr-title').value=x?x.title:'';$('pr-when').value=x?x.when_text:'';$('pr-place').value=x?x.place:'';$('pr-date').value=x&&x.sort_date?x.sort_date:'';$('pr-body').value=x?x.body:'';$('pr-url').value=x&&x.url?x.url:'';$('pr-save').textContent=x?'Lưu thay đổi':'Thêm chương trình';$('pr-cancel').hidden=!x;if(x)$('pr-title').focus()}
+async function loadPrograms(){let L=[];try{const r=await sb.rpc('cgi_programs_list');L=r.data||[]}catch(e){}const b=$('prlist');b.textContent='';if(!L.length)b.appendChild(el('p','muted','Chưa có chương trình nào.'));
+  L.forEach(x=>{const r=el('div','prrow'+(x.active?'':' off'));const d=el('div');d.appendChild(el('b',null,x.title+(x.active?'':' (đang ẩn)')));d.appendChild(el('small',null,[x.when_text,x.place].filter(Boolean).join(' · ')||'Chưa có thời gian'));r.appendChild(d);
+    const a=el('div','acts');const e=el('button',null,'Sửa');e.type='button';e.onclick=()=>prForm(x);const h=el('button',null,x.active?'Ẩn':'Hiện');h.type='button';h.onclick=async()=>{await sb.rpc('cgi_program_save',{p:{id:x.id,active:!x.active}});loadPrograms()};
+    const del=el('button',null,'Xoá');del.type='button';let arm=false;del.onclick=async()=>{if(!arm){arm=true;del.textContent='Bấm lần nữa';setTimeout(()=>{arm=false;del.textContent='Xoá'},4000);return}await sb.rpc('cgi_program_delete',{p_id:x.id});loadPrograms()};
+    a.append(e,h,del);r.appendChild(a);b.appendChild(r)})}
+$('pr-cancel').onclick=()=>prForm(null);
+$('pr-save').onclick=async()=>{const p={title:$('pr-title').value.trim(),when_text:$('pr-when').value.trim(),place:$('pr-place').value.trim(),sort_date:$('pr-date').value,body:$('pr-body').value.trim(),url:$('pr-url').value.trim()};
+  if(p.title.length<2){msg('pr-msg','Nhập tên chương trình');return}if(p.url&&!/^https:\/\/\S+$/.test(p.url)){msg('pr-msg','Link phải bắt đầu bằng https://');return}if(prEdit)p.id=prEdit;
+  const {error}=await sb.rpc('cgi_program_save',{p});if(error){msg('pr-msg','Chưa lưu được: '+error.message);return}msg('pr-msg',prEdit?'Đã lưu.':'Đã thêm, học viên thấy ngay.');prForm(null);loadPrograms()};
 $('i-save').onclick=async()=>{const {error}=await sb.rpc('cgi_course_info_set',{p_course:course,p:{start_date:$('i-date').value,venue:$('i-venue').value,schedule:$('i-sched').value}});if(error)msg('i-msg','Chưa lưu được: '+error.message,false);else{msg('i-msg','Đã lưu, học viên thấy ngay trong tài khoản.',true);load()}};
 $('n-tpl').onclick=()=>{const c=ov.course||{};const d=c.start_date?new Date(c.start_date+'T00:00:00'):null;const d2=d?new Date(d.getTime()+864e5):null;const f=x=>x?pad(x.getDate())+'/'+pad(x.getMonth()+1):'';
   $('n-title').value='Nhắc lịch học '+(c.label||'khoá CGI');$('n-body').value='Khoá học diễn ra ngày '+f(d)+(d2?' và '+f(d2):'')+(c.venue?' tại '+c.venue:'')+'.\n'+(c.schedule?c.schedule+'\n':'')+'\nThầy cô vui lòng:\n- Mặc trang phục thể thao, đi giày thể thao, mang bình nước, bút và sổ.\n- Mở tài khoản khoá học trên điện thoại, đưa mã QR cho ban tổ chức quét mỗi buổi sáng và chiều.\n- Đọc trước quyển tài liệu khoá học trong tài khoản.\n\nHẹn gặp thầy cô tại lớp!'};
@@ -402,7 +428,7 @@ async function init(){if(!window.supabase){show('v-login');return}
   try{localStorage.removeItem('cgi-switch')}catch(e){}$('hout').hidden=false;
   const {data:ok}=await sb.rpc('cgi_is_staff');if(ok!==true){show('v-deny');return}
   try{await load()}catch(e){show('v-deny');return}show('v-app')
-  myCard();loadAlbum()}
+  myCard();loadAlbum();loadPrograms()}
 init().catch(()=>show('v-login'));
 })();
 </script>
@@ -419,5 +445,26 @@ const go=mk('a','ngo','Chỉ đường');go.href='https://www.google.com/maps/di
 const src=mk('p','nsrc','Điểm sao và số đánh giá theo Google Maps (18/12/2026). Xem thêm quán cà phê tại ');const a=mk('a',null,'Cafe Review by VN Centre');a.href='https://review.vncentre.net/';a.target='_blank';a.rel='noopener';src.appendChild(a);src.appendChild(document.createTextNode('.'));p.appendChild(src)}
 b.onclick=()=>{const open=p.hidden;p.hidden=!open;b.setAttribute('aria-expanded',String(open));if(open&&!p.firstChild)draw()};})();</script>
 <script>(()=>{const d=document.getElementById('zlq');if(!d)return;d.addEventListener('toggle',async()=>{const c=document.getElementById('zlqc');if(!d.open||c.firstChild)return;try{if(!window.QRCode)await new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});new QRCode(c,{text:'https://zalo.me/g/q5skcmp7xeuzwpxfbut5',width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(e){c.textContent='Chưa tải được mã QR, thầy cô dùng nút Vào nhóm Zalo.'}})})();</script>
+<script>(()=>{const btn=document.getElementById('a2hs');if(!btn)return;
+const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+if(standalone){btn.hidden=true;return}
+let ev=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
+const ua=navigator.userAgent;const ios=/iphone|ipad|ipod/i.test(ua)||(/macintosh/i.test(ua)&&navigator.maxTouchPoints>1);
+const inApp=/FBAN|FBAV|Zalo|Instagram|Line\//i.test(ua);
+function sheet(){let m=document.getElementById('a2hsm');if(m){m.hidden=false;return}
+  m=document.createElement('div');m.id='a2hsm';m.className='a2m';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Thêm vào màn hình chính');
+  const box=document.createElement('div');box.className='a2b';
+  const top=document.createElement('div');top.className='a2t';const ic=document.createElement('img');ic.src='/app-icon-192.png';ic.alt='';const tt=document.createElement('div');tt.innerHTML='<b>CGI Việt Nam</b><small>Mở nhanh như một ứng dụng, không cần cài đặt</small>';top.append(ic,tt);box.appendChild(top);
+  const ol=document.createElement('ol');ol.className='a2s';
+  const steps=inApp?['Bấm dấu <b>⋯</b> góc trên, chọn <b>Mở bằng trình duyệt</b> (Safari hoặc Chrome).','Trong trình duyệt, bấm lại nút <b>Thêm vào màn hình chính</b> trên trang này.']
+    :ios?['Bấm nút <b>Chia sẻ</b> <span class="a2k">⬆︎</span> ở thanh dưới của Safari.','Kéo xuống, chọn <b>Thêm vào MH chính</b> (Add to Home Screen).','Bấm <b>Thêm</b>. Biểu tượng CGI sẽ nằm trên màn hình chính.']
+    :['Bấm dấu <b>⋮</b> góc trên của Chrome.','Chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.','Bấm <b>Thêm</b>. Biểu tượng CGI sẽ nằm trên màn hình chính.'];
+  steps.forEach(s=>{const li=document.createElement('li');li.innerHTML=s;ol.appendChild(li)});box.appendChild(ol);
+  const note=document.createElement('p');note.className='a2n';note.textContent='Lần đầu mở từ biểu tượng, thầy cô đăng nhập một lần. Những lần sau vào thẳng trang của mình.';box.appendChild(note);
+  const ok=document.createElement('button');ok.type='button';ok.className='btn';ok.textContent='Đã hiểu';ok.onclick=()=>{m.hidden=true};box.appendChild(ok);
+  m.appendChild(box);m.onclick=e=>{if(e.target===m)m.hidden=true};document.body.appendChild(m)}
+btn.onclick=async()=>{if(ev){ev.prompt();try{const r=await ev.userChoice;if(r&&r.outcome==='accepted')btn.hidden=true}catch(e){}ev=null;return}sheet()};
+window.addEventListener('appinstalled',()=>{btn.hidden=true});})();
+</script>
 </body>
 </html>
